@@ -1,17 +1,473 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { useEffect, useState } from 'react';
+import {
+  KeyboardAvoidingView,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { useHeaderHeight } from 'expo-router/react-navigation';
 
-// "오늘 기록" 탭 화면 (앱을 켜면 처음 보이는 화면)
+import FormSection from '../../components/form-section';
+import ScoreButtons from '../../components/score-buttons';
+import { colors } from '../../constants/theme';
+import { addDays, formatKoreanDate, todayKey } from '../../lib/date';
+import { loadDailyRecord, saveDailyRecord } from '../../lib/storage';
+
+// "오늘 기록" 탭: 매일 기록 입력 화면 (엑셀 기록표와 같은 항목, 같은 순서)
+
+const SIDE_EFFECTS = [
+  { key: 'nausea', label: '메스꺼움' },
+  { key: 'constipation', label: '변비' },
+  { key: 'diarrhea', label: '설사' },
+  { key: 'vomiting', label: '구토' },
+  { key: 'heartburn', label: '속쓰림' },
+  { key: 'fatigue', label: '피로' },
+];
+
+const ONE_TO_TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const ZERO_TO_THREE = [0, 1, 2, 3];
+const WATER_STEP = 0.25;
+
+const SAFETY_MESSAGE =
+  '심한 복통이 계속되거나, 구토로 물도 못 마시거나, 눈·피부가 노래지거나, 두드러기·호흡곤란이 있으면 기록보다 먼저 병원에 연락하세요.';
+
+// 빈 입력칸 상태. 숫자 입력칸은 입력 중에는 글자로 들고 있다가, 저장할 때 숫자로 바꾼다.
+const EMPTY_FORM = {
+  weight: '',
+  appetite: null,
+  sideEffects: Object.fromEntries(SIDE_EFFECTS.map((s) => [s.key, null])),
+  water: '',
+  protein: '',
+  sleep: '',
+  condition: null,
+  injection: false,
+  memo: '',
+};
+
+// 입력한 글자에서 숫자와 소수점(최대 maxDecimals자리)만 남긴다. 쉼표는 소수점으로 바꾼다.
+function cleanNumber(text, maxDecimals) {
+  let t = text.replace(/,/g, '.').replace(/[^0-9.]/g, '');
+  const dot = t.indexOf('.');
+  if (dot !== -1) {
+    const intPart = t.slice(0, dot);
+    const decPart = t.slice(dot + 1).replace(/\./g, '');
+    t = maxDecimals === 0 ? intPart : `${intPart}.${decPart.slice(0, maxDecimals)}`;
+  }
+  return t;
+}
+
+// 글자 → 숫자 (비어 있으면 null)
+function toNumber(text) {
+  const t = text.trim();
+  if (t === '' || t === '.') return null;
+  const n = Number(t);
+  return Number.isFinite(n) ? n : null;
+}
+
+// 숫자 → 글자 (null 이면 빈칸)
+function toText(n) {
+  return n === null || n === undefined ? '' : String(n);
+}
+
+// 저장된 기록 → 화면 입력칸 상태
+function recordToForm(record) {
+  return {
+    weight: record.weightKg == null ? '' : record.weightKg.toFixed(1),
+    appetite: record.appetite ?? null,
+    sideEffects: { ...EMPTY_FORM.sideEffects, ...(record.sideEffects ?? {}) },
+    water: toText(record.waterL),
+    protein: toText(record.proteinG),
+    sleep: toText(record.sleepHours),
+    condition: record.condition ?? null,
+    injection: Boolean(record.injection),
+    memo: record.memo ?? '',
+  };
+}
+
+// 화면 입력칸 상태 → 저장할 기록
+function formToRecord(form) {
+  const weight = toNumber(form.weight);
+  return {
+    weightKg: weight === null ? null : Math.round(weight * 10) / 10,
+    appetite: form.appetite,
+    sideEffects: form.sideEffects,
+    waterL: toNumber(form.water),
+    proteinG: toNumber(form.protein),
+    sleepHours: toNumber(form.sleep),
+    condition: form.condition,
+    injection: form.injection,
+    memo: form.memo.trim(),
+  };
+}
+
 export default function TodayScreen() {
+  const headerHeight = useHeaderHeight();
+  const today = todayKey();
+
+  const [dateKey, setDateKey] = useState(today);
+  const [form, setForm] = useState(EMPTY_FORM);
+  // 상태: loading(불러오는 중) / idle(평소) / loaded(저장된 기록 불러옴) / saving / saved / save-error / load-error
+  const [status, setStatus] = useState('loading');
+
+  // 날짜가 바뀔 때마다 그날 기록을 불러온다.
+  useEffect(() => {
+    let active = true; // 빠르게 날짜를 넘길 때, 늦게 도착한 예전 날짜 결과는 무시하기 위함
+    setForm(EMPTY_FORM);
+    setStatus('loading');
+    loadDailyRecord(dateKey)
+      .then((record) => {
+        if (!active) return;
+        setForm(record ? recordToForm(record) : EMPTY_FORM);
+        setStatus(record ? 'loaded' : 'idle');
+      })
+      .catch(() => {
+        if (active) setStatus('load-error');
+      });
+    return () => {
+      active = false;
+    };
+  }, [dateKey]);
+
+  // 입력칸 하나를 바꾼다. 무언가 바뀌면 "저장됨" 표시는 지운다.
+  function update(changes) {
+    setForm((prev) => ({ ...prev, ...changes }));
+    setStatus((prev) => (prev === 'loading' || prev === 'saving' ? prev : 'idle'));
+  }
+
+  function updateSideEffect(key, value) {
+    setForm((prev) => ({ ...prev, sideEffects: { ...prev.sideEffects, [key]: value } }));
+    setStatus((prev) => (prev === 'loading' || prev === 'saving' ? prev : 'idle'));
+  }
+
+  function changeWater(direction) {
+    const current = toNumber(form.water) ?? 0;
+    const next = Math.max(0, Math.round((current + direction * WATER_STEP) * 100) / 100);
+    update({ water: String(next) });
+  }
+
+  async function handleSave() {
+    setStatus('saving');
+    try {
+      await saveDailyRecord(dateKey, formToRecord(form));
+      setStatus('saved');
+    } catch (e) {
+      setStatus('save-error');
+    }
+  }
+
+  const isToday = dateKey === today;
+  const isBusy = status === 'loading' || status === 'saving';
+  const showSafety = SIDE_EFFECTS.some((s) => form.sideEffects[s.key] === 3);
+
+  const statusText = {
+    loading: '불러오는 중…',
+    loaded: '저장된 기록을 불러왔어요',
+    saved: '저장됨 ✓',
+    'save-error': '저장하지 못했어요. 다시 눌러 주세요.',
+    'load-error': '기록을 불러오지 못했어요.',
+  }[status];
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>오늘 기록</Text>
-      <Text style={styles.subtitle}>준비 중</Text>
-    </View>
+    <KeyboardAvoidingView
+      style={styles.flex}
+      behavior="padding"
+      keyboardVerticalOffset={headerHeight}
+    >
+      <ScrollView
+        style={styles.flex}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+      >
+        {/* 1. 날짜 */}
+        <View style={styles.dateRow}>
+          <Pressable
+            onPress={() => setDateKey(addDays(dateKey, -1))}
+            style={styles.arrow}
+            accessibilityLabel="전날"
+            hitSlop={8}
+          >
+            <Text style={styles.arrowText}>◀</Text>
+          </Pressable>
+          <View style={styles.dateCenter}>
+            <Text style={styles.dateText}>{formatKoreanDate(dateKey)}</Text>
+            {isToday ? (
+              <Text style={styles.todayBadge}>오늘</Text>
+            ) : (
+              <Pressable onPress={() => setDateKey(today)} hitSlop={8}>
+                <Text style={styles.goToday}>오늘로 이동</Text>
+              </Pressable>
+            )}
+          </View>
+          <Pressable
+            onPress={() => setDateKey(addDays(dateKey, 1))}
+            style={[styles.arrow, isToday && styles.arrowDisabled]}
+            disabled={isToday}
+            accessibilityLabel="다음날"
+            hitSlop={8}
+          >
+            <Text style={styles.arrowText}>▶</Text>
+          </Pressable>
+        </View>
+
+        {/* 2. 체중 */}
+        <FormSection title="체중 (kg)">
+          <View style={styles.inputRow}>
+            <TextInput
+              style={[styles.input, styles.flex]}
+              value={form.weight}
+              onChangeText={(t) => update({ weight: cleanNumber(t, 1) })}
+              onBlur={() => {
+                const n = toNumber(form.weight);
+                if (n !== null) update({ weight: n.toFixed(1) });
+              }}
+              keyboardType="decimal-pad"
+              placeholder="예: 72.4"
+              placeholderTextColor={colors.subText}
+            />
+            <Text style={styles.unit}>kg</Text>
+          </View>
+        </FormSection>
+
+        {/* 3. 식욕 */}
+        <FormSection title="식욕 (1~10)" hint="1 전혀 배고프지 않음 ~ 10 매우 배고픔">
+          <ScoreButtons
+            values={ONE_TO_TEN}
+            columns={5}
+            selected={form.appetite}
+            onSelect={(v) => update({ appetite: v })}
+          />
+        </FormSection>
+
+        {/* 4. 부작용 */}
+        <FormSection title="부작용" hint="0 없음 · 1 약간 · 2 불편함 · 3 일상에 지장">
+          {SIDE_EFFECTS.map((s) => (
+            <View key={s.key} style={styles.sideRow}>
+              <Text style={styles.sideLabel}>{s.label}</Text>
+              <View style={styles.flex}>
+                <ScoreButtons
+                  values={ZERO_TO_THREE}
+                  selected={form.sideEffects[s.key]}
+                  onSelect={(v) => updateSideEffect(s.key, v)}
+                  highlightValue={3}
+                />
+              </View>
+            </View>
+          ))}
+          {showSafety ? (
+            <View style={styles.safetyBox} accessibilityRole="alert">
+              <Text style={styles.safetyText}>{SAFETY_MESSAGE}</Text>
+            </View>
+          ) : null}
+        </FormSection>
+
+        {/* 5. 물 */}
+        <FormSection title="물 (L)" hint="− / + 버튼은 0.25L씩">
+          <View style={styles.inputRow}>
+            <Pressable
+              onPress={() => changeWater(-1)}
+              style={styles.stepButton}
+              accessibilityLabel="물 0.25리터 빼기"
+            >
+              <Text style={styles.stepText}>−</Text>
+            </Pressable>
+            <TextInput
+              style={[styles.input, styles.flex, styles.centerText]}
+              value={form.water}
+              onChangeText={(t) => update({ water: cleanNumber(t, 2) })}
+              keyboardType="decimal-pad"
+              placeholder="0"
+              placeholderTextColor={colors.subText}
+            />
+            <Pressable
+              onPress={() => changeWater(1)}
+              style={styles.stepButton}
+              accessibilityLabel="물 0.25리터 더하기"
+            >
+              <Text style={styles.stepText}>+</Text>
+            </Pressable>
+            <Text style={styles.unit}>L</Text>
+          </View>
+        </FormSection>
+
+        {/* 6. 단백질 */}
+        <FormSection title="단백질 (g)">
+          <View style={styles.inputRow}>
+            <TextInput
+              style={[styles.input, styles.flex]}
+              value={form.protein}
+              onChangeText={(t) => update({ protein: cleanNumber(t, 0) })}
+              keyboardType="number-pad"
+              placeholder="예: 80"
+              placeholderTextColor={colors.subText}
+            />
+            <Text style={styles.unit}>g</Text>
+          </View>
+        </FormSection>
+
+        {/* 7. 수면 */}
+        <FormSection title="수면 (시간)">
+          <View style={styles.inputRow}>
+            <TextInput
+              style={[styles.input, styles.flex]}
+              value={form.sleep}
+              onChangeText={(t) => update({ sleep: cleanNumber(t, 1) })}
+              keyboardType="decimal-pad"
+              placeholder="예: 7.5"
+              placeholderTextColor={colors.subText}
+            />
+            <Text style={styles.unit}>시간</Text>
+          </View>
+        </FormSection>
+
+        {/* 8. 컨디션 */}
+        <FormSection title="컨디션 (1~10)">
+          <ScoreButtons
+            values={ONE_TO_TEN}
+            columns={5}
+            selected={form.condition}
+            onSelect={(v) => update({ condition: v })}
+          />
+        </FormSection>
+
+        {/* 9. 주사한 날 */}
+        <FormSection title="주사한 날">
+          <View style={styles.switchRow}>
+            <Text style={styles.switchLabel}>{form.injection ? '주사했어요' : '주사 안 했어요'}</Text>
+            <Switch
+              value={form.injection}
+              onValueChange={(v) => update({ injection: v })}
+              trackColor={{ false: colors.border, true: colors.primary }}
+              thumbColor="#fff"
+              accessibilityLabel="주사한 날"
+            />
+          </View>
+        </FormSection>
+
+        {/* 10. 메모 */}
+        <FormSection title="메모">
+          <TextInput
+            style={[styles.input, styles.memo]}
+            value={form.memo}
+            onChangeText={(t) => update({ memo: t })}
+            multiline
+            placeholder="자유롭게 적어 주세요"
+            placeholderTextColor={colors.subText}
+          />
+        </FormSection>
+
+        {/* 저장 */}
+        <Pressable
+          onPress={handleSave}
+          disabled={isBusy}
+          style={({ pressed }) => [
+            styles.saveButton,
+            pressed && styles.saveButtonPressed,
+            isBusy && styles.saveButtonDisabled,
+          ]}
+          accessibilityRole="button"
+        >
+          <Text style={styles.saveText}>{status === 'saving' ? '저장 중…' : '저장'}</Text>
+        </Pressable>
+        <Text
+          style={[
+            styles.statusText,
+            status === 'saved' && styles.statusSaved,
+            (status === 'save-error' || status === 'load-error') && styles.statusError,
+          ]}
+        >
+          {statusText ?? ' '}
+        </Text>
+      </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#fff' },
-  title: { fontSize: 24, fontWeight: 'bold', marginBottom: 8 },
-  subtitle: { fontSize: 16, color: '#888' },
+  flex: { flex: 1 },
+  content: { padding: 16, paddingBottom: 40, backgroundColor: colors.background, flexGrow: 1 },
+
+  dateRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: colors.card,
+    borderRadius: 14,
+    padding: 12,
+    marginBottom: 12,
+  },
+  arrow: {
+    width: 48,
+    height: 48,
+    borderRadius: 24,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  arrowDisabled: { opacity: 0.3 },
+  arrowText: { fontSize: 18, color: colors.primary },
+  dateCenter: { flex: 1, alignItems: 'center' },
+  dateText: { fontSize: 19, fontWeight: '700', color: colors.text },
+  todayBadge: { marginTop: 4, fontSize: 14, fontWeight: '600', color: colors.primary },
+  goToday: { marginTop: 4, fontSize: 14, color: colors.primary, textDecorationLine: 'underline' },
+
+  inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  input: {
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 20,
+    color: colors.text,
+    backgroundColor: '#fff',
+  },
+  centerText: { textAlign: 'center' },
+  unit: { fontSize: 18, color: colors.subText, minWidth: 28 },
+
+  stepButton: {
+    width: 52,
+    height: 52,
+    borderRadius: 10,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepText: { fontSize: 26, fontWeight: '600', color: colors.primary },
+
+  sideRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
+  sideLabel: { width: 76, fontSize: 17, fontWeight: '600', color: colors.text },
+
+  safetyBox: {
+    marginTop: 10,
+    padding: 14,
+    borderRadius: 10,
+    borderWidth: 1.5,
+    borderColor: colors.warningBorder,
+    backgroundColor: colors.warningBg,
+  },
+  safetyText: { fontSize: 16, lineHeight: 24, color: colors.warningText },
+
+  switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  switchLabel: { fontSize: 18, color: colors.text },
+
+  memo: { minHeight: 120, textAlignVertical: 'top', fontSize: 18 },
+
+  saveButton: {
+    marginTop: 8,
+    height: 58,
+    borderRadius: 14,
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  saveButtonPressed: { opacity: 0.85 },
+  saveButtonDisabled: { opacity: 0.5 },
+  saveText: { fontSize: 20, fontWeight: '700', color: '#fff' },
+  statusText: { marginTop: 10, textAlign: 'center', fontSize: 16, color: colors.subText },
+  statusSaved: { color: colors.primary, fontWeight: '700' },
+  statusError: { color: '#C62828', fontWeight: '600' },
 });
