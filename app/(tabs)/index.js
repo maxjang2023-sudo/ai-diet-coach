@@ -9,12 +9,13 @@ import {
   TextInput,
   View,
 } from 'react-native';
+import { useLocalSearchParams } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
 import FormSection from '../../components/form-section';
 import ScoreButtons from '../../components/score-buttons';
 import { colors } from '../../constants/theme';
-import { addDays, formatKoreanDate, todayKey } from '../../lib/date';
+import { addDays, formatKoreanDate, isDateKey, todayKey } from '../../lib/date';
 import { loadDailyRecord, saveDailyRecord } from '../../lib/storage';
 
 // "오늘 기록" 탭: 매일 기록 입력 화면 (엑셀 기록표와 같은 항목, 같은 순서)
@@ -112,6 +113,15 @@ export default function TodayScreen() {
   const [form, setForm] = useState(EMPTY_FORM);
   // 상태: loading(불러오는 중) / idle(평소) / loaded(저장된 기록 불러옴) / saving / saved / save-error / load-error
   const [status, setStatus] = useState('loading');
+
+  // 리포트 탭에서 기록 줄을 누르면 { date, t } 를 받아 그 날짜를 연다.
+  // (t는 누를 때마다 바뀌는 값 → 같은 날짜를 다시 눌러도 다시 열림)
+  const { date: requestedDate, t: requestNonce } = useLocalSearchParams();
+  useEffect(() => {
+    if (isDateKey(requestedDate) && requestedDate <= todayKey()) {
+      setDateKey(requestedDate);
+    }
+  }, [requestedDate, requestNonce]);
 
   // 날짜가 바뀔 때마다 그날 기록을 불러온다.
   useEffect(() => {
