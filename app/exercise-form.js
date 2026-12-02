@@ -1,0 +1,412 @@
+import { useEffect, useState } from 'react';
+import {
+  ActivityIndicator,
+  Alert,
+  KeyboardAvoidingView,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useHeaderHeight } from 'expo-router/react-navigation';
+
+import CardioFields from '../components/exercise/cardio-fields';
+import CategoryPicker from '../components/exercise/category-picker';
+import ExerciseNameField from '../components/exercise/exercise-name-field';
+import PreviousHint from '../components/exercise/previous-hint';
+import SetTable, { newSetKey, setsFromForm } from '../components/exercise/set-table';
+import FormSection from '../components/form-section';
+import ScoreButtons from '../components/score-buttons';
+import { colors } from '../constants/theme';
+import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
+import { CATEGORIES, STRENGTH } from '../lib/exercise-stats';
+import { toNumber, toText } from '../lib/number-input';
+import {
+  deleteExerciseLog,
+  loadExerciseLog,
+  loadExerciseNames,
+  loadPreviousExercise,
+  saveExerciseLog,
+} from '../lib/storage';
+
+// 운동 추가/수정 창 (아래에서 올라오는 모달). 화면 조각은 components/exercise/ 에 있다.
+//   새로 추가: /exercise-form?date=2026-12-02
+//   수정:      /exercise-form?id=123
+
+const ONE_TO_TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+const CARDIO = ['유산소', '하이록스'];
+
+// 구분마다 보이는 입력 묶음
+const usesSets = (category) => category === STRENGTH || category === '기타';
+const usesCardio = (category) => CARDIO.includes(category) || category === '기타';
+
+const emptySet = () => ({ key: newSetKey(), weight: '', reps: '', completed: false });
+
+const EMPTY_FORM = {
+  category: STRENGTH,
+  name: '',
+  sets: [emptySet()],
+  duration: '',
+  distance: '',
+  rpe: null,
+  memo: '',
+};
+
+// 저장된 세트(숫자) → 입력용 세트(글자). keepCompleted=false 면 완료 체크를 끈다 (지난번 불러오기)
+function setsToForm(sets, keepCompleted = true) {
+  return (sets ?? []).map((s) => ({
+    key: newSetKey(),
+    weight: toText(s.weightKg),
+    reps: toText(s.reps),
+    completed: keepCompleted ? s.completed : false,
+  }));
+}
+
+function entryToForm(e) {
+  const category = CATEGORIES.includes(e.category) ? e.category : '기타';
+  const sets = setsToForm(e.sets);
+  return {
+    category,
+    name: e.name ?? '',
+    sets: sets.length || !usesSets(category) ? sets : [emptySet()],
+    duration: toText(e.durationMin),
+    distance: toText(e.distanceKm),
+    rpe: e.rpe ?? null,
+    memo: e.memo ?? '',
+  };
+}
+
+// 무게도 횟수도 비어 있는 세트 줄은 저장하지 않는다
+function filledSets(sets) {
+  return setsFromForm(sets).filter((s) => s.weightKg !== null || s.reps !== null);
+}
+
+// 입력 확인. 문제가 있으면 한국어 안내 문장, 없으면 ''
+function validate(form) {
+  if (!form.name.trim()) return '종목 이름을 입력해 주세요.';
+  if (form.category === STRENGTH && !filledSets(form.sets).some((s) => s.reps)) {
+    return '근력은 횟수를 적은 세트가 하나 이상 있어야 해요.';
+  }
+  if (CARDIO.includes(form.category) && toNumber(form.duration) === null && toNumber(form.distance) === null) {
+    return '시간이나 거리 중 하나는 입력해 주세요.';
+  }
+  return '';
+}
+
+export default function ExerciseFormScreen() {
+  const params = useLocalSearchParams();
+  const editId = typeof params.id === 'string' && params.id ? params.id : null;
+  const headerHeight = useHeaderHeight();
+
+  const [entryDate, setEntryDate] = useState(isDateKey(params.date) ? params.date : todayKey());
+  const [original, setOriginal] = useState(null); // 수정할 때 불러온 원래 기록
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [names, setNames] = useState({}); // 예전에 입력한 종목들 (구분별)
+  const [previous, setPrevious] = useState(null); // 같은 종목의 지난번 기록
+  // 상태: loading / idle / saving / deleting / load-error
+  const [status, setStatus] = useState(editId ? 'loading' : 'idle');
+  const [message, setMessage] = useState('');
+
+  // 예전 종목 이름 (실패해도 입력은 되니 조용히 넘어감)
+  useEffect(() => {
+    loadExerciseNames()
+      .then(setNames)
+      .catch(() => {});
+  }, []);
+
+  // 수정이면 원래 기록 불러오기
+  useEffect(() => {
+    if (!editId) return;
+    let active = true;
+    loadExerciseLog(editId)
+      .then((entry) => {
+        if (!active) return;
+        if (!entry) {
+          setStatus('load-error');
+          setMessage('이 운동 기록을 찾을 수 없어요. 이미 삭제되었을 수 있어요.');
+          return;
+        }
+        setOriginal(entry);
+        setEntryDate(entry.date);
+        setForm(entryToForm(entry));
+        setStatus('idle');
+      })
+      .catch(() => {
+        if (!active) return;
+        setStatus('load-error');
+        setMessage('운동 기록을 불러오지 못했어요. 창을 닫고 다시 열어 주세요.');
+      });
+    return () => {
+      active = false;
+    };
+  }, [editId]);
+
+  // 종목 이름이 바뀌면 (입력을 멈추고 0.4초 뒤) 같은 종목의 지난번 기록을 찾는다
+  const trimmedName = form.name.trim();
+  const showSets = usesSets(form.category);
+  const originalId = original?.id ?? null;
+  useEffect(() => {
+    setPrevious(null);
+    if (!trimmedName || !showSets) return;
+    let active = true;
+    const timer = setTimeout(() => {
+      loadPreviousExercise(trimmedName, { excludeId: originalId })
+        .then((entry) => {
+          if (active) setPrevious(entry?.sets?.length ? entry : null);
+        })
+        .catch(() => {});
+    }, 400);
+    return () => {
+      active = false;
+      clearTimeout(timer);
+    };
+  }, [trimmedName, showSets, originalId]);
+
+  function update(changes) {
+    setForm((prev) => ({ ...prev, ...changes }));
+    setMessage('');
+  }
+
+  // 구분을 바꾸면 종목 이름은 비운다.
+  // 단, 저장된 운동을 수정 중이고 처음 구분으로 돌아오면 원래 이름을 다시 보여 준다.
+  // (세트·시간·거리 입력값은 그대로 두고, 저장할 때 그 구분에 맞는 것만 보낸다 → handleSave)
+  function changeCategory(category) {
+    setForm((prev) => {
+      if (prev.category === category) return prev; // 같은 버튼을 다시 누르면 아무것도 안 바꿈
+      return {
+        ...prev,
+        category,
+        name: original && category === original.category ? original.name : '',
+        // 세트를 쓰는 구분으로 바꿨는데 세트가 하나도 없으면 빈 줄 하나
+        sets: usesSets(category) && prev.sets.length === 0 ? [emptySet()] : prev.sets,
+      };
+    });
+    setMessage('');
+  }
+
+  function loadPreviousSets() {
+    update({ sets: setsToForm(previous.sets, false) });
+  }
+
+  const isBusy = status !== 'idle';
+
+  async function handleSave() {
+    const problem = validate(form);
+    if (problem) {
+      setMessage(problem);
+      return;
+    }
+    setStatus('saving');
+    setMessage('');
+    const cardio = usesCardio(form.category);
+    try {
+      await saveExerciseLog({
+        id: original?.id,
+        date: entryDate,
+        category: form.category,
+        name: form.name,
+        // 지금 구분에서 안 보이는 입력은 비워서 저장
+        sets: showSets ? filledSets(form.sets) : [],
+        durationMin: cardio ? toNumber(form.duration) : null,
+        distanceKm: cardio ? toNumber(form.distance) : null,
+        rpe: form.rpe,
+        memo: form.memo.trim(),
+      });
+      router.back();
+    } catch (e) {
+      setStatus('idle');
+      setMessage('저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+    }
+  }
+
+  function handleDelete() {
+    Alert.alert('이 운동을 삭제할까요?', `${original.name} 기록과 세트가 모두 지워져요.`, [
+      { text: '취소', style: 'cancel' },
+      {
+        text: '삭제',
+        style: 'destructive',
+        onPress: async () => {
+          setStatus('deleting');
+          try {
+            await deleteExerciseLog(original.id);
+            router.back();
+          } catch (e) {
+            setStatus('idle');
+            setMessage('삭제하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+          }
+        },
+      },
+    ]);
+  }
+
+  const header = (
+    <Stack.Screen
+      options={{
+        title: editId ? '운동 수정' : '운동 추가',
+        headerLeft: () => (
+          <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button">
+            <Text style={styles.headerButton}>취소</Text>
+          </Pressable>
+        ),
+      }}
+    />
+  );
+
+  if (status === 'loading' || status === 'load-error') {
+    return (
+      <View style={styles.center}>
+        {header}
+        {status === 'loading' ? (
+          <ActivityIndicator size="large" color={colors.primary} />
+        ) : (
+          <Text style={styles.errorText}>{message}</Text>
+        )}
+      </View>
+    );
+  }
+
+  return (
+    <KeyboardAvoidingView style={styles.flex} behavior="padding" keyboardVerticalOffset={headerHeight}>
+      {header}
+      <ScrollView
+        style={styles.flex}
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        keyboardDismissMode="on-drag"
+      >
+        <Text style={styles.date}>{formatKoreanDate(entryDate)}</Text>
+
+        <FormSection title="구분">
+          <CategoryPicker value={form.category} onChange={changeCategory} />
+        </FormSection>
+
+        <FormSection
+          title="종목"
+          hint={(names[form.category] ?? []).length ? '예전에 입력한 종목을 눌러서 고를 수 있어요' : null}
+        >
+          <ExerciseNameField
+            value={form.name}
+            onChange={(name) => update({ name })}
+            suggestions={names[form.category]}
+            placeholder={form.category === STRENGTH ? '예: 스쿼트' : '예: 러닝'}
+          />
+        </FormSection>
+
+        {showSets ? (
+          <FormSection
+            title="세트"
+            hint={
+              form.category === STRENGTH
+                ? '맨몸 운동이면 무게는 비워도 돼요 · 줄을 왼쪽으로 밀어도 삭제돼요'
+                : '선택 입력이에요 · 줄을 왼쪽으로 밀어도 삭제돼요'
+            }
+          >
+            {previous ? <PreviousHint previous={previous} onLoad={loadPreviousSets} /> : null}
+            <SetTable sets={form.sets} onChange={(sets) => update({ sets })} />
+          </FormSection>
+        ) : null}
+
+        {usesCardio(form.category) ? (
+          <FormSection
+            title="시간 · 거리"
+            hint={form.category === '기타' ? '선택 입력이에요' : '둘 중 하나는 입력해 주세요'}
+          >
+            <CardioFields duration={form.duration} distance={form.distance} onChange={update} />
+          </FormSection>
+        ) : null}
+
+        <FormSection title="힘든 정도 (1~10)" hint="1 아주 쉬움 ~ 10 최대로 힘듦 · 다시 누르면 선택 해제">
+          <ScoreButtons values={ONE_TO_TEN} columns={5} selected={form.rpe} onSelect={(v) => update({ rpe: v })} />
+        </FormSection>
+
+        <FormSection title="메모">
+          <TextInput
+            style={styles.memo}
+            value={form.memo}
+            onChangeText={(t) => update({ memo: t })}
+            multiline
+            placeholder="자유롭게 적어 주세요"
+            placeholderTextColor={colors.subText}
+          />
+        </FormSection>
+
+        {message ? (
+          <Text style={styles.errorText} accessibilityRole="alert">
+            {message}
+          </Text>
+        ) : null}
+
+        <Pressable
+          onPress={handleSave}
+          disabled={isBusy}
+          style={({ pressed }) => [styles.saveButton, pressed && styles.pressed, isBusy && styles.disabled]}
+          accessibilityRole="button"
+        >
+          <Text style={styles.saveText}>{status === 'saving' ? '저장 중…' : '저장'}</Text>
+        </Pressable>
+
+        {original ? (
+          <Pressable
+            onPress={handleDelete}
+            disabled={isBusy}
+            style={({ pressed }) => [styles.deleteButton, pressed && styles.pressed, isBusy && styles.disabled]}
+            accessibilityRole="button"
+          >
+            <Text style={styles.deleteText}>{status === 'deleting' ? '삭제 중…' : '삭제'}</Text>
+          </Pressable>
+        ) : null}
+      </ScrollView>
+    </KeyboardAvoidingView>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
+  content: { padding: 16, paddingBottom: 48, backgroundColor: colors.background, flexGrow: 1 },
+  headerButton: { fontSize: 17, color: colors.primary },
+  date: { fontSize: 17, fontWeight: '700', color: colors.text, textAlign: 'center', marginBottom: 12 },
+  memo: {
+    minHeight: 100,
+    textAlignVertical: 'top',
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    borderRadius: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    fontSize: 17,
+    color: colors.text,
+    backgroundColor: '#fff',
+  },
+  errorText: {
+    marginBottom: 12,
+    fontSize: 16,
+    lineHeight: 22,
+    fontWeight: '600',
+    color: '#C62828',
+    textAlign: 'center',
+  },
+  saveButton: {
+    height: 58,
+    borderRadius: 14,
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  saveText: { fontSize: 20, fontWeight: '700', color: '#fff' },
+  deleteButton: {
+    marginTop: 12,
+    height: 52,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: '#E57373',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  deleteText: { fontSize: 18, fontWeight: '700', color: '#C62828' },
+  pressed: { opacity: 0.85 },
+  disabled: { opacity: 0.5 },
+});

@@ -35,6 +35,8 @@ function RootNavigator() {
     <Stack screenOptions={{ headerShown: false }}>
       <Stack.Protected guard={isLoggedIn}>
         <Stack.Screen name="(tabs)" />
+        {/* 운동 추가/수정: 아래에서 올라오는 창(모달) */}
+        <Stack.Screen name="exercise-form" options={{ presentation: 'modal', headerShown: true }} />
       </Stack.Protected>
       <Stack.Protected guard={!isLoggedIn}>
         <Stack.Screen name="login" />
