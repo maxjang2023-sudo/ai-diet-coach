@@ -2,29 +2,69 @@ import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { colors } from '../../constants/theme';
+import { amountLabel, defaultPortion, nutritionForAmount } from '../../lib/food-nutrition';
 import { cleanNumber, toNumber, toText } from '../../lib/number-input';
+import FoodSearch from './food-search';
+import RecentFoodChips from './recent-food-chips';
+import ServingPicker from './serving-picker';
 
-// 음식 입력 부분: 이름 · 양 · 칼로리 · 단백질 (+ "더 입력하기"로 탄수화물 · 지방)
-// 나중에 음식 검색(식약처 DB)·사진 인식을 붙일 때는, 그 결과를 foodToFields() 로 바꿔서
-// onChange 로 넣어 주기만 하면 된다. (최근 먹은 음식 칩도 같은 방식)
+// 음식 입력 부분 (위에서부터):
+//   검색창 → 최근 먹은 음식 칩 → (검색으로 골랐으면) 양 고르기 → 이름 · 양 · 칼로리 · 단백질 (+ 탄수화물 · 지방)
+// 검색·칩·나중에 붙일 사진 인식은 모두 결과를 입력칸 값으로 바꿔 onChange 로 넣는다.
 //
-// value: { foodName, amountText, kcal, proteinG, carbsG, fatG }  (숫자 칸은 입력 중이라 글자)
+// value: 입력 상태
+//   { foodName, amountText, kcal, proteinG, carbsG, fatG,   ← 글자 (직접 고칠 수 있음)
+//     foodId, amountG,                                     ← 저장할 때 같이 저장 (검색으로 고른 경우)
+//     food, multiplier, amountInput }                      ← 양 고르기 화면용 (저장 안 함)
 
-export const EMPTY_FOOD_FIELDS = { foodName: '', amountText: '', kcal: '', proteinG: '', carbsG: '', fatG: '' };
+export const EMPTY_FOOD_FIELDS = {
+  foodName: '',
+  amountText: '',
+  kcal: '',
+  proteinG: '',
+  carbsG: '',
+  fatG: '',
+  foodId: null,
+  amountG: null,
+  food: null,
+  multiplier: null,
+  amountInput: '',
+};
 
-// 음식 정보(숫자) → 입력칸 값(글자)
+// 저장된 음식(숫자) → 입력 상태 (최근 먹은 음식 칩, 수정할 때)
 export function foodToFields(food) {
   return {
+    ...EMPTY_FOOD_FIELDS,
     foodName: food.foodName ?? '',
     amountText: food.amountText ?? '',
     kcal: toText(food.kcal),
     proteinG: toText(food.proteinG),
     carbsG: toText(food.carbsG),
     fatG: toText(food.fatG),
+    foodId: food.foodId ?? null,
+    amountG: food.amountG ?? null,
   };
 }
 
-// 입력칸 값(글자) → 음식 정보(숫자)
+// 검색 결과 + 먹은 양 → 입력 상태 (영양값은 100당 값 × 양 ÷ 100)
+export function fieldsFromSearch(food, amount, multiplier) {
+  const n = nutritionForAmount(food, amount);
+  return {
+    foodName: food.brand ? `${food.name} (${food.brand})` : food.name,
+    amountText: amountLabel(food, amount, multiplier),
+    kcal: toText(n.kcal),
+    proteinG: toText(n.proteinG),
+    carbsG: toText(n.carbsG),
+    fatG: toText(n.fatG),
+    foodId: food.id,
+    amountG: amount,
+    food,
+    multiplier,
+    amountInput: String(amount),
+  };
+}
+
+// 입력 상태 → 저장할 음식(숫자)
 export function fieldsToFood(f) {
   return {
     foodName: f.foodName.trim(),
@@ -33,6 +73,8 @@ export function fieldsToFood(f) {
     proteinG: toNumber(f.proteinG),
     carbsG: toNumber(f.carbsG),
     fatG: toNumber(f.fatG),
+    foodId: f.foodId ?? null,
+    amountG: f.amountG ?? null,
   };
 }
 
@@ -55,14 +97,53 @@ function NumberInput({ label, unit, value, decimals, onChangeText }) {
   );
 }
 
-export default function FoodEntryFields({ value, onChange }) {
-  // 탄수화물·지방은 접어 둔다 (값이 이미 있으면 펼쳐서 시작)
-  const [showMore, setShowMore] = useState(Boolean(value.carbsG || value.fatG));
+export default function FoodEntryFields({ value, onChange, recentFoods }) {
+  // 탄수화물·지방은 접어 둔다 (값이 있으면 펼침)
+  const [showMore, setShowMore] = useState(false);
   const set = (key) => (text) => onChange({ [key]: text });
   const moreOpen = showMore || Boolean(value.carbsG || value.fatG);
 
+  function pickSearch(food) {
+    const p = defaultPortion(food);
+    onChange(fieldsFromSearch(food, p.amount, p.multiplier));
+  }
+
+  // 양 고르기: 숫자가 맞으면 영양값 다시 계산, 아직 입력 중이면 글자만 바꿈
+  function changePortion({ multiplier, amountInput }) {
+    const amount = toNumber(amountInput);
+    if (value.food && amount !== null && amount > 0) {
+      onChange(fieldsFromSearch(value.food, amount, multiplier));
+    } else {
+      onChange({ multiplier, amountInput });
+    }
+  }
+
+  function clearPicked() {
+    onChange({ food: null, foodId: null, amountG: null, multiplier: null, amountInput: '' });
+  }
+
   return (
     <View>
+      <FoodSearch onPick={pickSearch} onTypeName={(name) => onChange({ ...EMPTY_FOOD_FIELDS, foodName: name })} />
+
+      {recentFoods?.length ? (
+        <View style={styles.recent}>
+          <RecentFoodChips foods={recentFoods} onPick={(f) => onChange(foodToFields(f))} />
+        </View>
+      ) : null}
+
+      {value.food ? (
+        <ServingPicker
+          food={value.food}
+          multiplier={value.multiplier}
+          amountInput={value.amountInput}
+          onChange={changePortion}
+          onClear={clearPicked}
+        />
+      ) : null}
+
+      <View style={styles.divider} />
+
       <Text style={styles.label}>음식 이름</Text>
       <TextInput
         style={styles.input}
@@ -104,6 +185,8 @@ export default function FoodEntryFields({ value, onChange }) {
 
 const styles = StyleSheet.create({
   flex: { flex: 1 },
+  recent: { marginTop: 14 },
+  divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border, marginVertical: 16 },
   label: { fontSize: 15, fontWeight: '600', color: colors.text, marginBottom: 6 },
   gap: { marginTop: 14 },
   row: { flexDirection: 'row', gap: 12 },

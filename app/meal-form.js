@@ -21,7 +21,6 @@ import FoodEntryFields, {
   foodToFields,
 } from '../components/meal/food-entry-fields';
 import MealTypePicker from '../components/meal/meal-type-picker';
-import RecentFoodChips from '../components/meal/recent-food-chips';
 import { colors } from '../constants/theme';
 import { addDays, formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { MEAL_TYPES } from '../lib/meal-plan';
@@ -43,7 +42,7 @@ export default function MealFormScreen() {
   const [original, setOriginal] = useState(null); // 수정할 때 원래 기록
   const [recentFoods, setRecentFoods] = useState([]);
   const [yesterday, setYesterday] = useState(undefined); // 어제 같은 끼니 음식들 (undefined = 불러오는 중)
-  const [fieldsKey, setFieldsKey] = useState(0); // 칩으로 채울 때 입력 부분을 새로 그리기 위함 (접힌 칸 펼치기)
+  const [fieldsKey, setFieldsKey] = useState(0); // 수정할 기록을 불러온 뒤 입력 부분을 새로 그리기 위함
   // 상태: loading / idle / saving / copying / deleting / load-error
   const [status, setStatus] = useState(editId ? 'loading' : 'idle');
   const [message, setMessage] = useState('');
@@ -104,12 +103,6 @@ export default function MealFormScreen() {
     setMessage('');
   }
 
-  function pickRecent(food) {
-    setFields(foodToFields(food));
-    setFieldsKey((k) => k + 1);
-    setMessage('');
-  }
-
   const isBusy = status !== 'idle';
 
   async function handleSave() {
@@ -144,6 +137,8 @@ export default function MealFormScreen() {
           carbsG: m.carbsG,
           fatG: m.fatG,
           memo: m.memo,
+          foodId: m.foodId,
+          amountG: m.amountG,
         }))
       );
       router.back();
@@ -231,12 +226,8 @@ export default function MealFormScreen() {
         </FormSection>
 
         <FormSection title="음식">
-          {recentFoods.length ? (
-            <View style={styles.recent}>
-              <RecentFoodChips foods={recentFoods} onPick={pickRecent} />
-            </View>
-          ) : null}
-          <FoodEntryFields key={fieldsKey} value={fields} onChange={updateFields} />
+          {/* 검색창 → 최근 먹은 음식 칩 → 양 고르기 → 입력칸 */}
+          <FoodEntryFields key={fieldsKey} value={fields} onChange={updateFields} recentFoods={recentFoods} />
         </FormSection>
 
         <FormSection title="메모">
@@ -290,7 +281,6 @@ const styles = StyleSheet.create({
   headerButton: { fontSize: 17, color: colors.primary },
   date: { fontSize: 17, fontWeight: '700', color: colors.text, textAlign: 'center', marginBottom: 12 },
   copy: { marginTop: 12 },
-  recent: { marginBottom: 16 },
   memo: {
     minHeight: 80,
     textAlignVertical: 'top',
