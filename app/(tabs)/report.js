@@ -1,7 +1,6 @@
 import { useCallback, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   FlatList,
   Pressable,
   RefreshControl,
@@ -15,13 +14,13 @@ import RecordRow from '../../components/record-row';
 import WeightChart from '../../components/weight-chart';
 import WeightSummary from '../../components/weight-summary';
 import { colors } from '../../constants/theme';
-import { useAuth } from '../../lib/auth';
 import { addDays, todayKey } from '../../lib/date';
+import { useProfile } from '../../lib/profile';
 import { loadDailyRecords } from '../../lib/storage';
-import { supabase } from '../../lib/supabase';
 import { movingAverage, summarizeWeight, weightEntries } from '../../lib/weight-stats';
 
-// "리포트" 탭: 요약 카드 → 체중 그래프 → 기록 목록 → 로그아웃
+// "리포트" 탭: 요약 카드 → 체중 그래프 → 기록 목록
+// (로그아웃은 오른쪽 위 "내 정보" 화면으로 옮김)
 // 탭에 들어올 때마다, 그리고 아래로 당기면 Supabase에서 새로 불러온다.
 
 const PERIODS = [
@@ -35,6 +34,9 @@ export default function ReportScreen() {
   const [loadError, setLoadError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [period, setPeriod] = useState('4w');
+  // 💉·부작용 표시는 GLP-1 모드일 때만
+  const { profile } = useProfile();
+  const isGlp1 = profile?.mode === 'GLP-1';
 
   const load = useCallback(async () => {
     try {
@@ -130,7 +132,7 @@ export default function ReportScreen() {
       contentContainerStyle={styles.content}
       data={listData}
       keyExtractor={(r) => r.date}
-      renderItem={({ item }) => <RecordRow record={item} onPress={openRecord} />}
+      renderItem={({ item }) => <RecordRow record={item} onPress={openRecord} showGlp1={isGlp1} />}
       ListHeaderComponent={header}
       ListEmptyComponent={
         isFirstLoading ? (
@@ -141,7 +143,6 @@ export default function ReportScreen() {
           </Text>
         ) : null
       }
-      ListFooterComponent={<LogoutSection />}
       refreshControl={
         <RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={colors.primary} />
       }
@@ -149,41 +150,9 @@ export default function ReportScreen() {
   );
 }
 
-// 임시: 로그아웃 버튼 (4일차와 같음)
-function LogoutSection() {
-  const { session } = useAuth();
-  const [busy, setBusy] = useState(false);
-
-  // 로그아웃하면 app/_layout.js 가 알아서 로그인 화면으로 넘긴다.
-  async function handleLogout() {
-    setBusy(true);
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      setBusy(false);
-      Alert.alert('로그아웃하지 못했어요', '인터넷 연결을 확인하고 다시 시도해 주세요.');
-    }
-  }
-
-  return (
-    <View style={styles.bottom}>
-      {session?.user?.email ? (
-        <Text style={styles.account}>{session.user.email} 로 로그인됨</Text>
-      ) : null}
-      <Pressable
-        onPress={handleLogout}
-        disabled={busy}
-        style={({ pressed }) => [styles.logout, (pressed || busy) && styles.logoutPressed]}
-        accessibilityRole="button"
-      >
-        <Text style={styles.logoutText}>{busy ? '로그아웃 중…' : '로그아웃'}</Text>
-      </Pressable>
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { padding: 16, flexGrow: 1 },
+  content: { padding: 16, paddingBottom: 32, flexGrow: 1 },
 
   error: { marginBottom: 12, fontSize: 15, fontWeight: '600', color: '#C62828', textAlign: 'center' },
 
@@ -211,18 +180,4 @@ const styles = StyleSheet.create({
 
   loading: { marginTop: 60 },
   empty: { marginTop: 60, fontSize: 17, lineHeight: 26, color: colors.subText, textAlign: 'center' },
-
-  bottom: { paddingTop: 28, paddingBottom: 12 },
-  account: { textAlign: 'center', fontSize: 14, color: colors.subText, marginBottom: 10 },
-  logout: {
-    height: 52,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.card,
-  },
-  logoutPressed: { opacity: 0.6 },
-  logoutText: { fontSize: 18, fontWeight: '600', color: colors.text },
 });

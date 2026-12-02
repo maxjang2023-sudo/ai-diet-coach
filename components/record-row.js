@@ -16,9 +16,10 @@ function withUnit(n, unit) {
   return n === null || n === undefined ? DASH : `${n}${unit}`;
 }
 
-export default function RecordRow({ record, onPress }) {
+// showGlp1: GLP-1 모드일 때만 💉·부작용 표시
+export default function RecordRow({ record, onPress, showGlp1 = false }) {
   const weight = record.weightKg == null ? DASH : `${record.weightKg.toFixed(1)} kg`;
-  const strongSideEffect = hasStrongSideEffect(record);
+  const strongSideEffect = showGlp1 && hasStrongSideEffect(record);
 
   return (
     <Pressable
@@ -30,7 +31,7 @@ export default function RecordRow({ record, onPress }) {
       <View style={styles.top}>
         <View style={styles.dateBox}>
           <Text style={styles.date}>{formatDayWithWeekday(record.date)}</Text>
-          {record.injection ? (
+          {showGlp1 && record.injection ? (
             <Text style={styles.injection} accessibilityLabel="주사한 날">
               💉
             </Text>

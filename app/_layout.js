@@ -1,42 +1,94 @@
-import { ActivityIndicator, View } from 'react-native';
+import { ActivityIndicator, Pressable, Text, View } from 'react-native';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
 import { colors } from '../constants/theme';
 import { AuthProvider, useAuth } from '../lib/auth';
+import { ProfileProvider, useProfile } from '../lib/profile';
+import { supabase } from '../lib/supabase';
 
-// 앱 전체의 가장 바깥 틀.
-// 로그인 했으면 (tabs) 탭 화면, 안 했으면 login 화면만 열 수 있다. (Stack.Protected)
-// 로그인/로그아웃하면 알아서 맞는 화면으로 넘어간다.
+// 앱 전체의 가장 바깥 틀. 어떤 화면을 열 수 있는지 정한다 (Stack.Protected):
+//   로그인 안 함            → login
+//   로그인 + 프로필 없음     → onboarding (처음 설정)
+//   로그인 + 프로필 있음     → (tabs), exercise-form, my-info
+// 로그인/로그아웃/프로필 저장을 하면 알아서 맞는 화면으로 넘어간다.
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <RootNavigator />
-      <StatusBar style="auto" />
+      <ProfileProvider>
+        <RootNavigator />
+        <StatusBar style="auto" />
+      </ProfileProvider>
     </AuthProvider>
   );
 }
 
+const centerStyle = {
+  flex: 1,
+  alignItems: 'center',
+  justifyContent: 'center',
+  padding: 24,
+  backgroundColor: colors.background,
+};
+
 function RootNavigator() {
   const { session, isLoading } = useAuth();
+  const profileState = useProfile();
+  const isLoggedIn = Boolean(session);
 
-  // 저장된 로그인 정보를 확인하는 아주 짧은 동안은 빙글빙글 표시
-  if (isLoading) {
+  // 저장된 로그인 정보·프로필을 확인하는 짧은 동안은 빙글빙글 표시
+  if (isLoading || (isLoggedIn && profileState.status === 'loading')) {
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background }}>
+      <View style={centerStyle}>
         <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
 
-  const isLoggedIn = Boolean(session);
+  // 프로필을 못 불러왔을 때: "없음"으로 착각해서 처음 설정을 띄우면 안 되므로 다시 시도 화면
+  if (isLoggedIn && profileState.status === 'error') {
+    return (
+      <View style={centerStyle}>
+        <Text style={{ fontSize: 17, lineHeight: 24, color: colors.text, textAlign: 'center' }}>
+          내 정보를 불러오지 못했어요.{'\n'}인터넷 연결을 확인해 주세요.
+        </Text>
+        <Pressable
+          onPress={profileState.reload}
+          style={{
+            marginTop: 20,
+            paddingHorizontal: 28,
+            height: 52,
+            borderRadius: 14,
+            backgroundColor: colors.primary,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+          accessibilityRole="button"
+        >
+          <Text style={{ fontSize: 18, fontWeight: '700', color: '#fff' }}>다시 시도</Text>
+        </Pressable>
+        <Pressable onPress={() => supabase.auth.signOut()} style={{ marginTop: 16, padding: 8 }} hitSlop={8}>
+          <Text style={{ fontSize: 15, color: colors.subText, textDecorationLine: 'underline' }}>로그아웃</Text>
+        </Pressable>
+      </View>
+    );
+  }
+
+  const hasProfile = Boolean(profileState.profile);
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Protected guard={isLoggedIn}>
+      <Stack.Protected guard={isLoggedIn && hasProfile}>
         <Stack.Screen name="(tabs)" />
         {/* 운동 추가/수정: 아래에서 올라오는 창(모달) */}
         <Stack.Screen name="exercise-form" options={{ presentation: 'modal', headerShown: true }} />
+        <Stack.Screen
+          name="my-info"
+          options={{ headerShown: true, title: '내 정보', headerBackTitle: '리포트', headerTintColor: colors.primary }}
+        />
+      </Stack.Protected>
+      <Stack.Protected guard={isLoggedIn && !hasProfile}>
+        <Stack.Screen name="onboarding" />
       </Stack.Protected>
       <Stack.Protected guard={!isLoggedIn}>
         <Stack.Screen name="login" />

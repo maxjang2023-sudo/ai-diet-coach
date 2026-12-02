@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
+import { Pressable } from 'react-native';
+import { router, Tabs } from 'expo-router';
 import { colors } from '../../constants/theme';
 
 // 화면 아래 탭 3개를 정의한다. name은 같은 폴더의 파일 이름과 같아야 한다.
@@ -30,6 +31,18 @@ export default function TabLayout() {
           title: '리포트',
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="stats-chart-outline" size={size} color={color} />
+          ),
+          // 오른쪽 위 "내 정보" 버튼
+          headerRight: () => (
+            <Pressable
+              onPress={() => router.push('/my-info')}
+              hitSlop={10}
+              style={{ marginRight: 16 }}
+              accessibilityRole="button"
+              accessibilityLabel="내 정보"
+            >
+              <Ionicons name="person-circle-outline" size={28} color={colors.primary} />
+            </Pressable>
           ),
         }}
       />

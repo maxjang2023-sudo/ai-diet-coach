@@ -14,9 +14,12 @@ import { useHeaderHeight } from 'expo-router/react-navigation';
 
 import FormSection from '../../components/form-section';
 import ScoreButtons from '../../components/score-buttons';
+import TodayTargetCard from '../../components/today-target-card';
 import { colors } from '../../constants/theme';
-import { addDays, formatKoreanDate, isDateKey, todayKey } from '../../lib/date';
+import { addDays, formatDayWithWeekday, formatKoreanDate, isDateKey, todayKey } from '../../lib/date';
+import { useProfile } from '../../lib/profile';
 import { loadDailyRecord, saveDailyRecord } from '../../lib/storage';
+import { useNutritionTargets } from '../../lib/use-nutrition-targets';
 
 // "오늘 기록" 탭: 매일 기록 입력 화면 (엑셀 기록표와 같은 항목, 같은 순서)
 
@@ -114,6 +117,11 @@ export default function TodayScreen() {
   // 상태: loading(불러오는 중) / idle(평소) / loaded(저장된 기록 불러옴) / saving / saved / save-error / load-error
   const [status, setStatus] = useState('loading');
 
+  // 부작용·주사한 날은 GLP-1 모드일 때만 보인다. (숨겨도 불러온 값은 그대로 들고 있다가 다시 저장 → 지워지지 않음)
+  const { profile } = useProfile();
+  const isGlp1 = profile?.mode === 'GLP-1';
+  const { targets, loading: targetsLoading, refresh: refreshTargets } = useNutritionTargets();
+
   // 리포트 탭에서 기록 줄을 누르면 { date, t } 를 받아 그 날짜를 연다.
   // (t는 누를 때마다 바뀌는 값 → 같은 날짜를 다시 눌러도 다시 열림)
   const { date: requestedDate, t: requestNonce } = useLocalSearchParams();
@@ -164,6 +172,7 @@ export default function TodayScreen() {
     try {
       await saveDailyRecord(dateKey, formToRecord(form));
       setStatus('saved');
+      refreshTargets(); // 체중이 바뀌었을 수 있으니 목표 다시 계산
     } catch (e) {
       setStatus('save-error');
     }
@@ -171,7 +180,7 @@ export default function TodayScreen() {
 
   const isToday = dateKey === today;
   const isBusy = status === 'loading' || status === 'saving';
-  const showSafety = SIDE_EFFECTS.some((s) => form.sideEffects[s.key] === 3);
+  const showSafety = isGlp1 && SIDE_EFFECTS.some((s) => form.sideEffects[s.key] === 3);
 
   const statusText = {
     loading: '불러오는 중…',
@@ -193,6 +202,14 @@ export default function TodayScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       >
+        {/* 오늘 목표 (단백질은 아래 입력칸 값이 바로 반영됨) */}
+        <TodayTargetCard
+          title={isToday ? '오늘 목표' : `목표 · ${formatDayWithWeekday(dateKey)} 입력 기준`}
+          targets={targets}
+          loading={targetsLoading}
+          proteinText={form.protein}
+        />
+
         {/* 1. 날짜 */}
         <View style={styles.dateRow}>
           <Pressable
@@ -253,7 +270,8 @@ export default function TodayScreen() {
           />
         </FormSection>
 
-        {/* 4. 부작용 */}
+        {/* 4. 부작용 (GLP-1 모드만) */}
+        {isGlp1 ? (
         <FormSection title="부작용" hint="0 없음 · 1 약간 · 2 불편함 · 3 일상에 지장">
           {SIDE_EFFECTS.map((s) => (
             <View key={s.key} style={styles.sideRow}>
@@ -274,6 +292,7 @@ export default function TodayScreen() {
             </View>
           ) : null}
         </FormSection>
+        ) : null}
 
         {/* 5. 물 */}
         <FormSection title="물 (L)" hint="− / + 버튼은 0.25L씩">
@@ -344,7 +363,8 @@ export default function TodayScreen() {
           />
         </FormSection>
 
-        {/* 9. 주사한 날 */}
+        {/* 9. 주사한 날 (GLP-1 모드만) */}
+        {isGlp1 ? (
         <FormSection title="주사한 날">
           <View style={styles.switchRow}>
             <Text style={styles.switchLabel}>{form.injection ? '주사했어요' : '주사 안 했어요'}</Text>
@@ -357,6 +377,7 @@ export default function TodayScreen() {
             />
           </View>
         </FormSection>
+        ) : null}
 
         {/* 10. 메모 */}
         <FormSection title="메모">
