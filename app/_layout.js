@@ -82,6 +82,8 @@ function RootNavigator() {
         <Stack.Screen name="(tabs)" />
         {/* 운동 추가/수정: 아래에서 올라오는 창(모달) */}
         <Stack.Screen name="exercise-form" options={{ presentation: 'modal', headerShown: true }} />
+        {/* 음식 추가/수정: 아래에서 올라오는 창(모달) */}
+        <Stack.Screen name="meal-form" options={{ presentation: 'modal', headerShown: true }} />
         <Stack.Screen
           name="my-info"
           options={{ headerShown: true, title: '내 정보', headerBackTitle: '리포트', headerTintColor: colors.primary }}

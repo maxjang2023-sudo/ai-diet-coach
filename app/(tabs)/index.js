@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Pressable,
@@ -9,7 +9,7 @@ import {
   TextInput,
   View,
 } from 'react-native';
-import { useLocalSearchParams } from 'expo-router';
+import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
 import FormSection from '../../components/form-section';
@@ -17,8 +17,10 @@ import ScoreButtons from '../../components/score-buttons';
 import TodayTargetCard from '../../components/today-target-card';
 import { colors } from '../../constants/theme';
 import { addDays, formatDayWithWeekday, formatKoreanDate, isDateKey, todayKey } from '../../lib/date';
+import { mealTotals } from '../../lib/meal-plan';
+import { formatNumber } from '../../lib/number-input';
 import { useProfile } from '../../lib/profile';
-import { loadDailyRecord, saveDailyRecord } from '../../lib/storage';
+import { loadDailyRecord, loadMeals, saveDailyRecord } from '../../lib/storage';
 import { useNutritionTargets } from '../../lib/use-nutrition-targets';
 
 // "오늘 기록" 탭: 매일 기록 입력 화면 (엑셀 기록표와 같은 항목, 같은 순서)
@@ -122,6 +124,22 @@ export default function TodayScreen() {
   const isGlp1 = profile?.mode === 'GLP-1';
   const { targets, loading: targetsLoading, refresh: refreshTargets } = useNutritionTargets();
 
+  // 그날 식사 기록 합계 (식사 탭에서 바뀔 수 있으니 이 탭에 들어올 때마다 다시 불러옴)
+  const [mealSum, setMealSum] = useState(null); // { date, totals }
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      loadMeals({ from: dateKey, to: dateKey })
+        .then((meals) => active && setMealSum({ date: dateKey, totals: mealTotals(meals) }))
+        .catch(() => active && setMealSum(null)); // 못 불러오면 직접 입력한 값 사용
+      return () => {
+        active = false;
+      };
+    }, [dateKey])
+  );
+  const dayMeals = mealSum && mealSum.date === dateKey ? mealSum.totals : null;
+  const hasMeals = Boolean(dayMeals && dayMeals.count > 0);
+
   // 리포트 탭에서 기록 줄을 누르면 { date, t } 를 받아 그 날짜를 연다.
   // (t는 누를 때마다 바뀌는 값 → 같은 날짜를 다시 눌러도 다시 열림)
   const { date: requestedDate, t: requestNonce } = useLocalSearchParams();
@@ -202,12 +220,13 @@ export default function TodayScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       >
-        {/* 오늘 목표 (단백질은 아래 입력칸 값이 바로 반영됨) */}
+        {/* 오늘 목표: 단백질은 그날 식사 기록이 있으면 식사 합계, 없으면 아래 입력칸 값 */}
         <TodayTargetCard
-          title={isToday ? '오늘 목표' : `목표 · ${formatDayWithWeekday(dateKey)} 입력 기준`}
+          title={isToday ? '오늘 목표' : `목표 · ${formatDayWithWeekday(dateKey)} 기준`}
           targets={targets}
           loading={targetsLoading}
-          proteinText={form.protein}
+          protein={hasMeals ? dayMeals.proteinG : toNumber(form.protein)}
+          proteinSource={hasMeals ? '식사 기록 합계' : '직접 입력'}
         />
 
         {/* 1. 날짜 */}
@@ -336,6 +355,11 @@ export default function TodayScreen() {
             />
             <Text style={styles.unit}>g</Text>
           </View>
+          {hasMeals ? (
+            <Text style={styles.mealHint}>
+              식사 기록 합계: {dayMeals.proteinG === null ? '—' : formatNumber(dayMeals.proteinG, 1)}g
+            </Text>
+          ) : null}
         </FormSection>
 
         {/* 7. 수면 */}
@@ -458,6 +482,7 @@ const styles = StyleSheet.create({
   },
   centerText: { textAlign: 'center' },
   unit: { fontSize: 18, color: colors.subText, minWidth: 28 },
+  mealHint: { marginTop: 8, fontSize: 14, color: colors.subText },
 
   stepButton: {
     width: 52,
