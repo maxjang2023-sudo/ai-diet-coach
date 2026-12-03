@@ -19,7 +19,7 @@ import { useProfile } from '../../lib/profile';
 import { loadDailyRecords } from '../../lib/storage';
 import { movingAverage, summarizeWeight, weightEntries } from '../../lib/weight-stats';
 
-// "리포트" 탭: 요약 카드 → 체중 그래프 → 기록 목록
+// "리포트" 탭: 주간 리포트 버튼 → 요약 카드 → 체중 그래프 → 기록 목록
 // (로그아웃은 오른쪽 위 "내 정보" 화면으로 옮김)
 // 탭에 들어올 때마다, 그리고 아래로 당기면 Supabase에서 새로 불러온다.
 
@@ -86,6 +86,14 @@ export default function ReportScreen() {
 
   const header = (
     <View>
+      <Pressable
+        onPress={() => router.push('/weekly-report')}
+        style={({ pressed }) => [styles.weeklyButton, pressed && styles.weeklyPressed]}
+        accessibilityRole="button"
+      >
+        <Text style={styles.weeklyText}>주간 리포트</Text>
+      </Pressable>
+
       {loadError ? (
         <Text style={styles.error}>기록을 불러오지 못했어요. 아래로 당겨 다시 시도해 주세요.</Text>
       ) : null}
@@ -153,6 +161,17 @@ export default function ReportScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 32, flexGrow: 1 },
+
+  weeklyButton: {
+    height: 52,
+    borderRadius: 14,
+    backgroundColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  weeklyPressed: { opacity: 0.85 },
+  weeklyText: { fontSize: 18, fontWeight: '700', color: '#fff' },
 
   error: { marginBottom: 12, fontSize: 15, fontWeight: '600', color: '#C62828', textAlign: 'center' },
 

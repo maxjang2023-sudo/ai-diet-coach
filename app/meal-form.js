@@ -24,6 +24,7 @@ import MealTypePicker from '../components/meal/meal-type-picker';
 import { colors } from '../constants/theme';
 import { addDays, formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { displayFoodName } from '../lib/food-nutrition';
+import { markMealSaved } from '../lib/last-saved-meal';
 import { MEAL_TYPES } from '../lib/meal-plan';
 import { requestReschedule } from '../lib/notifications';
 import { addMeals, deleteMeal, loadMeal, loadMeals, loadRecentFoods, saveMeal } from '../lib/storage';
@@ -117,6 +118,7 @@ export default function MealFormScreen() {
     setMessage('');
     try {
       await saveMeal({ id: original?.id, date: entryDate, mealType, ...food, memo });
+      markMealSaved(entryDate, mealType); // 식사 탭에 "방금 기록한 끼니" 카드 보여주기
       requestReschedule(); // 저녁 알림 문구(안 적은 끼니) 다시 예약
       router.back();
     } catch (e) {
@@ -144,6 +146,7 @@ export default function MealFormScreen() {
           amountG: m.amountG,
         }))
       );
+      markMealSaved(entryDate, mealType);
       requestReschedule();
       router.back();
     } catch (e) {

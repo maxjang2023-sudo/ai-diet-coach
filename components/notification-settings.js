@@ -21,6 +21,7 @@ import {
 const ITEMS = [
   { key: 'morning', title: '아침 미션', desc: '오늘 목표 칼로리·단백질과 오늘의 미션 1가지' },
   { key: 'evening', title: '저녁 체크인', desc: '아직 안 적은 기록(체중·끼니·운동) 안내' },
+  { key: 'weekly', title: '주간 리포트', desc: '매주 월요일, 지난주 체중 평균 변화', dayLabel: '매주 월요일' },
 ];
 
 const MINUTE_STEP = 10;
@@ -36,7 +37,7 @@ export default function NotificationSettings() {
   const [settings, setSettings] = useState(null); // null = 불러오는 중
   const [notice, setNotice] = useState(''); // 안내 문구
   const [noticeIsError, setNoticeIsError] = useState(false);
-  const [testing, setTesting] = useState(false);
+  const [testing, setTesting] = useState(null); // 예약 중인 테스트: 'morning' | 'weekly' | null
 
   useEffect(() => {
     let active = true;
@@ -87,16 +88,16 @@ export default function NotificationSettings() {
     apply({ ...settings, [key]: { ...settings[key], ...time } });
   }
 
-  async function handleTest() {
-    setTesting(true);
+  async function handleTest(kind) {
+    setTesting(kind);
     try {
-      const ok = await sendTestNotification();
+      const ok = await sendTestNotification(kind);
       if (ok) showNotice('10초 뒤에 테스트 알림이 와요. 홈 화면으로 나가서 기다려 보세요.');
       else showNotice(DENIED_MESSAGE, true);
     } catch {
       showNotice('테스트 알림을 예약하지 못했어요.', true);
     } finally {
-      setTesting(false);
+      setTesting(null);
     }
   }
 
@@ -125,7 +126,10 @@ export default function NotificationSettings() {
 
             {s.enabled ? (
               <View style={styles.timeRow}>
-                <Text style={styles.timeText}>{formatTime(s.hour, s.minute)}</Text>
+                <Text style={styles.timeText}>
+                  {item.dayLabel ? `${item.dayLabel}\n` : ''}
+                  {formatTime(s.hour, s.minute)}
+                </Text>
                 <View style={styles.stepGroup}>
                   <StepButton label="시 −" onPress={() => changeTime(item.key, 'hour', -1)} />
                   <StepButton label="시 +" onPress={() => changeTime(item.key, 'hour', 1)} />
@@ -142,14 +146,24 @@ export default function NotificationSettings() {
 
       <Text style={styles.hint}>분은 10분 단위로 바뀌어요. 바꾸면 바로 적용돼요.</Text>
 
-      <Pressable
-        onPress={handleTest}
-        disabled={testing}
-        style={({ pressed }) => [styles.testButton, (pressed || testing) && styles.pressed]}
-        accessibilityRole="button"
-      >
-        <Text style={styles.testText}>{testing ? '예약 중…' : '테스트 알림 보내기 (10초 뒤)'}</Text>
-      </Pressable>
+      <Text style={styles.testTitle}>테스트 알림 보내기 (10초 뒤)</Text>
+      <View style={styles.testRow}>
+        {[
+          { kind: 'morning', label: '아침 미션' },
+          { kind: 'weekly', label: '주간 리포트' },
+        ].map((t) => (
+          <Pressable
+            key={t.kind}
+            onPress={() => handleTest(t.kind)}
+            disabled={testing !== null}
+            style={({ pressed }) => [styles.testButton, (pressed || testing === t.kind) && styles.pressed]}
+            accessibilityRole="button"
+            accessibilityLabel={`${t.label} 테스트 알림 보내기`}
+          >
+            <Text style={styles.testText}>{testing === t.kind ? '예약 중…' : t.label}</Text>
+          </Pressable>
+        ))}
+      </View>
 
       {notice ? (
         <Text style={[styles.notice, noticeIsError && styles.noticeError]} accessibilityRole="alert">
@@ -194,8 +208,11 @@ const styles = StyleSheet.create({
   },
   stepText: { fontSize: 16, fontWeight: '600', color: colors.primary },
   hint: { marginTop: 10, fontSize: 13, color: colors.subText },
+  testTitle: { marginTop: 14, fontSize: 15, fontWeight: '600', color: colors.text },
+  testRow: { flexDirection: 'row', gap: 8 },
   testButton: {
-    marginTop: 12,
+    flex: 1,
+    marginTop: 8,
     height: 50,
     borderRadius: 12,
     borderWidth: 1.5,

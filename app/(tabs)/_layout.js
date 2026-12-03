@@ -2,14 +2,14 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Pressable } from 'react-native';
 import { router, Tabs } from 'expo-router';
 import { colors } from '../../constants/theme';
-import { useNotificationScheduler, useOpenTodayOnNotificationTap } from '../../lib/notifications';
+import { useNotificationScheduler, useNotificationTapNavigation } from '../../lib/notifications';
 
 // 화면 아래 탭 4개를 정의한다. name은 같은 폴더의 파일 이름과 같아야 한다.
 // 순서: 오늘 기록 / 식사 / 운동 / 리포트
 export default function TabLayout() {
   // 로그인 + 프로필이 있을 때만 이 화면이 열리므로, 알림 예약·알림 누르기 처리는 여기서 한다.
   useNotificationScheduler();
-  useOpenTodayOnNotificationTap();
+  useNotificationTapNavigation();
 
   return (
     <Tabs screenOptions={{ tabBarActiveTintColor: colors.primary }}>
