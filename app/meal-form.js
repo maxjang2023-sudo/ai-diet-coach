@@ -25,6 +25,7 @@ import { colors } from '../constants/theme';
 import { addDays, formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { displayFoodName } from '../lib/food-nutrition';
 import { MEAL_TYPES } from '../lib/meal-plan';
+import { requestReschedule } from '../lib/notifications';
 import { addMeals, deleteMeal, loadMeal, loadMeals, loadRecentFoods, saveMeal } from '../lib/storage';
 
 // 음식 추가/수정 창 (아래에서 올라오는 모달). 화면 조각은 components/meal/ 에 있다.
@@ -116,6 +117,7 @@ export default function MealFormScreen() {
     setMessage('');
     try {
       await saveMeal({ id: original?.id, date: entryDate, mealType, ...food, memo });
+      requestReschedule(); // 저녁 알림 문구(안 적은 끼니) 다시 예약
       router.back();
     } catch (e) {
       setStatus('idle');
@@ -142,6 +144,7 @@ export default function MealFormScreen() {
           amountG: m.amountG,
         }))
       );
+      requestReschedule();
       router.back();
     } catch (e) {
       setStatus('idle');
@@ -159,6 +162,7 @@ export default function MealFormScreen() {
           setStatus('deleting');
           try {
             await deleteMeal(original.id);
+            requestReschedule();
             router.back();
           } catch (e) {
             setStatus('idle');

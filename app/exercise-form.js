@@ -23,6 +23,7 @@ import ScoreButtons from '../components/score-buttons';
 import { colors } from '../constants/theme';
 import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { CATEGORIES, STRENGTH } from '../lib/exercise-stats';
+import { requestReschedule } from '../lib/notifications';
 import { toNumber, toText } from '../lib/number-input';
 import {
   deleteExerciseLog,
@@ -215,6 +216,7 @@ export default function ExerciseFormScreen() {
         rpe: form.rpe,
         memo: form.memo.trim(),
       });
+      requestReschedule(); // 저녁 알림 문구(운동 기록) 다시 예약
       router.back();
     } catch (e) {
       setStatus('idle');
@@ -232,6 +234,7 @@ export default function ExerciseFormScreen() {
           setStatus('deleting');
           try {
             await deleteExerciseLog(original.id);
+            requestReschedule();
             router.back();
           } catch (e) {
             setStatus('idle');

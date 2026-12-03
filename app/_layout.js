@@ -10,7 +10,7 @@ import { supabase } from '../lib/supabase';
 // 앱 전체의 가장 바깥 틀. 어떤 화면을 열 수 있는지 정한다 (Stack.Protected):
 //   로그인 안 함            → login
 //   로그인 + 프로필 없음     → onboarding (처음 설정)
-//   로그인 + 프로필 있음     → (tabs), exercise-form, my-info
+//   로그인 + 프로필 있음     → (tabs), exercise-form, meal-form, my-info, coach-history
 // 로그인/로그아웃/프로필 저장을 하면 알아서 맞는 화면으로 넘어간다.
 export default function RootLayout() {
   return (
@@ -87,6 +87,18 @@ function RootNavigator() {
         <Stack.Screen
           name="my-info"
           options={{ headerShown: true, title: '내 정보', headerBackTitle: '리포트', headerTintColor: colors.primary }}
+        />
+        <Stack.Screen
+          name="coach-history"
+          options={{
+            headerShown: true,
+            title: '지난 코멘트',
+            headerBackTitle: '오늘 기록',
+            headerTintColor: colors.primary,
+            // iOS 26+ 에서는 제목줄이 기본으로 투명해서 목록이 뒤로 비쳐 보이고,
+            // 당겨서 새로고침 표시도 상태 표시줄 쪽에 나온다 → 이 화면은 불투명하게
+            headerTransparent: false,
+          }}
         />
       </Stack.Protected>
       <Stack.Protected guard={isLoggedIn && !hasProfile}>

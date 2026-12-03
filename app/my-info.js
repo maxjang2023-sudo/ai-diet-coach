@@ -3,18 +3,20 @@ import { Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, V
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
 import FormSection from '../components/form-section';
+import NotificationSettings from '../components/notification-settings';
 import ProfileField from '../components/profile/profile-field';
 import TargetsSummary from '../components/profile/targets-summary';
 import { colors } from '../constants/theme';
 import { useAuth } from '../lib/auth';
 import { targetsForProfile } from '../lib/nutrition-targets';
+import { requestReschedule } from '../lib/notifications';
 import { useProfile } from '../lib/profile';
 import { formToProfile, profileToForm, validateProfile } from '../lib/profile-form';
 import { loadLatestWeight } from '../lib/storage';
 import { supabase } from '../lib/supabase';
 
 // "내 정보" 화면: 리포트 탭 오른쪽 위 버튼으로 연다.
-// 프로필 수정 + 모드 변경 + 로그아웃. 입력을 바꾸면 아래 목표가 바로 다시 계산된다.
+// 프로필 수정 + 모드 변경 + 알림 설정 + 로그아웃. 입력을 바꾸면 아래 목표가 바로 다시 계산된다.
 
 const SECTIONS = [
   { key: 'nickname', title: '닉네임' },
@@ -68,6 +70,7 @@ export default function MyInfoScreen() {
       const saved = await save(formToProfile(form));
       setForm(profileToForm(saved));
       setStatus('saved');
+      requestReschedule(); // 목표 숫자가 바뀌었을 수 있으니 알림 문구 다시 예약
     } catch (e) {
       setStatus('idle');
       setMessage('저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
@@ -120,6 +123,13 @@ export default function MyInfoScreen() {
           {status === 'saved' ? '저장됨 ✓' : ' '}
         </Text>
 
+        {/* 알림 설정: 바꾸면 바로 적용 (위 저장 버튼과 상관없음) */}
+        <View style={styles.notificationBox}>
+          <FormSection title="알림 설정">
+            <NotificationSettings />
+          </FormSection>
+        </View>
+
         <View style={styles.logoutBox}>
           {session?.user?.email ? <Text style={styles.account}>{session.user.email} 로 로그인됨</Text> : null}
           <Pressable
@@ -152,6 +162,7 @@ const styles = StyleSheet.create({
   disabled: { opacity: 0.5 },
   status: { marginTop: 10, textAlign: 'center', fontSize: 16, color: colors.subText },
   statusSaved: { color: colors.primary, fontWeight: '700' },
+  notificationBox: { marginTop: 20 },
   logoutBox: { marginTop: 28 },
   account: { textAlign: 'center', fontSize: 14, color: colors.subText, marginBottom: 10 },
   logout: {

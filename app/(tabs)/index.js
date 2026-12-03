@@ -19,6 +19,7 @@ import TodayTargetCard from '../../components/today-target-card';
 import { colors } from '../../constants/theme';
 import { addDays, formatDayWithWeekday, formatKoreanDate, isDateKey, todayKey } from '../../lib/date';
 import { mealTotals } from '../../lib/meal-plan';
+import { requestReschedule } from '../../lib/notifications';
 import { formatNumber } from '../../lib/number-input';
 import { useProfile } from '../../lib/profile';
 import { loadDailyRecord, loadMeals, saveDailyRecord } from '../../lib/storage';
@@ -192,6 +193,7 @@ export default function TodayScreen() {
       await saveDailyRecord(dateKey, formToRecord(form));
       setStatus('saved');
       refreshTargets(); // 체중이 바뀌었을 수 있으니 목표 다시 계산
+      requestReschedule(); // 알림 문구도 최신 기록으로 다시 예약
     } catch (e) {
       setStatus('save-error');
     }

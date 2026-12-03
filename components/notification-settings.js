@@ -1,0 +1,210 @@
+import { useEffect, useState } from 'react';
+import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
+
+import { colors } from '../constants/theme';
+import {
+  DEFAULT_SETTINGS,
+  formatTime,
+  loadNotificationSettings,
+  saveNotificationSettings,
+} from '../lib/notification-settings';
+import {
+  ensurePermission,
+  getPermissionStatus,
+  requestReschedule,
+  sendTestNotification,
+} from '../lib/notifications';
+
+// 내 정보 화면의 "알림 설정" 칸: 알림마다 켜기/끄기 + 시간 바꾸기 + 테스트 알림.
+// 바꾸면 바로 이 기기에 저장하고 알림 예약을 다시 건다. (아래 "저장" 버튼과 상관없음)
+
+const ITEMS = [
+  { key: 'morning', title: '아침 미션', desc: '오늘 목표 칼로리·단백질과 오늘의 미션 1가지' },
+  { key: 'evening', title: '저녁 체크인', desc: '아직 안 적은 기록(체중·끼니·운동) 안내' },
+];
+
+const MINUTE_STEP = 10;
+const DENIED_MESSAGE = '알림이 꺼져 있어요. 아이폰 설정 > Expo Go > 알림에서 켤 수 있어요.';
+
+function shiftTime({ hour, minute }, part, direction) {
+  if (part === 'hour') return { hour: (hour + direction + 24) % 24, minute };
+  const total = (hour * 60 + Math.round(minute / MINUTE_STEP) * MINUTE_STEP + direction * MINUTE_STEP + 1440) % 1440;
+  return { hour: Math.floor(total / 60), minute: total % 60 };
+}
+
+export default function NotificationSettings() {
+  const [settings, setSettings] = useState(null); // null = 불러오는 중
+  const [notice, setNotice] = useState(''); // 안내 문구
+  const [noticeIsError, setNoticeIsError] = useState(false);
+  const [testing, setTesting] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    (async () => {
+      const loaded = await loadNotificationSettings();
+      if (!active) return;
+      setSettings(loaded);
+      // 켜 둔 알림이 있는데 아이폰 설정에서 알림이 꺼져 있으면 안내
+      if ((loaded.morning.enabled || loaded.evening.enabled) && (await getPermissionStatus()) === 'denied') {
+        if (active) showNotice(DENIED_MESSAGE, true);
+      }
+    })();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  function showNotice(text, isError = false) {
+    setNotice(text);
+    setNoticeIsError(isError);
+  }
+
+  async function apply(next) {
+    setSettings(next);
+    try {
+      await saveNotificationSettings(next);
+      requestReschedule();
+    } catch {
+      showNotice('설정을 저장하지 못했어요. 다시 시도해 주세요.', true);
+    }
+  }
+
+  async function toggle(key, value) {
+    if (value) {
+      // 처음 켤 때만 아이폰이 권한을 물어본다
+      const ok = await ensurePermission();
+      if (!ok) {
+        showNotice(DENIED_MESSAGE, true);
+        return;
+      }
+    }
+    showNotice(value ? `${ITEMS.find((i) => i.key === key).title} 알림을 켰어요.` : '');
+    apply({ ...settings, [key]: { ...settings[key], enabled: value } });
+  }
+
+  function changeTime(key, part, direction) {
+    const time = shiftTime(settings[key], part, direction);
+    apply({ ...settings, [key]: { ...settings[key], ...time } });
+  }
+
+  async function handleTest() {
+    setTesting(true);
+    try {
+      const ok = await sendTestNotification();
+      if (ok) showNotice('10초 뒤에 테스트 알림이 와요. 홈 화면으로 나가서 기다려 보세요.');
+      else showNotice(DENIED_MESSAGE, true);
+    } catch {
+      showNotice('테스트 알림을 예약하지 못했어요.', true);
+    } finally {
+      setTesting(false);
+    }
+  }
+
+  const current = settings ?? DEFAULT_SETTINGS;
+
+  return (
+    <View>
+      {ITEMS.map((item) => {
+        const s = current[item.key];
+        return (
+          <View key={item.key} style={styles.item}>
+            <View style={styles.row}>
+              <View style={styles.flex}>
+                <Text style={styles.title}>{item.title}</Text>
+                <Text style={styles.desc}>{item.desc}</Text>
+              </View>
+              <Switch
+                value={s.enabled}
+                onValueChange={(v) => toggle(item.key, v)}
+                disabled={!settings}
+                trackColor={{ false: colors.border, true: colors.primary }}
+                thumbColor="#fff"
+                accessibilityLabel={`${item.title} 알림`}
+              />
+            </View>
+
+            {s.enabled ? (
+              <View style={styles.timeRow}>
+                <Text style={styles.timeText}>{formatTime(s.hour, s.minute)}</Text>
+                <View style={styles.stepGroup}>
+                  <StepButton label="시 −" onPress={() => changeTime(item.key, 'hour', -1)} />
+                  <StepButton label="시 +" onPress={() => changeTime(item.key, 'hour', 1)} />
+                </View>
+                <View style={styles.stepGroup}>
+                  <StepButton label="분 −" onPress={() => changeTime(item.key, 'minute', -1)} />
+                  <StepButton label="분 +" onPress={() => changeTime(item.key, 'minute', 1)} />
+                </View>
+              </View>
+            ) : null}
+          </View>
+        );
+      })}
+
+      <Text style={styles.hint}>분은 10분 단위로 바뀌어요. 바꾸면 바로 적용돼요.</Text>
+
+      <Pressable
+        onPress={handleTest}
+        disabled={testing}
+        style={({ pressed }) => [styles.testButton, (pressed || testing) && styles.pressed]}
+        accessibilityRole="button"
+      >
+        <Text style={styles.testText}>{testing ? '예약 중…' : '테스트 알림 보내기 (10초 뒤)'}</Text>
+      </Pressable>
+
+      {notice ? (
+        <Text style={[styles.notice, noticeIsError && styles.noticeError]} accessibilityRole="alert">
+          {notice}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
+
+function StepButton({ label, onPress }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [styles.step, pressed && styles.pressed]}
+      accessibilityRole="button"
+      accessibilityLabel={label.replace('−', '빼기').replace('+', '더하기')}
+      hitSlop={4}
+    >
+      <Text style={styles.stepText}>{label}</Text>
+    </Pressable>
+  );
+}
+
+const styles = StyleSheet.create({
+  flex: { flex: 1 },
+  item: { paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
+  title: { fontSize: 18, fontWeight: '600', color: colors.text },
+  desc: { marginTop: 2, fontSize: 14, color: colors.subText },
+  timeRow: { marginTop: 10, flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
+  timeText: { minWidth: 92, fontSize: 20, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
+  stepGroup: { flexDirection: 'row', gap: 6 },
+  step: {
+    minWidth: 52,
+    height: 44,
+    paddingHorizontal: 8,
+    borderRadius: 10,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepText: { fontSize: 16, fontWeight: '600', color: colors.primary },
+  hint: { marginTop: 10, fontSize: 13, color: colors.subText },
+  testButton: {
+    marginTop: 12,
+    height: 50,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  testText: { fontSize: 17, fontWeight: '600', color: colors.primary },
+  pressed: { opacity: 0.6 },
+  notice: { marginTop: 10, fontSize: 15, lineHeight: 22, color: colors.primary, fontWeight: '600' },
+  noticeError: { color: colors.warningText },
+});

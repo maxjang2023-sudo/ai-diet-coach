@@ -1,6 +1,6 @@
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 
 import { colors } from '../constants/theme';
 import { fetchCoachStatus, requestCoachFeedback } from '../lib/ai-coach';
@@ -89,6 +89,14 @@ export default function CoachCard({ dateKey, profile, targets }) {
       <Text style={styles.remaining}>
         {remaining === null ? ' ' : `오늘 남은 횟수: ${remaining}${limit ? ` / ${limit}` : ''}회`}
       </Text>
+
+      <Pressable
+        onPress={() => router.push('/coach-history')}
+        style={({ pressed }) => [styles.historyButton, pressed && styles.pressed]}
+        accessibilityRole="button"
+      >
+        <Text style={styles.historyText}>지난 코멘트 보기</Text>
+      </Pressable>
       <Text style={styles.disclaimer}>
         AI가 만든 참고용 코멘트예요. 몸 상태나 약에 관한 판단은 담당 의료진과 상담하세요.
       </Text>
@@ -115,5 +123,15 @@ const styles = StyleSheet.create({
   loadingRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   buttonText: { fontSize: 18, fontWeight: '700', color: '#fff' },
   remaining: { marginTop: 8, textAlign: 'center', fontSize: 14, color: colors.subText },
+  historyButton: {
+    marginTop: 10,
+    height: 48,
+    borderRadius: 12,
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  historyText: { fontSize: 17, fontWeight: '600', color: colors.primary },
   disclaimer: { marginTop: 6, fontSize: 12, lineHeight: 17, color: colors.subText },
 });
