@@ -12,6 +12,7 @@ import {
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
+import CoachCard from '../../components/coach-card';
 import FormSection from '../../components/form-section';
 import ScoreButtons from '../../components/score-buttons';
 import TodayTargetCard from '../../components/today-target-card';
@@ -437,6 +438,9 @@ export default function TodayScreen() {
         >
           {statusText ?? ' '}
         </Text>
+
+        {/* AI 코치 한마디 (오늘 날짜에서만) */}
+        {isToday ? <CoachCard dateKey={dateKey} profile={profile} targets={targets} /> : null}
       </ScrollView>
     </KeyboardAvoidingView>
   );
