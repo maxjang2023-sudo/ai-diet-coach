@@ -2,14 +2,14 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { colors } from '../../constants/theme';
-import { describeServing } from '../../lib/food-nutrition';
+import { describeServing, displayBrand } from '../../lib/food-nutrition';
 import { searchFoods } from '../../lib/storage';
 
 // 음식 검색창 + 결과 목록. 결과를 누르면 onPick(음식) (lib/food-nutrition 맨 위의 검색 결과 모양)
 // 결과가 없으면 onTypeName(검색어) 로 "이 이름으로 직접 입력" 을 할 수 있다.
 
 const DEBOUNCE_MS = 300;
-export const SOURCE_NOTE = '영양 정보 출처: 식품의약품안전처 식품영양성분 데이터베이스';
+export const SOURCE_NOTE = '영양 정보 출처: 식품의약품안전처 식품영양성분 데이터베이스 (음식 · 가공식품)';
 
 export default function FoodSearch({ onPick, onTypeName }) {
   const [query, setQuery] = useState('');
@@ -93,7 +93,7 @@ export default function FoodSearch({ onPick, onTypeName }) {
                 </Text>
                 {f.brand ? (
                   <Text style={styles.resultBrand} numberOfLines={1}>
-                    {f.brand}
+                    {displayBrand(f.brand)}
                   </Text>
                 ) : null}
               </View>

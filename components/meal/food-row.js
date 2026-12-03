@@ -1,6 +1,7 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../../constants/theme';
+import { displayFoodName } from '../../lib/food-nutrition';
 import { formatNumber } from '../../lib/number-input';
 
 // 끼니 카드 안의 음식 한 줄: 이름 · 양 · kcal · 단백질. 누르면 onPress(meal) → 수정
@@ -18,7 +19,7 @@ export default function FoodRow({ meal, onPress }) {
     >
       <View style={styles.left}>
         <Text style={styles.name} numberOfLines={1}>
-          {meal.foodName}
+          {displayFoodName(meal.foodName)}
           {meal.amountText ? <Text style={styles.amount}> · {meal.amountText}</Text> : null}
         </Text>
         {meal.memo ? (

@@ -23,6 +23,7 @@ import FoodEntryFields, {
 import MealTypePicker from '../components/meal/meal-type-picker';
 import { colors } from '../constants/theme';
 import { addDays, formatKoreanDate, isDateKey, todayKey } from '../lib/date';
+import { displayFoodName } from '../lib/food-nutrition';
 import { MEAL_TYPES } from '../lib/meal-plan';
 import { addMeals, deleteMeal, loadMeal, loadMeals, loadRecentFoods, saveMeal } from '../lib/storage';
 
@@ -149,7 +150,7 @@ export default function MealFormScreen() {
   }
 
   function handleDelete() {
-    Alert.alert('이 음식을 삭제할까요?', `${original.foodName} 기록이 지워져요.`, [
+    Alert.alert('이 음식을 삭제할까요?', `${displayFoodName(original.foodName)} 기록이 지워져요.`, [
       { text: '취소', style: 'cancel' },
       {
         text: '삭제',

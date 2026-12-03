@@ -41,3 +41,12 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+# Supabase Edge Function 비밀 키 (공공데이터 인증키 등)
+supabase/functions/.env
+
+# 데이터 넣기 스크립트용 Supabase secret key (절대 올리지 않음)
+scripts/.env.local
+
+# 공공데이터에서 받은 원본 데이터 (용량이 크고 다시 받을 수 있음)
+data/processed_raw/

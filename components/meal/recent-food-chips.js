@@ -1,6 +1,7 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { colors } from '../../constants/theme';
+import { displayFoodName } from '../../lib/food-nutrition';
 import { formatNumber } from '../../lib/number-input';
 
 // "최근 먹은 음식" 칩. 누르면 onPick(음식) — 이름·양·영양값이 모두 채워진다.
@@ -19,7 +20,7 @@ export default function RecentFoodChips({ foods, onPick }) {
             accessibilityRole="button"
           >
             <Text style={styles.name} numberOfLines={1}>
-              {f.foodName}
+              {displayFoodName(f.foodName)}
               {f.amountText ? ` · ${f.amountText}` : ''}
             </Text>
             {f.kcal !== null ? <Text style={styles.kcal}>{formatNumber(f.kcal, 0)} kcal</Text> : null}

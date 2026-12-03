@@ -1,11 +1,12 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { colors } from '../../constants/theme';
-import { describeServing, SERVING_MULTIPLIERS, servingAmount, unitOf } from '../../lib/food-nutrition';
-import { cleanNumber, formatNumber } from '../../lib/number-input';
+import { describeServing, displayBrand, multiplierLabel, SERVING_MULTIPLIERS, servingAmount, unitOf } from '../../lib/food-nutrition';
+import { cleanNumber } from '../../lib/number-input';
 
 // 검색으로 고른 음식의 양 고르기: 0.5 / 1 / 1.5 / 2인분 버튼 + 직접 g(ml) 입력.
-// 1인분 정보가 없으면 직접 입력만.
+// 가공식품은 인분 대신 0.5 / 1 / 1.5 / 2개 (1개 = 포장 1개 무게).
+// 1인분(포장 무게) 정보가 없으면 직접 입력만. 단위는 영양값 기준(g 또는 ml)을 따른다.
 // food: 검색 결과, multiplier: 고른 인분(직접 입력이면 null), amountInput: 직접 입력칸 글자
 // onChange({ multiplier, amountInput }), onClear(): 고른 음식 해제
 export default function ServingPicker({ food, multiplier, amountInput, onChange, onClear }) {
@@ -18,7 +19,7 @@ export default function ServingPicker({ food, multiplier, amountInput, onChange,
         <View style={styles.flex}>
           <Text style={styles.name} numberOfLines={2}>
             {food.name}
-            {food.brand ? <Text style={styles.brand}> · {food.brand}</Text> : null}
+            {food.brand ? <Text style={styles.brand}> · {displayBrand(food.brand)}</Text> : null}
           </Text>
           <Text style={styles.info}>{describeServing(food)}</Text>
         </View>
@@ -40,7 +41,7 @@ export default function ServingPicker({ food, multiplier, amountInput, onChange,
                 accessibilityState={{ selected }}
               >
                 <Text style={[styles.buttonText, selected && styles.buttonTextSelected]}>
-                  {formatNumber(m, 1)}인분
+                  {multiplierLabel(food, m)}
                 </Text>
               </Pressable>
             );
