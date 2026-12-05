@@ -11,6 +11,7 @@ import ServingPicker from '../meal/serving-picker';
 // 사진 기록 확인 화면의 음식 한 줄:
 //   AI 추정 → foods 후보(최대 5개, 첫 번째 기본 선택) → 양(인분 버튼/g 입력) → 계산된 영양값 → 빼기
 // item: lib/photo-meal.js 의 한 줄 모양, onChange(바꿀 값들), onRemove()
+//   (식단 추천 확인 화면도 이 카드를 쓴다: item.label = 맨 위 제목, 예: "추천 양: 2/3공기 (140g)")
 export default function PhotoItemCard({ item, index, onChange, onRemove }) {
   const [searching, setSearching] = useState(item.ai === null && !item.food); // 직접 추가한 줄은 검색창부터
   const n = itemNutrition(item);
@@ -30,7 +31,9 @@ export default function PhotoItemCard({ item, index, onChange, onRemove }) {
     <View style={styles.card}>
       <View style={styles.header}>
         <Text style={styles.number}>{index + 1}</Text>
-        <Text style={styles.estimate}>{item.ai ? aiEstimateText(item.ai, item.food) : '직접 추가한 음식'}</Text>
+        <Text style={styles.estimate}>
+          {item.ai ? aiEstimateText(item.ai, item.food) : item.label ?? '직접 추가한 음식'}
+        </Text>
         <Pressable
           onPress={onRemove}
           hitSlop={8}

@@ -19,6 +19,7 @@ import { useNutritionTargets } from '../../lib/use-nutrition-targets';
 // 끼니 권장 칼로리는 "먹은 만큼 다음 끼니 자동 조정" (lib/meal-plan.js)
 // 탭에 들어올 때마다(추가/수정 창을 닫고 돌아올 때 포함) 새로 불러온다. (사진 분석 남은 횟수도)
 // 끼니 카드의 "사진으로 추가" → 사진 고르기 → app/photo-meal.js (분석 → 확인·수정 → 저장)
+// 끼니 카드의 "추천 보기" (기록 없는 끼니만) → app/recommend-meal.js (추천 → 확인·수정 → 저장)
 
 export default function MealScreen() {
   const [dateKey, setDateKey] = useState(todayKey());
@@ -113,6 +114,11 @@ export default function MealScreen() {
     ? `오늘 남은 사진 분석 ${photoStatus.remaining}/${photoStatus.limit}`
     : null;
 
+  // "추천 보기" (아직 기록 없는 끼니): 남은 권장 칼로리에 맞는 식단 3개 → 고르면 확인 후 저장
+  function openRecommend(mealType) {
+    router.push({ pathname: '/recommend-meal', params: { date: dateKey, mealType } });
+  }
+
   function openEdit(meal) {
     router.push({ pathname: '/meal-form', params: { id: String(meal.id) } });
   }
@@ -144,6 +150,7 @@ export default function MealScreen() {
           photoBusy={photoBusy}
           photoRemainingText={photoRemainingText}
           onPressFood={openEdit}
+          onRecommend={() => openRecommend(p.label)}
         />
       ))}
     </ScrollView>

@@ -8,10 +8,22 @@ import FoodRow from './food-row';
 // plan: planMealTargets() 결과의 끼니 한 줄 { label, baseKcal, eaten, eatenKcal, recommendedKcal }
 // foods: 그 끼니 음식들, onAdd(), onPressFood(meal)
 // onPhoto(): "사진으로 추가" (없으면 버튼 숨김), photoBusy: 사진 고르는 중, photoRemainingText: "오늘 남은 사진 분석 7/10"
+// onRecommend(): "추천 보기" (아직 기록 없는 끼니에만 보임 → app/recommend-meal.js)
 const DASH = '—';
 const kcal = (n) => (n === null || n === undefined ? DASH : `${formatNumber(n, 0)} kcal`);
 
-export default function MealCard({ plan, foods, onAdd, onPressFood, onPhoto, photoBusy, photoRemainingText }) {
+export default function MealCard({
+  plan,
+  foods,
+  onAdd,
+  onPressFood,
+  onPhoto,
+  photoBusy,
+  photoRemainingText,
+  onRecommend,
+}) {
+  // "추천 보기"는 아직 아무것도 기록하지 않은 끼니에만
+  const showRecommend = Boolean(onRecommend) && !plan.eaten && foods.length === 0;
   return (
     <View style={styles.card}>
       <View style={styles.header}>
@@ -35,15 +47,29 @@ export default function MealCard({ plan, foods, onAdd, onPressFood, onPhoto, pho
         <FoodRow key={String(m.id)} meal={m} onPress={onPressFood} />
       ))}
 
+      {showRecommend ? (
+        <View style={styles.buttons}>
+          <Pressable
+            onPress={onAdd}
+            style={({ pressed }) => [styles.add, pressed && styles.pressed]}
+            accessibilityRole="button"
+            accessibilityLabel={`${plan.label}에 음식 추가`}
+          >
+            <Text style={styles.addText}>+ 음식 추가</Text>
+          </Pressable>
+        </View>
+      ) : null}
       <View style={styles.buttons}>
-        <Pressable
-          onPress={onAdd}
-          style={({ pressed }) => [styles.add, pressed && styles.pressed]}
-          accessibilityRole="button"
-          accessibilityLabel={`${plan.label}에 음식 추가`}
-        >
-          <Text style={styles.addText}>+ 음식 추가</Text>
-        </Pressable>
+        {!showRecommend ? (
+          <Pressable
+            onPress={onAdd}
+            style={({ pressed }) => [styles.add, pressed && styles.pressed]}
+            accessibilityRole="button"
+            accessibilityLabel={`${plan.label}에 음식 추가`}
+          >
+            <Text style={styles.addText}>+ 음식 추가</Text>
+          </Pressable>
+        ) : null}
         {onPhoto ? (
           <Pressable
             onPress={onPhoto}
@@ -53,6 +79,16 @@ export default function MealCard({ plan, foods, onAdd, onPressFood, onPhoto, pho
             accessibilityLabel={`${plan.label}에 사진으로 추가`}
           >
             <Text style={styles.photoText}>📷 사진으로 추가</Text>
+          </Pressable>
+        ) : null}
+        {showRecommend ? (
+          <Pressable
+            onPress={onRecommend}
+            style={({ pressed }) => [styles.add, styles.photo, pressed && styles.pressed]}
+            accessibilityRole="button"
+            accessibilityLabel={`${plan.label} 식단 추천 보기`}
+          >
+            <Text style={styles.photoText}>🍱 추천 보기</Text>
           </Pressable>
         ) : null}
       </View>
