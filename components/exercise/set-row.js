@@ -4,13 +4,15 @@ import { Animated, PanResponder, Pressable, StyleSheet, Text, TextInput, View } 
 import { colors } from '../../constants/theme';
 import { cleanNumber } from '../../lib/number-input';
 
-// 세트 표의 한 줄: 번호 | 무게 | 횟수 | 완료 | ×
+// 세트 표의 한 줄: 번호 | 무게 | 횟수(또는 초) | 완료 | ×
 // 왼쪽으로 밀면 뒤에 숨은 "삭제" 버튼이 나온다. (× 버튼으로도 삭제)
-// set: { weight: '60', reps: '10', completed: false }  (입력 중이라 글자로 들고 있음)
+// set: { weight: '60', reps: '10', sec: '', completed: false, warmup: false }  (입력 중이라 글자로 들고 있음)
+// label: 번호 칸 글자 (본 세트 '1', '2'… / 워밍업 'W'), timed: true 면 횟수 대신 초 입력
 
 export const ACTION_WIDTH = 76;
 
-export default function SetRow({ number, set, onChange, onDelete }) {
+export default function SetRow({ label, set, timed = false, onChange, onDelete }) {
+  const number = set.warmup ? '워밍업' : label; // 읽어 주기용
   const translateX = useRef(new Animated.Value(0)).current;
   const isOpen = useRef(false);
 
@@ -53,7 +55,7 @@ export default function SetRow({ number, set, onChange, onDelete }) {
       </Pressable>
 
       <Animated.View style={[styles.row, { transform: [{ translateX }] }]} {...pan.panHandlers}>
-        <Text style={styles.number}>{number}</Text>
+        <Text style={[styles.number, set.warmup && styles.warmup]}>{label}</Text>
         <TextInput
           style={[styles.input, set.completed && styles.inputDone]}
           value={set.weight}
@@ -63,15 +65,27 @@ export default function SetRow({ number, set, onChange, onDelete }) {
           placeholderTextColor={colors.subText}
           accessibilityLabel={`${number}세트 무게`}
         />
-        <TextInput
-          style={[styles.input, set.completed && styles.inputDone]}
-          value={set.reps}
-          onChangeText={(t) => onChange({ reps: cleanNumber(t, 0) })}
-          keyboardType="number-pad"
-          placeholder="—"
-          placeholderTextColor={colors.subText}
-          accessibilityLabel={`${number}세트 횟수`}
-        />
+        {timed ? (
+          <TextInput
+            style={[styles.input, set.completed && styles.inputDone]}
+            value={set.sec}
+            onChangeText={(t) => onChange({ sec: cleanNumber(t, 0) })}
+            keyboardType="number-pad"
+            placeholder="—"
+            placeholderTextColor={colors.subText}
+            accessibilityLabel={`${number}세트 시간 초`}
+          />
+        ) : (
+          <TextInput
+            style={[styles.input, set.completed && styles.inputDone]}
+            value={set.reps}
+            onChangeText={(t) => onChange({ reps: cleanNumber(t, 0) })}
+            keyboardType="number-pad"
+            placeholder="—"
+            placeholderTextColor={colors.subText}
+            accessibilityLabel={`${number}세트 횟수`}
+          />
+        )}
         <Pressable
           onPress={() => onChange({ completed: !set.completed })}
           style={[styles.check, set.completed && styles.checkOn]}
@@ -120,6 +134,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   number: { width: COLUMN.number, textAlign: 'center', fontSize: 17, fontWeight: '700', color: colors.text },
+  warmup: { color: colors.subText, fontSize: 15 },
   input: {
     flex: 1,
     borderWidth: 1.5,

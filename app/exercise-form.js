@@ -25,6 +25,7 @@ import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { CATEGORIES, STRENGTH } from '../lib/exercise-stats';
 import { requestReschedule } from '../lib/notifications';
 import { toNumber, toText } from '../lib/number-input';
+import { isTimedExerciseName } from '../lib/workout-recommend';
 import {
   deleteExerciseLog,
   loadExerciseLog,
@@ -44,7 +45,7 @@ const CARDIO = ['유산소', '하이록스'];
 const usesSets = (category) => category === STRENGTH || category === '기타';
 const usesCardio = (category) => CARDIO.includes(category) || category === '기타';
 
-const emptySet = () => ({ key: newSetKey(), weight: '', reps: '', completed: false });
+const emptySet = () => ({ key: newSetKey(), weight: '', reps: '', sec: '', completed: false, warmup: false });
 
 const EMPTY_FORM = {
   category: STRENGTH,
@@ -54,6 +55,8 @@ const EMPTY_FORM = {
   distance: '',
   rpe: null,
   memo: '',
+  timed: false, // 시간으로 하는 운동(플랭크 등): 세트에 횟수 대신 초
+  completed: true, // 유산소·하이록스·기타의 완료 표시 (직접 추가는 완료. 루틴으로 미리 만든 기록은 꺼져 있음)
 };
 
 // 저장된 세트(숫자) → 입력용 세트(글자). keepCompleted=false 면 완료 체크를 끈다 (지난번 불러오기)
@@ -62,9 +65,15 @@ function setsToForm(sets, keepCompleted = true) {
     key: newSetKey(),
     weight: toText(s.weightKg),
     reps: toText(s.reps),
+    sec: toText(s.durationSec),
     completed: keepCompleted ? s.completed : false,
+    warmup: Boolean(s.warmup),
   }));
 }
+
+// 세트에 시간이 적혀 있거나, 루틴의 시간 운동 이름이면 초로 입력
+const isTimedEntry = (name, sets) =>
+  (sets ?? []).some((s) => s.durationSec !== null && s.durationSec !== undefined) || isTimedExerciseName(name);
 
 function entryToForm(e) {
   const category = CATEGORIES.includes(e.category) ? e.category : '기타';
@@ -77,19 +86,21 @@ function entryToForm(e) {
     distance: toText(e.distanceKm),
     rpe: e.rpe ?? null,
     memo: e.memo ?? '',
+    timed: isTimedEntry(e.name, e.sets),
+    completed: e.completed !== false,
   };
 }
 
-// 무게도 횟수도 비어 있는 세트 줄은 저장하지 않는다
-function filledSets(sets) {
-  return setsFromForm(sets).filter((s) => s.weightKg !== null || s.reps !== null);
+// 무게·횟수·시간이 모두 비어 있는 세트 줄은 저장하지 않는다
+function filledSets(sets, timed) {
+  return setsFromForm(sets, timed).filter((s) => s.weightKg !== null || s.reps !== null || s.durationSec !== null);
 }
 
 // 입력 확인. 문제가 있으면 한국어 안내 문장, 없으면 ''
 function validate(form) {
   if (!form.name.trim()) return '종목 이름을 입력해 주세요.';
-  if (form.category === STRENGTH && !filledSets(form.sets).some((s) => s.reps)) {
-    return '근력은 횟수를 적은 세트가 하나 이상 있어야 해요.';
+  if (form.category === STRENGTH && !filledSets(form.sets, form.timed).some((s) => !s.warmup && (s.reps || s.durationSec))) {
+    return form.timed ? '시간(초)을 적은 세트가 하나 이상 있어야 해요.' : '근력은 횟수를 적은 세트가 하나 이상 있어야 해요.';
   }
   if (CARDIO.includes(form.category) && toNumber(form.duration) === null && toNumber(form.distance) === null) {
     return '시간이나 거리 중 하나는 입력해 주세요.';
@@ -189,7 +200,7 @@ export default function ExerciseFormScreen() {
   }
 
   function loadPreviousSets() {
-    update({ sets: setsToForm(previous.sets, false) });
+    update({ sets: setsToForm(previous.sets, false), timed: isTimedEntry(previous.name, previous.sets) });
   }
 
   const isBusy = status !== 'idle';
@@ -210,17 +221,23 @@ export default function ExerciseFormScreen() {
         category: form.category,
         name: form.name,
         // 지금 구분에서 안 보이는 입력은 비워서 저장
-        sets: showSets ? filledSets(form.sets) : [],
+        sets: showSets ? filledSets(form.sets, form.timed) : [],
         durationMin: cardio ? toNumber(form.duration) : null,
         distanceKm: cardio ? toNumber(form.distance) : null,
         rpe: form.rpe,
         memo: form.memo.trim(),
+        // 근력은 세트 완료(✓)로 세므로 기록 자체는 완료. 그 밖은 화면의 완료 체크
+        completed: form.category === STRENGTH ? true : form.completed,
       });
       requestReschedule(); // 저녁 알림 문구(운동 기록) 다시 예약
       router.back();
     } catch (e) {
       setStatus('idle');
-      setMessage('저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
+      setMessage(
+        e?.code === 'NEEDS_SET_COLUMNS'
+          ? '시간·워밍업 세트는 아직 저장할 수 없어요. (서버 준비 중)'
+          : '저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'
+      );
     }
   }
 
@@ -293,7 +310,7 @@ export default function ExerciseFormScreen() {
         >
           <ExerciseNameField
             value={form.name}
-            onChange={(name) => update({ name })}
+            onChange={(name) => update(isTimedExerciseName(name) ? { name, timed: true } : { name })}
             suggestions={names[form.category]}
             placeholder={form.category === STRENGTH ? '예: 스쿼트' : '예: 러닝'}
           />
@@ -309,7 +326,24 @@ export default function ExerciseFormScreen() {
             }
           >
             {previous ? <PreviousHint previous={previous} onLoad={loadPreviousSets} /> : null}
-            <SetTable sets={form.sets} onChange={(sets) => update({ sets })} />
+            {/* 횟수 / 시간(초) 고르기: 플랭크처럼 시간으로 하는 운동은 초 */}
+            <View style={styles.unitRow}>
+              {[
+                [false, '횟수로 기록'],
+                [true, '시간(초)으로 기록'],
+              ].map(([value, label]) => (
+                <Pressable
+                  key={label}
+                  onPress={() => update({ timed: value })}
+                  style={[styles.unitItem, form.timed === value && styles.unitOn]}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: form.timed === value }}
+                >
+                  <Text style={[styles.unitText, form.timed === value && styles.unitTextOn]}>{label}</Text>
+                </Pressable>
+              ))}
+            </View>
+            <SetTable sets={form.sets} timed={form.timed} onChange={(sets) => update({ sets })} />
           </FormSection>
         ) : null}
 
@@ -319,6 +353,22 @@ export default function ExerciseFormScreen() {
             hint={form.category === '기타' ? '선택 입력이에요' : '둘 중 하나는 입력해 주세요'}
           >
             <CardioFields duration={form.duration} distance={form.distance} onChange={update} />
+          </FormSection>
+        ) : null}
+
+        {form.category !== STRENGTH ? (
+          <FormSection title="완료" hint="체크한 운동만 그날 요약·주간 리포트에 들어가요">
+            <Pressable
+              onPress={() => update({ completed: !form.completed })}
+              style={styles.doneRow}
+              accessibilityRole="checkbox"
+              accessibilityState={{ checked: form.completed }}
+            >
+              <View style={[styles.doneBox, form.completed && styles.doneBoxOn]}>
+                <Text style={[styles.doneMark, form.completed && styles.doneMarkOn]}>✓</Text>
+              </View>
+              <Text style={styles.doneText}>{form.completed ? '완료' : '미완료'}</Text>
+            </Pressable>
           </FormSection>
         ) : null}
 
@@ -368,6 +418,35 @@ export default function ExerciseFormScreen() {
 }
 
 const styles = StyleSheet.create({
+  doneRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
+  doneBox: {
+    width: 40,
+    height: 40,
+    borderRadius: 10,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  doneBoxOn: { backgroundColor: colors.primary, borderColor: colors.primary },
+  doneMark: { fontSize: 20, fontWeight: '700', color: colors.border },
+  doneMarkOn: { color: '#fff' },
+  doneText: { fontSize: 17, color: colors.text },
+  unitRow: { flexDirection: 'row', gap: 8, marginBottom: 10 },
+  unitItem: {
+    flex: 1,
+    height: 40,
+    borderRadius: 10,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    backgroundColor: '#fff',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  unitOn: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
+  unitText: { fontSize: 15, color: colors.text },
+  unitTextOn: { color: colors.primary, fontWeight: '700' },
   flex: { flex: 1 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 48, backgroundColor: colors.background, flexGrow: 1 },

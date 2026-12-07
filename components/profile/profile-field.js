@@ -2,7 +2,15 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { colors } from '../../constants/theme';
 import { cleanNumber } from '../../lib/number-input';
-import { ACTIVITY_OPTIONS, KOREAN_PREF_OPTIONS, MODE_OPTIONS, SEX_OPTIONS } from '../../lib/profile-form';
+import {
+  ACTIVITY_OPTIONS,
+  KOREAN_PREF_OPTIONS,
+  MODE_OPTIONS,
+  SEX_OPTIONS,
+  WORKOUT_DAYS_OPTIONS,
+  WORKOUT_LEVEL_OPTIONS,
+  WORKOUT_PLACE_OPTIONS,
+} from '../../lib/profile-form';
 import ChoiceList from './choice-list';
 import Glp1Fields from './glp1-fields';
 
@@ -45,6 +53,23 @@ export default function ProfileField({ fieldKey, form, onChange, autoFocus = fal
         options={KOREAN_PREF_OPTIONS}
         value={form.koreanPref ?? '보통'}
         onChange={(v) => onChange({ koreanPref: v })}
+      />
+    );
+  }
+
+  // 운동 추천 설정 (가로 선택 3개)
+  const workout = {
+    workoutPlace: [WORKOUT_PLACE_OPTIONS, '헬스장'],
+    workoutLevel: [WORKOUT_LEVEL_OPTIONS, '초급'],
+    workoutDays: [WORKOUT_DAYS_OPTIONS, 3],
+  }[fieldKey];
+  if (workout) {
+    return (
+      <ChoiceList
+        horizontal
+        options={workout[0]}
+        value={form[fieldKey] ?? workout[1]}
+        onChange={(v) => onChange({ [fieldKey]: v })}
       />
     );
   }

@@ -28,7 +28,13 @@ const SECTIONS = [
   { key: 'activityLevel', title: '활동량' },
   { key: 'mode', title: '관리 방식 (모드)', hint: '모드를 바꿔도 예전에 저장한 기록은 지워지지 않아요.' },
   { key: 'koreanPref', title: '한식 비중', hint: '식단 추천에서 한식을 얼마나 자주 보여 줄지 정해요. (간식은 상관없음)' },
+  { key: 'workoutPlace', title: '운동 장소', hint: '운동 탭의 추천 루틴에 쓰여요.' },
+  { key: 'workoutLevel', title: '운동 레벨' },
+  { key: 'workoutDays', title: '주 운동 횟수' },
 ];
+
+// 저장 못 한 설정 이름 (DB 에 칸이 아직 없을 때)
+const FIELD_LABELS = { koreanPref: '한식 비중', workoutPlace: '운동 장소', workoutLevel: '운동 레벨', workoutDays: '주 운동 횟수' };
 
 export default function MyInfoScreen() {
   const { session } = useAuth();
@@ -71,9 +77,10 @@ export default function MyInfoScreen() {
       const saved = await save(formToProfile(form));
       setForm(profileToForm(saved));
       setStatus('saved');
-      if (saved.koreanPrefUnsaved) {
-        // DB 에 korean_pref 칸이 아직 없음 (supabase/sql/profiles_korean_pref.sql 실행 전)
-        setMessage('한식 비중은 아직 저장되지 않았어요. (서버 준비 중) 나머지는 저장됐어요.');
+      if (saved.unsavedFields?.length) {
+        // DB 에 칸이 아직 없음 (supabase/sql 의 SQL 실행 전)
+        const names = saved.unsavedFields.map((k) => FIELD_LABELS[k] ?? k).join('·');
+        setMessage(`${names}은(는) 아직 저장되지 않았어요. (서버 준비 중) 나머지는 저장됐어요.`);
       }
       requestReschedule(); // 목표 숫자가 바뀌었을 수 있으니 알림 문구 다시 예약
     } catch (e) {
