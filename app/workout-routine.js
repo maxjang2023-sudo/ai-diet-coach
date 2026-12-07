@@ -60,7 +60,7 @@ export default function WorkoutRoutineScreen() {
   );
 
   const program = profile
-    ? programFor({ place: profile.workoutPlace, level: profile.workoutLevel, days: profile.workoutDays })
+    ? programFor({ place: profile.workoutPlace, level: profile.workoutLevel, days: profile.workoutDays, mode: profile.mode })
     : null;
   const lightOk = Boolean(data && showLightOption(profile?.mode, data.todayRecord));
 
@@ -72,6 +72,17 @@ export default function WorkoutRoutineScreen() {
   }, [data, program, params.routine, light, lightOk]);
 
   const todayLogs = data ? data.logs.filter((e) => e.date === date) : [];
+
+  // 꼭 하는 유산소 (유산소·코어 데이): 고르기 체크 없이 보여 줌
+  const mustCardio = Boolean(plan?.routine.cardio && plan.routine.cardio.optional === false);
+  const cardioRow = mustCardio ? (
+    <View style={styles.cardioRow}>
+      <Text style={styles.kindTag}>유산소</Text>
+      <Text style={styles.cardioText}>
+        {plan.routine.cardio.name} {plan.routine.cardio.minutes}분
+      </Text>
+    </View>
+  ) : null;
 
   async function saveAll() {
     const entries = entriesForPlan(plan, date, { withCardio });
@@ -138,8 +149,9 @@ export default function WorkoutRoutineScreen() {
                 {program.place} · {program.level} · 주 {program.days}회
               </Text>
               <Text style={styles.summaryNumbers}>
-                운동 {plan.items.length}개 · 약 {plan.strengthMinutes}분
-                {plan.routine.cardio && withCardio ? ` · 유산소 포함 ${plan.totalMinutes}분` : ''}
+                {mustCardio
+                  ? `유산소 ${plan.routine.cardio.minutes}분 · 코어 ${plan.items.length}개 · 약 ${plan.totalMinutes}분`
+                  : `운동 ${plan.items.length}개 · 약 ${plan.strengthMinutes}분${plan.routine.cardio && withCardio ? ` · 유산소 포함 ${plan.totalMinutes}분` : ''}`}
               </Text>
             </View>
 
@@ -180,6 +192,9 @@ export default function WorkoutRoutineScreen() {
               </View>
             ) : null}
 
+            {/* 유산소·코어 데이: 유산소가 코어보다 먼저, 꼭 함(체크 없음) */}
+            {mustCardio && plan.routine.cardioFirst ? cardioRow : null}
+
             {plan.items.map(({ exercise, suggestion, warmupSet }, i) => (
               <ExerciseCard
                 key={`${exercise.name}-${i}`}
@@ -190,7 +205,8 @@ export default function WorkoutRoutineScreen() {
               />
             ))}
 
-            {plan.routine.cardio ? (
+            {mustCardio && !plan.routine.cardioFirst ? cardioRow : null}
+            {plan.routine.cardio && !mustCardio ? (
               <Pressable
                 onPress={() => setWithCardio((v) => !v)}
                 style={styles.cardioRow}

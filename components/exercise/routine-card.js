@@ -6,7 +6,7 @@ import { colors } from '../../constants/theme';
 import { addDays, todayKey } from '../../lib/date';
 import { useProfile } from '../../lib/profile';
 import { loadExerciseLogs } from '../../lib/storage';
-import { estimateMinutes, nextRoutine, programFor, todaySession } from '../../lib/workout-recommend';
+import { estimateMinutes, isCardioCoreDay, nextRoutine, programFor, todaySession } from '../../lib/workout-recommend';
 
 // 운동 탭 맨 위 "오늘의 추천 루틴" 카드.
 //   - 오늘 루틴 기록이 있으면: "오늘 루틴: 전신 A · 완료 3/16세트" + "이어서 하기"(운동 목록으로) + 다음 루틴은 내일부터
@@ -49,7 +49,12 @@ export default function RoutineCard({ todayHasLogs, onOpen, onContinue }) {
     );
   }
 
-  const program = programFor({ place: profile.workoutPlace, level: profile.workoutLevel, days: profile.workoutDays });
+  const program = programFor({
+    place: profile.workoutPlace,
+    level: profile.workoutLevel,
+    days: profile.workoutDays,
+    mode: profile.mode,
+  });
   const today = todayKey();
   const { routine } = nextRoutine(program, logs, { today }); // 오늘 기록은 빼고 → 오늘 한 루틴의 다음은 내일부터
   const strength = estimateMinutes(routine, { withCardio: false });
@@ -65,6 +70,7 @@ export default function RoutineCard({ todayHasLogs, onOpen, onContinue }) {
         <Text style={styles.name}>{session.name}</Text>
         <Text style={styles.numbers}>
           완료 {session.doneSets}/{session.totalSets}세트
+          {session.doneCardio ? ' · 유산소 완료' : ''}
         </Text>
         <Pressable
           onPress={onContinue}
@@ -106,11 +112,12 @@ export default function RoutineCard({ todayHasLogs, onOpen, onContinue }) {
       </View>
       <Text style={styles.name}>{routine.name}</Text>
       <Text style={styles.sub}>
-        {program.place} · {program.level} · 주 {program.days}회
+        {program.place} · {program.level} · 주 {program.days}회{program.glp1 ? ' · GLP-1 (근력 최대 4일)' : ''}
       </Text>
       <Text style={styles.numbers}>
-        운동 {routine.exercises.length}개 · 약 {strength}분
-        {routine.cardio ? ` (유산소 ${routine.cardio.minutes}분 포함 ${total}분)` : ''}
+        {isCardioCoreDay(routine)
+          ? `유산소 ${routine.cardio.minutes}분 · 코어 ${routine.exercises.length}개 · 약 ${total}분`
+          : `운동 ${routine.exercises.length}개 · 약 ${strength}분${routine.cardio ? ` (유산소 ${routine.cardio.minutes}분 포함 ${total}분)` : ''}`}
       </Text>
       <Pressable
         onPress={() => onOpen(routine.name)}

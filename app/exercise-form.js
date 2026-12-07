@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -17,18 +17,21 @@ import CardioFields from '../components/exercise/cardio-fields';
 import CategoryPicker from '../components/exercise/category-picker';
 import ExerciseNameField from '../components/exercise/exercise-name-field';
 import PreviousHint from '../components/exercise/previous-hint';
+import { BAR_HEIGHT, NextExerciseBar, RestTimerBar } from '../components/exercise/rest-timer-bar';
 import SetTable, { newSetKey, setsFromForm } from '../components/exercise/set-table';
 import FormSection from '../components/form-section';
 import ScoreButtons from '../components/score-buttons';
 import { colors } from '../constants/theme';
 import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { CATEGORIES, STRENGTH } from '../lib/exercise-stats';
-import { requestReschedule } from '../lib/notifications';
+import { cancelRestTimerAlert, requestReschedule, scheduleRestTimerAlert } from '../lib/notifications';
 import { toNumber, toText } from '../lib/number-input';
-import { isTimedExerciseName } from '../lib/workout-recommend';
+import { useProfile } from '../lib/profile';
+import { isTimedExerciseName, restSecondsFor } from '../lib/workout-recommend';
 import {
   deleteExerciseLog,
   loadExerciseLog,
+  loadExerciseLogs,
   loadExerciseNames,
   loadPreviousExercise,
   saveExerciseLog,
@@ -121,6 +124,12 @@ export default function ExerciseFormScreen() {
   // 상태: loading / idle / saving / deleting / load-error
   const [status, setStatus] = useState(editId ? 'loading' : 'idle');
   const [message, setMessage] = useState('');
+  const { profile } = useProfile();
+  // 휴식 타이머: { endAt(끝나는 시각 ms), totalSec } (null 이면 없음)
+  const [rest, setRest] = useState(null);
+  const [allSetsDone, setAllSetsDone] = useState(false); // 마지막 세트 ✓ 후 → "다음 운동" 버튼
+  const [dayLogs, setDayLogs] = useState([]); // 같은 날 운동들 (다음 운동 찾기)
+  const [barHeight, setBarHeight] = useState(BAR_HEIGHT); // 아래 막대의 실제 높이 (그만큼 스크롤 아래 여백)
 
   // 예전 종목 이름 (실패해도 입력은 되니 조용히 넘어감)
   useEffect(() => {
@@ -143,6 +152,10 @@ export default function ExerciseFormScreen() {
         }
         setOriginal(entry);
         setEntryDate(entry.date);
+        // 같은 날 운동 목록 (마지막 세트 ✓ 후 "다음 운동" 버튼용. 실패해도 입력은 됨)
+        loadExerciseLogs({ from: entry.date, to: entry.date })
+          .then((list) => active && setDayLogs(list))
+          .catch(() => {});
         setForm(entryToForm(entry));
         setStatus('idle');
       })
@@ -205,7 +218,59 @@ export default function ExerciseFormScreen() {
 
   const isBusy = status !== 'idle';
 
-  async function handleSave() {
+  // ───── 휴식 타이머 ─────
+  // 시간: 루틴 기록이면 그 루틴의 휴식 초, 아니면 주운동 90초 · 그 밖 60초 (lib/workout-recommend restSecondsFor)
+  function startRest() {
+    const sec = restSecondsFor(
+      { name: form.name, memo: form.memo },
+      { place: profile?.workoutPlace, level: profile?.workoutLevel, days: profile?.workoutDays, mode: profile?.mode }
+    );
+    setRest({ endAt: Date.now() + sec * 1000, totalSec: sec });
+    scheduleRestTimerAlert(sec); // 앱이 백그라운드에 가도 알 수 있게 끝나는 시각에 알림
+  }
+
+  function stopRest() {
+    setRest(null);
+    cancelRestTimerAlert();
+  }
+
+  function addRest15() {
+    if (!rest) return;
+    const endAt = rest.endAt + 15000;
+    setRest({ endAt, totalSec: rest.totalSec + 15 });
+    scheduleRestTimerAlert((endAt - Date.now()) / 1000);
+  }
+
+  const measureBar = useCallback((e) => setBarHeight(Math.ceil(e.nativeEvent.layout.height)), []);
+
+  // 타이머가 0이 됨 (진동은 막대가 함, 알림은 예약된 시각에 이미 나감)
+  const finishRest = useCallback(() => setRest(null), []);
+
+  // 세트 표가 바뀔 때: 근력 세트를 새로 ✓ 하면 휴식 타이머, 본 세트를 모두 ✓ 했으면 타이머 대신 "다음 운동"
+  function changeSets(sets) {
+    const prev = form.sets;
+    update({ sets });
+    if (form.category !== STRENGTH) return;
+    const working = sets.filter((x) => !x.warmup);
+    const done = working.length > 0 && working.every((x) => x.completed);
+    setAllSetsDone(done);
+    const newlyDone = sets.some((x) => x.completed && !prev.find((p) => p.key === x.key)?.completed);
+    if (!newlyDone) return;
+    if (done) stopRest();
+    else startRest(); // 다음 세트 ✓ 하면 예전 타이머·알림은 새것으로 바뀜
+  }
+
+  // 같은 날 이 운동 다음 순서의 운동 (없으면 null)
+  const nextEntry = (() => {
+    if (!original) return null;
+    const list = dayLogs.filter((e) => e.date === original.date);
+    const i = list.findIndex((e) => e.id === original.id);
+    return i >= 0 && i + 1 < list.length ? list[i + 1] : null;
+  })();
+  const showNext = allSetsDone && !rest && Boolean(nextEntry) && form.category === STRENGTH;
+
+  // goNext: 저장한 뒤 그 운동의 수정 화면으로 (없으면 창 닫기)
+  async function handleSave(goNext = null) {
     const problem = validate(form);
     if (problem) {
       setMessage(problem);
@@ -230,7 +295,8 @@ export default function ExerciseFormScreen() {
         completed: form.category === STRENGTH ? true : form.completed,
       });
       requestReschedule(); // 저녁 알림 문구(운동 기록) 다시 예약
-      router.back();
+      if (goNext) router.replace({ pathname: '/exercise-form', params: { id: String(goNext.id) } });
+      else router.back();
     } catch (e) {
       setStatus('idle');
       setMessage(
@@ -343,7 +409,7 @@ export default function ExerciseFormScreen() {
                 </Pressable>
               ))}
             </View>
-            <SetTable sets={form.sets} timed={form.timed} onChange={(sets) => update({ sets })} />
+            <SetTable sets={form.sets} timed={form.timed} onChange={changeSets} />
           </FormSection>
         ) : null}
 
@@ -394,7 +460,7 @@ export default function ExerciseFormScreen() {
         ) : null}
 
         <Pressable
-          onPress={handleSave}
+          onPress={() => handleSave()}
           disabled={isBusy}
           style={({ pressed }) => [styles.saveButton, pressed && styles.pressed, isBusy && styles.disabled]}
           accessibilityRole="button"
@@ -412,7 +478,24 @@ export default function ExerciseFormScreen() {
             <Text style={styles.deleteText}>{status === 'deleting' ? '삭제 중…' : '삭제'}</Text>
           </Pressable>
         ) : null}
+
+        {/* 아래 막대(휴식 타이머·다음 운동)가 보이는 동안: 막대 높이만큼 빈 공간 → 저장·삭제 버튼까지 스크롤할 수 있게 */}
+        {rest || showNext ? <View style={{ height: barHeight }} /> : null}
       </ScrollView>
+
+      {/* 화면 아래: 휴식 타이머 / 마지막 세트 후 "다음 운동" */}
+      {rest ? (
+        <RestTimerBar
+          endAt={rest.endAt}
+          totalSec={rest.totalSec}
+          onAdd15={addRest15}
+          onSkip={stopRest}
+          onFinish={finishRest}
+          onLayout={measureBar}
+        />
+      ) : showNext ? (
+        <NextExerciseBar nextName={nextEntry.name} saving={status === 'saving'} onNext={() => handleSave(nextEntry)} onLayout={measureBar} />
+      ) : null}
     </KeyboardAvoidingView>
   );
 }
