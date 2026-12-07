@@ -94,10 +94,11 @@ export default function RecommendMealScreen() {
       remainingProteinG,
       proteinShare: mealShareOf(plan, mealType),
       mode: profile?.mode,
+      koreanPref: profile?.koreanPref, // 한식 비중 ("내 정보"에서 고름, 없으면 보통)
       recentMeals,
     });
     return { eaten: Boolean(mealPlan?.eaten), remainingProteinG, result };
-  }, [ready, targets, recentMeals, date, mealType, profile?.mode]);
+  }, [ready, targets, recentMeals, date, mealType, profile?.mode, profile?.koreanPref]);
 
   function choose(rec) {
     setChosen({
@@ -350,6 +351,8 @@ function RecommendCard({ rec, onChoose }) {
         <Text style={styles.cardTotal}>
           합계 {formatNumber(rec.kcal, 0)}kcal · 단백질 {formatNumber(rec.proteinG, 0)}g
         </Text>
+        {/* 근거 한 줄 (숫자만): "단백질 24% · 채소 2가지 · 밥 1공기" */}
+        {rec.basis ? <Text style={styles.cardBasis}>{rec.basis}</Text> : null}
         <Text style={styles.cardDiff}>{diffText(rec.diffKcal)}</Text>
       </View>
 
@@ -418,6 +421,7 @@ const styles = StyleSheet.create({
     borderTopColor: colors.border,
   },
   cardTotal: { fontSize: 16, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
+  cardBasis: { marginTop: 2, fontSize: 15, color: colors.text, fontVariant: ['tabular-nums'] },
   cardDiff: { marginTop: 2, fontSize: 14, color: colors.subText, fontVariant: ['tabular-nums'] },
   chooseButton: {
     marginTop: 12,

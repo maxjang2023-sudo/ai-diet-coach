@@ -2,7 +2,7 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { colors } from '../../constants/theme';
 import { cleanNumber } from '../../lib/number-input';
-import { ACTIVITY_OPTIONS, MODE_OPTIONS, SEX_OPTIONS } from '../../lib/profile-form';
+import { ACTIVITY_OPTIONS, KOREAN_PREF_OPTIONS, MODE_OPTIONS, SEX_OPTIONS } from '../../lib/profile-form';
 import ChoiceList from './choice-list';
 import Glp1Fields from './glp1-fields';
 
@@ -36,6 +36,17 @@ export default function ProfileField({ fieldKey, form, onChange, autoFocus = fal
 
   if (fieldKey === 'sex') {
     return <ChoiceList horizontal options={SEX_OPTIONS} value={form.sex} onChange={(v) => onChange({ sex: v })} />;
+  }
+
+  if (fieldKey === 'koreanPref') {
+    return (
+      <ChoiceList
+        horizontal
+        options={KOREAN_PREF_OPTIONS}
+        value={form.koreanPref ?? '보통'}
+        onChange={(v) => onChange({ koreanPref: v })}
+      />
+    );
   }
 
   if (fieldKey === 'activityLevel') {

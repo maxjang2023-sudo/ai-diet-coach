@@ -2,7 +2,10 @@
   "_설명": [
     "추천 식단 원본 목록 (사람이 고치는 파일). 앱은 이 파일을 쓰지 않는다.",
     "node scripts/build-meal-templates.js 를 실행하면 foods 에서 음식을 찾아 lib/meal-templates.json 을 만든다.",
-    "category: 한식 / 일반식 / 편의점 / 외식 / 단백질간식",
+    "category: 한식 / 일반식 / 편의점 / 외식 / 단백질간식 / 식단식 (운동·다이어트 식단: 오트밀·닭가슴살·현미밥 등, 가공식품 재료 허용)",
+    "tags: 원본에 직접 적는 태그는 간편식(조리 없이 편의점·포장으로 바로 먹을 수 있음)과 한식(분류가 한식이 아닌 한국 음식, 예: 물냉면·조기구이 백반·김밥).",
+    "      고단백·저탄수·외식, 그리고 분류가 한식인 식단의 한식 태그는 build 스크립트가 붙인다. 한식 비중 규칙은 tags 의 한식으로 센다.",
+    "processed: 음식 줄에 true 면 그 음식만 가공식품도 찾는다 (예: 외식 햄버거 세트의 제로콜라).",
     "meals: 어울리는 끼니 (아침 / 점심 / 저녁 / 간식)",
     "items: query = foods 검색어 (foods 이름과 똑같이 쓰면 가장 정확), baseG = 기본 양(g 또는 ml),",
     "       adjustable = 양 조절 가능 (밥·면·빵처럼 쉬운 것만), stepG = 조절 단위,",
@@ -11,24 +14,28 @@
     "       portion 은 개수로 세는 음식에도 쓴다 (예: 구운란 1개 = 30g → 60g 은 2개)",
     "egg: 달걀 메뉴 표시 (자동). 식단에 달걀 메뉴가 있으면 달걀 곁들임(삶은달걀)은 안 붙인다.",
     "       serving = 한 그릇 메뉴(냉면·국수 등): 비율 조절 대신 1인분(baseG) 또는 곱빼기(1.5인분)만 고른다.",
+    "role: 음식 역할 (자동, 원본에 적으면 그 값). protein = 단백질 메인 / carb = 밥·면·빵 등 탄수 / veg = 채소 / soup = 국·찌개 / drink = 음료 / dish = 한 그릇 요리(양 고정) / other",
+    "       fixed: true 면 역할과 상관없이 양을 바꾸지 않는다.",
+    "mainType: 튀김 / 크림 — 메인이 튀김·크림인 식단 (아침·점심·저녁 추천에서 뺀다).",
     "sides (곁들임): 밥·면·빵을 최대(150%)까지 늘려도 목표 칼로리 −10% 에 못 미칠 때만 최대 2개(간식은 1개)까지 더한다. 같은 곁들임은 1개만.",
+    "       role = protein(단백질 곁들임) / carb(탄수 곁들임: 식단에 탄수 메뉴가 있으면 안 붙임) / fat",
     "       maxCount = 같은 곁들임 최대 개수(지금은 모두 1), meals = 어울리는 끼니, foodCategory = foods 식품 분류로 좁히기(선택)",
     "drink: 음료 표시 (검색어에 우유·두유·커피 등이 있으면 자동). 식단에 음료가 있으면 음료 곁들임은 안 붙인다.",
     "liquid: 국·찌개·음료 표시 (자동). 이게 아닌 음식은 foods 에서 g 기준 항목을 먼저 고른다.",
     "       곁들임은 일반 음식 DB 에 없으면 가공식품도 찾는다."
   ],
   "sides": [
-    { "id": "s_egg", "name": "삶은달걀", "query": "달걀_삶은것", "baseG": 50, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "개", "g": 50 } },
-    { "id": "s_milk", "name": "우유", "query": "서울우유", "baseG": 200, "maxCount": 1, "meals": ["아침", "점심", "간식"], "portion": { "name": "컵", "g": 200 } },
-    { "id": "s_banana", "name": "바나나", "query": "바나나", "foodCategory": "농산가공식품류", "baseG": 100, "maxCount": 1, "meals": ["아침", "점심", "간식"], "portion": { "name": "개", "g": 100 } },
-    { "id": "s_tofu", "name": "두부", "query": "부침두부", "baseG": 150, "maxCount": 1, "meals": ["아침", "점심", "저녁"], "portion": { "name": "모", "g": 300 } },
-    { "id": "s_chicken", "name": "닭가슴살", "query": "닭가슴살", "baseG": 100, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "팩", "g": 100 } },
-    { "id": "s_nuts", "name": "견과류", "query": "믹스넛", "baseG": 20, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "봉", "g": 20 } },
-    { "id": "s_sweetpotato", "name": "찐고구마", "query": "고구마_찐고구마", "baseG": 100, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"] }
+    { "id": "s_egg", "role": "protein", "name": "삶은달걀", "query": "달걀_삶은것", "baseG": 50, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "개", "g": 50 } },
+    { "id": "s_milk", "role": "protein", "name": "우유", "query": "서울우유", "baseG": 200, "maxCount": 1, "meals": ["아침", "점심", "간식"], "portion": { "name": "컵", "g": 200 } },
+    { "id": "s_banana", "role": "carb", "name": "바나나", "query": "바나나", "foodCategory": "농산가공식품류", "baseG": 100, "maxCount": 1, "meals": ["아침", "점심", "간식"], "portion": { "name": "개", "g": 100 } },
+    { "id": "s_tofu", "role": "protein", "name": "두부", "query": "부침두부", "baseG": 150, "maxCount": 1, "meals": ["아침", "점심", "저녁"], "portion": { "name": "모", "g": 300 } },
+    { "id": "s_chicken", "role": "protein", "name": "닭가슴살", "query": "닭가슴살", "baseG": 100, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "팩", "g": 100 } },
+    { "id": "s_nuts", "role": "fat", "name": "견과류", "query": "믹스넛", "baseG": 20, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "봉", "g": 20 } },
+    { "id": "s_sweetpotato", "role": "carb", "name": "찐고구마", "query": "고구마_찐고구마", "baseG": 100, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"] }
   ],
   "templates": [
     {
-      "id": "k01", "name": "제육볶음 정식", "category": "한식", "meals": ["점심", "저녁"],
+      "id": "k01", "name": "제육볶음 정식", "category": "한식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "돼지고기볶음(제육볶음)", "displayName": "제육볶음", "baseG": 150, "adjustable": false },
@@ -37,7 +44,7 @@
       ]
     },
     {
-      "id": "k02", "name": "김치찌개 정식", "category": "한식", "meals": ["점심", "저녁"],
+      "id": "k02", "name": "김치찌개 정식", "category": "한식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "김치찌개", "baseG": 300, "adjustable": false },
@@ -45,7 +52,7 @@
       ]
     },
     {
-      "id": "k03", "name": "고등어구이 정식", "category": "한식", "meals": ["점심", "저녁"],
+      "id": "k03", "name": "고등어구이 정식", "category": "한식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "고등어구이_석쇠", "displayName": "고등어구이", "baseG": 80, "adjustable": false },
@@ -54,7 +61,7 @@
       ]
     },
     {
-      "id": "k04", "name": "소불고기 정식", "category": "한식", "meals": ["점심", "저녁"],
+      "id": "k04", "name": "소불고기 정식", "category": "한식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "소불고기", "baseG": 150, "adjustable": false },
@@ -63,7 +70,7 @@
       ]
     },
     {
-      "id": "k05", "name": "순두부찌개 정식", "category": "한식", "meals": ["점심", "저녁"],
+      "id": "k05", "name": "순두부찌개 정식", "category": "한식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "순두부찌개_김치", "displayName": "김치순두부찌개", "baseG": 300, "adjustable": false },
@@ -71,7 +78,7 @@
       ]
     },
     {
-      "id": "k06", "name": "순대국밥", "category": "한식", "meals": ["점심", "저녁"],
+      "id": "k06", "name": "순대국밥", "category": "한식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "순대국", "baseG": 500, "adjustable": false },
         { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
@@ -79,22 +86,22 @@
       ]
     },
     {
-      "id": "k07", "name": "비빔밥 + 미역국", "category": "한식", "meals": ["점심", "저녁"],
+      "id": "k07", "name": "비빔밥 + 미역국", "category": "한식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "비빔밥", "baseG": 400, "adjustable": false },
         { "query": "미역국", "baseG": 250, "adjustable": false }
       ]
     },
     {
-      "id": "k08", "name": "닭볶음탕 정식", "category": "한식", "meals": ["점심", "저녁"],
+      "id": "k08", "name": "닭볶음탕 정식", "category": "한식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
-        { "query": "닭볶음탕", "baseG": 300, "adjustable": false },
+        { "query": "닭볶음탕", "baseG": 300, "adjustable": false, "role": "protein" },
         { "query": "배추김치", "baseG": 40, "adjustable": false }
       ]
     },
     {
-      "id": "k09", "name": "오징어볶음 정식", "category": "한식", "meals": ["점심", "저녁"],
+      "id": "k09", "name": "오징어볶음 정식", "category": "한식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "오징어볶음", "baseG": 150, "adjustable": false },
@@ -102,7 +109,7 @@
       ]
     },
     {
-      "id": "k10", "name": "달걀찜 아침 백반", "category": "한식", "meals": ["아침"],
+      "id": "k10", "name": "달걀찜 아침 백반", "category": "한식", "meals": ["아침"], "tags": [],
       "items": [
         { "query": "쌀밥", "baseG": 140, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "달걀찜_달걀만", "displayName": "달걀찜", "baseG": 150, "adjustable": false },
@@ -111,7 +118,7 @@
       ]
     },
     {
-      "id": "k11", "name": "두부조림 잡곡밥 백반", "category": "한식", "meals": ["아침", "점심", "저녁"],
+      "id": "k11", "name": "두부조림 잡곡밥 백반", "category": "한식", "meals": ["아침", "점심", "저녁"], "tags": [],
       "items": [
         { "query": "잡곡밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "두부조림", "baseG": 100, "adjustable": false },
@@ -120,7 +127,7 @@
       ]
     },
     {
-      "id": "k12", "name": "소고기무국 아침", "category": "한식", "meals": ["아침"],
+      "id": "k12", "name": "소고기무국 아침", "category": "한식", "meals": ["아침"], "tags": [],
       "items": [
         { "query": "쌀밥", "baseG": 140, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "무국_소고기", "displayName": "소고기무국", "baseG": 300, "adjustable": false },
@@ -129,7 +136,7 @@
       ]
     },
     {
-      "id": "k13", "name": "닭갈비 정식", "category": "한식", "meals": ["점심", "저녁"],
+      "id": "k13", "name": "닭갈비 정식", "category": "한식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "닭볶음(닭갈비)", "displayName": "닭갈비", "baseG": 200, "adjustable": false },
@@ -137,7 +144,7 @@
       ]
     },
     {
-      "id": "k14", "name": "보리밥 두부부침 정식", "category": "한식", "meals": ["점심", "저녁"],
+      "id": "k14", "name": "보리밥 두부부침 정식", "category": "한식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "보리밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "두부부침", "baseG": 100, "adjustable": false },
@@ -147,14 +154,14 @@
     },
 
     {
-      "id": "g01", "name": "닭가슴살 샐러드 + 고구마", "category": "일반식", "meals": ["점심", "저녁"],
+      "id": "g01", "name": "닭가슴살 샐러드 + 고구마", "category": "일반식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "샐러드_닭가슴살", "displayName": "닭가슴살 샐러드", "baseG": 250, "adjustable": false },
         { "query": "고구마_찐고구마", "displayName": "찐고구마", "baseG": 100, "adjustable": true, "stepG": 50 }
       ]
     },
     {
-      "id": "g02", "name": "달걀 토스트 아침", "category": "일반식", "meals": ["아침"],
+      "id": "g02", "name": "달걀 토스트 아침", "category": "일반식", "meals": ["아침"], "tags": [],
       "items": [
         { "query": "식빵", "baseG": 70, "adjustable": true, "stepG": 35, "portion": { "name": "장", "g": 35 } },
         { "query": "달걀부침(달걀후라이)", "displayName": "달걀프라이", "baseG": 100, "adjustable": false, "portion": { "name": "개", "g": 50 } },
@@ -162,13 +169,13 @@
       ]
     },
     {
-      "id": "g03", "name": "닭가슴살 샌드위치", "category": "일반식", "meals": ["아침", "점심"],
+      "id": "g03", "name": "닭가슴살 샌드위치", "category": "일반식", "meals": ["아침", "점심"], "tags": ["간편식"],
       "items": [
         { "query": "샌드위치_닭가슴살", "displayName": "닭가슴살 샌드위치", "baseG": 230, "adjustable": false, "portion": { "name": "개", "g": 230 } }
       ]
     },
     {
-      "id": "g04", "name": "연어구이 현미밥", "category": "일반식", "meals": ["점심", "저녁"],
+      "id": "g04", "name": "연어구이 현미밥", "category": "일반식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "현미밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "연어구이", "baseG": 100, "adjustable": false },
@@ -176,20 +183,20 @@
       ]
     },
     {
-      "id": "g05", "name": "카레라이스", "category": "일반식", "meals": ["점심", "저녁"],
+      "id": "g05", "name": "카레라이스", "category": "일반식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "카레라이스", "baseG": 450, "adjustable": false },
         { "query": "깍두기", "baseG": 40, "adjustable": false }
       ]
     },
     {
-      "id": "g06", "name": "오므라이스", "category": "일반식", "meals": ["점심", "저녁"],
+      "id": "g06", "name": "오므라이스", "category": "일반식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "오므라이스", "baseG": 350, "adjustable": false }
       ]
     },
     {
-      "id": "g07", "name": "삶은 달걀 + 고구마", "category": "일반식", "meals": ["아침", "간식"],
+      "id": "g07", "name": "삶은 달걀 + 고구마", "category": "일반식", "meals": ["아침", "간식"], "tags": [],
       "items": [
         { "query": "고구마_찐고구마", "displayName": "찐고구마", "baseG": 150, "adjustable": true, "stepG": 50 },
         { "query": "달걀_삶은것", "displayName": "삶은달걀", "baseG": 100, "adjustable": false, "portion": { "name": "개", "g": 50 } }
@@ -197,7 +204,7 @@
     },
 
     {
-      "id": "c01", "name": "삼각김밥 + 구운란 + 우유", "category": "편의점", "meals": ["아침", "점심"],
+      "id": "c01", "name": "삼각김밥 + 구운란 + 우유", "category": "편의점", "meals": ["아침", "점심"], "tags": ["간편식"],
       "items": [
         { "query": "삼각김밥_참치마요네즈", "displayName": "참치마요 삼각김밥", "baseG": 110, "adjustable": false, "portion": { "name": "개", "g": 110 } },
         { "query": "구운란", "baseG": 60, "adjustable": false, "portion": { "name": "개", "g": 30 } },
@@ -205,14 +212,14 @@
       ]
     },
     {
-      "id": "c02", "name": "김밥 한 줄 + 두유", "category": "편의점", "meals": ["아침", "점심"],
+      "id": "c02", "name": "김밥 한 줄 + 두유", "category": "편의점", "meals": ["아침", "점심"], "tags": ["간편식", "한식"],
       "items": [
         { "query": "김밥", "baseG": 230, "adjustable": false, "portion": { "name": "줄", "g": 230 } },
         { "query": "두유", "baseG": 190, "adjustable": false, "portion": { "name": "팩", "g": 190 } }
       ]
     },
     {
-      "id": "c03", "name": "닭가슴살 샐러드 + 삼각김밥", "category": "편의점", "meals": ["점심", "저녁"],
+      "id": "c03", "name": "닭가슴살 샐러드 + 삼각김밥", "category": "편의점", "meals": ["점심", "저녁"], "tags": ["간편식"],
       "items": [
         { "query": "샐러드_닭가슴살", "displayName": "닭가슴살 샐러드", "baseG": 200, "adjustable": false },
         { "query": "삼각김밥_참치마요네즈", "displayName": "참치마요 삼각김밥", "baseG": 110, "adjustable": false, "portion": { "name": "개", "g": 110 } },
@@ -220,7 +227,7 @@
       ]
     },
     {
-      "id": "c04", "name": "즉석밥 + 훈제 닭가슴살", "category": "편의점", "meals": ["점심", "저녁"],
+      "id": "c04", "name": "즉석밥 + 훈제 닭가슴살", "category": "편의점", "meals": ["점심", "저녁"], "tags": ["간편식"],
       "items": [
         { "query": "햇반", "displayName": "즉석밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "훈제 닭가슴살", "baseG": 100, "adjustable": false, "portion": { "name": "팩", "g": 100 } },
@@ -228,28 +235,28 @@
       ]
     },
     {
-      "id": "c05", "name": "햄달걀 샌드위치 + 저지방우유", "category": "편의점", "meals": ["아침"],
+      "id": "c05", "name": "햄달걀 샌드위치 + 저지방우유", "category": "편의점", "meals": ["아침"], "tags": ["간편식"],
       "items": [
         { "query": "샌드위치_햄_달걀", "displayName": "햄달걀 샌드위치", "baseG": 150, "adjustable": false, "portion": { "name": "개", "g": 150 } },
         { "query": "저지방우유", "baseG": 200, "adjustable": false, "portion": { "name": "팩", "g": 200 } }
       ]
     },
     {
-      "id": "c06", "name": "고구마 + 우유", "category": "편의점", "meals": ["아침", "간식"],
+      "id": "c06", "name": "고구마 + 우유", "category": "편의점", "meals": ["아침", "간식"], "tags": ["간편식"],
       "items": [
         { "query": "고구마_찐고구마", "displayName": "찐고구마", "baseG": 150, "adjustable": true, "stepG": 50 },
         { "query": "서울우유", "displayName": "우유", "baseG": 200, "adjustable": false, "portion": { "name": "팩", "g": 200 } }
       ]
     },
     {
-      "id": "c07", "name": "제육덮밥 도시락", "category": "편의점", "meals": ["점심", "저녁"],
+      "id": "c07", "name": "제육덮밥 도시락", "category": "편의점", "meals": ["점심", "저녁"], "tags": ["간편식", "한식"],
       "items": [
         { "query": "제육덮밥", "baseG": 300, "adjustable": false, "portion": { "name": "개", "g": 300 } },
         { "query": "구운란", "baseG": 30, "adjustable": false, "portion": { "name": "개", "g": 30 } }
       ]
     },
     {
-      "id": "c08", "name": "닭가슴살 볶음밥", "category": "편의점", "meals": ["점심", "저녁"],
+      "id": "c08", "name": "닭가슴살 볶음밥", "category": "편의점", "meals": ["점심", "저녁"], "tags": ["간편식"],
       "items": [
         { "query": "닭가슴살 볶음밥", "baseG": 250, "adjustable": false },
         { "query": "구운란", "baseG": 60, "adjustable": false, "portion": { "name": "개", "g": 30 } }
@@ -257,79 +264,385 @@
     },
 
     {
-      "id": "o01", "name": "쌀국수", "category": "외식", "meals": ["점심", "저녁"],
+      "id": "c09", "name": "닭가슴살 도시락", "category": "편의점", "meals": ["점심", "저녁"], "tags": ["간편식"],
+      "items": [
+        { "query": "닭가슴살 도시락", "displayName": "닭가슴살 도시락", "baseG": 300, "adjustable": false, "portion": { "name": "개", "g": 300 } }
+      ]
+    },
+    {
+      "id": "c10", "name": "콥샐러드 + 삶은달걀", "category": "편의점", "meals": ["점심", "저녁"], "tags": ["간편식"],
+      "items": [
+        { "query": "샐러드_콥샐러드", "displayName": "콥샐러드", "baseG": 274, "adjustable": false, "portion": { "name": "개", "g": 274 } },
+        { "query": "달걀_삶은것", "displayName": "삶은달걀", "baseG": 100, "adjustable": false, "portion": { "name": "개", "g": 50 } }
+      ]
+    },
+    {
+      "id": "c11", "name": "컵밥 + 구운란", "category": "편의점", "meals": ["점심", "저녁"], "tags": ["간편식"],
+      "items": [
+        { "query": "컵밥", "displayName": "컵밥", "baseG": 280, "adjustable": false, "portion": { "name": "개", "g": 280 } },
+        { "query": "구운란", "baseG": 30, "adjustable": false, "portion": { "name": "개", "g": 30 } }
+      ]
+    },
+    {
+      "id": "c12", "name": "참치 샌드위치 + 우유", "category": "편의점", "meals": ["아침", "점심"], "tags": ["간편식"],
+      "items": [
+        { "query": "샌드위치_참치", "displayName": "참치 샌드위치", "baseG": 180, "adjustable": false, "portion": { "name": "개", "g": 180 } },
+        { "query": "서울우유", "displayName": "우유", "baseG": 200, "adjustable": false, "portion": { "name": "팩", "g": 200 } }
+      ]
+    },
+    {
+      "id": "c13", "name": "프로틴 음료 + 바나나", "category": "편의점", "meals": ["아침", "간식"], "tags": ["간편식"],
+      "items": [
+        { "query": "프로틴 드링크", "displayName": "프로틴 음료", "baseG": 250, "adjustable": false, "liquid": true, "drink": true, "portion": { "name": "병", "g": 250 } },
+        { "query": "바나나", "foodCategory": "농산가공식품류", "baseG": 100, "adjustable": false, "portion": { "name": "개", "g": 100 } }
+      ]
+    },
+    {
+      "id": "c14", "name": "유부초밥 + 구운란", "category": "편의점", "meals": ["아침", "점심"], "tags": ["간편식"],
+      "items": [
+        { "query": "초밥_유부초밥", "displayName": "유부초밥", "baseG": 200, "adjustable": false, "portion": { "name": "개", "g": 40 } },
+        { "query": "구운란", "baseG": 60, "adjustable": false, "portion": { "name": "개", "g": 30 } }
+      ]
+    },
+    {
+      "id": "o01", "name": "쌀국수", "category": "외식", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "쌀국수", "baseG": 600, "adjustable": true, "serving": true }
       ]
     },
     {
-      "id": "o02", "name": "물냉면", "category": "외식", "meals": ["점심", "저녁"],
+      "id": "o02", "name": "물냉면", "category": "외식", "meals": ["점심", "저녁"], "tags": ["한식"],
       "items": [
         { "query": "물냉면", "baseG": 600, "adjustable": true, "serving": true }
       ]
     },
     {
-      "id": "o03", "name": "칼국수", "category": "외식", "meals": ["점심", "저녁"],
+      "id": "o03", "name": "칼국수", "category": "외식", "meals": ["점심", "저녁"], "tags": ["한식"],
       "items": [
         { "query": "칼국수", "baseG": 600, "adjustable": true, "serving": true },
         { "query": "배추김치", "baseG": 40, "adjustable": false }
       ]
     },
     {
-      "id": "o04", "name": "회덮밥", "category": "외식", "meals": ["점심", "저녁"],
+      "id": "o04", "name": "회덮밥", "category": "외식", "meals": ["점심", "저녁"], "tags": ["한식"],
       "items": [
         { "query": "회덮밥", "baseG": 450, "adjustable": false },
         { "query": "미역국", "baseG": 200, "adjustable": false }
       ]
     },
     {
-      "id": "o05", "name": "돈가스 정식", "category": "외식", "meals": ["점심", "저녁"],
+      "id": "o05", "name": "돈가스 정식", "category": "외식", "mainType": "튀김", "meals": ["점심", "저녁"], "tags": [],
       "items": [
         { "query": "돈가스", "baseG": 180, "adjustable": false },
         { "query": "쌀밥", "baseG": 140, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
         { "query": "깍두기", "baseG": 40, "adjustable": false }
       ]
     },
+    {
+      "id": "o06", "name": "설렁탕", "category": "외식", "meals": ["점심", "저녁"], "tags": ["한식"],
+      "items": [
+        { "query": "설렁탕", "baseG": 600, "adjustable": false },
+        { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
+        { "query": "깍두기", "baseG": 40, "adjustable": false }
+      ]
+    },
+    {
+      "id": "o07", "name": "샤브샤브", "category": "외식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "샤브샤브_소고기", "displayName": "소고기 샤브샤브", "baseG": 600, "adjustable": false, "role": "protein", "fixed": true },
+        { "query": "쌀밥", "baseG": 140, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } }
+      ]
+    },
+    {
+      "id": "o08", "name": "모둠초밥", "category": "외식", "meals": ["점심", "저녁"], "tags": ["간편식"],
+      "items": [
+        { "query": "초밥_모듬", "displayName": "모둠초밥", "baseG": 300, "adjustable": true, "stepG": 60, "portion": { "name": "개", "g": 30 } }
+      ]
+    },
+    {
+      "id": "o09", "name": "햄버거 세트", "category": "외식", "meals": ["점심", "저녁"], "tags": ["간편식"],
+      "items": [
+        { "query": "햄버거_불고기버거", "displayName": "불고기버거", "baseG": 166, "adjustable": false, "portion": { "name": "개", "g": 166 } },
+        { "query": "코카콜라 제로", "displayName": "제로콜라", "baseG": 355, "adjustable": false, "processed": true, "liquid": true, "drink": true, "portion": { "name": "캔", "g": 355 } }
+      ]
+    },
+    {
+      "id": "o10", "name": "조기구이 백반", "category": "외식", "meals": ["점심", "저녁"], "tags": ["한식"],
+      "items": [
+        { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
+        { "query": "조기구이", "baseG": 100, "adjustable": false },
+        { "query": "된장찌개", "baseG": 200, "adjustable": false },
+        { "query": "배추김치", "baseG": 40, "adjustable": false }
+      ]
+    },
+    {
+      "id": "o11", "name": "우동", "category": "외식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "우동_일식", "displayName": "우동", "baseG": 700, "adjustable": true, "serving": true }
+      ]
+    },
+    {
+      "id": "o12", "name": "갈비탕", "category": "외식", "meals": ["점심", "저녁"], "tags": ["한식"],
+      "items": [
+        { "query": "갈비탕", "baseG": 600, "adjustable": false },
+        { "query": "쌀밥", "baseG": 210, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
+        { "query": "깍두기", "baseG": 40, "adjustable": false }
+      ]
+    },
 
     {
-      "id": "p01", "name": "그릭요거트 + 견과류", "category": "단백질간식", "meals": ["간식", "아침"],
+      "id": "p01", "name": "그릭요거트 + 견과류", "category": "단백질간식", "meals": ["간식", "아침"], "tags": ["간편식"],
       "items": [
         { "query": "그릭요거트", "baseG": 100, "adjustable": false },
         { "query": "믹스넛", "displayName": "견과류", "baseG": 10, "adjustable": false }
       ]
     },
     {
-      "id": "p02", "name": "구운란 2개 + 저지방우유", "category": "단백질간식", "meals": ["간식", "아침"],
+      "id": "p02", "name": "구운란 2개 + 저지방우유", "category": "단백질간식", "meals": ["간식", "아침"], "tags": ["간편식"],
       "items": [
         { "query": "구운란", "baseG": 60, "adjustable": false, "portion": { "name": "개", "g": 30 } },
         { "query": "저지방우유", "baseG": 200, "adjustable": false, "portion": { "name": "팩", "g": 200 } }
       ]
     },
     {
-      "id": "p03", "name": "닭가슴살 소시지 + 두유", "category": "단백질간식", "meals": ["간식"],
+      "id": "p03", "name": "닭가슴살 소시지 + 두유", "category": "단백질간식", "meals": ["간식"], "tags": ["간편식"],
       "items": [
         { "query": "닭가슴살 소시지", "baseG": 70, "adjustable": false, "portion": { "name": "개", "g": 70 } },
         { "query": "두유", "baseG": 190, "adjustable": false, "portion": { "name": "팩", "g": 190 } }
       ]
     },
     {
-      "id": "p04", "name": "스트링치즈 + 아몬드", "category": "단백질간식", "meals": ["간식"],
+      "id": "p04", "name": "스트링치즈 + 아몬드", "category": "단백질간식", "meals": ["간식"], "tags": ["간편식"],
       "items": [
         { "query": "스트링치즈", "baseG": 40, "adjustable": false, "portion": { "name": "개", "g": 20 } },
         { "query": "아몬드", "baseG": 10, "adjustable": false }
       ]
     },
     {
-      "id": "p05", "name": "훈제 닭가슴살 한 팩", "category": "단백질간식", "meals": ["간식"],
+      "id": "p05", "name": "훈제 닭가슴살 한 팩", "category": "단백질간식", "meals": ["간식"], "tags": ["간편식"],
       "items": [
         { "query": "훈제 닭가슴살", "baseG": 100, "adjustable": false, "portion": { "name": "팩", "g": 100 } }
       ]
     },
     {
-      "id": "p06", "name": "플레인요거트 + 그래놀라", "category": "단백질간식", "meals": ["간식", "아침"],
+      "id": "p06", "name": "플레인요거트 + 그래놀라", "category": "단백질간식", "meals": ["간식", "아침"], "tags": ["간편식"],
       "items": [
         { "query": "플레인요거트", "baseG": 150, "adjustable": false },
         { "query": "그래놀라", "baseG": 20, "adjustable": false }
+      ]
+    },
+    {
+      "id": "p07", "name": "프로틴바", "category": "단백질간식", "meals": ["간식"], "tags": ["간편식"],
+      "items": [
+        { "query": "프로틴바", "baseG": 40, "adjustable": false, "portion": { "name": "개", "g": 40 } }
+      ]
+    },
+    {
+      "id": "p08", "name": "두유 + 삶은달걀", "category": "단백질간식", "meals": ["간식", "아침"], "tags": ["간편식"],
+      "items": [
+        { "query": "두유", "baseG": 190, "adjustable": false, "portion": { "name": "팩", "g": 190 } },
+        { "query": "달걀_삶은것", "displayName": "삶은달걀", "baseG": 50, "adjustable": false, "portion": { "name": "개", "g": 50 } }
+      ]
+    },
+    {
+      "id": "p09", "name": "반숙란 2개", "category": "단백질간식", "meals": ["간식", "아침"], "tags": ["간편식"],
+      "items": [
+        { "query": "반숙란", "baseG": 100, "adjustable": false, "portion": { "name": "개", "g": 50 } }
+      ]
+    },
+    {
+      "id": "p10", "name": "닭가슴살 소시지 2개", "category": "단백질간식", "meals": ["간식"], "tags": ["간편식"],
+      "items": [
+        { "query": "닭가슴살 소시지", "baseG": 140, "adjustable": false, "portion": { "name": "개", "g": 70 } }
+      ]
+    },
+    {
+      "id": "d01", "name": "크림오브라이스 + 블루베리 + 프로틴 쉐이크", "category": "식단식", "meals": ["아침"], "tags": [],
+      "items": [
+        { "query": "크림오브라이스", "baseG": 60, "adjustable": true, "stepG": 15 },
+        { "query": "냉동 블루베리", "displayName": "블루베리", "baseG": 80, "adjustable": false },
+        { "query": "분리유청단백질 파워쉐이크 웨이 무맛", "displayName": "프로틴 쉐이크", "baseG": 30, "adjustable": false, "liquid": false, "drink": true, "portion": { "name": "스쿱", "g": 30 } }
+      ]
+    },
+    {
+      "id": "d02", "name": "오트밀 + 바나나 + 프로틴 쉐이크", "category": "식단식", "meals": ["아침"], "tags": [],
+      "items": [
+        { "query": "오트밀", "displayName": "오트밀", "baseG": 60, "adjustable": true, "stepG": 15 },
+        { "query": "바나나", "foodCategory": "농산가공식품류", "baseG": 100, "adjustable": true, "stepG": 50, "portion": { "name": "개", "g": 100 } },
+        { "query": "분리유청단백질 파워쉐이크 웨이 무맛", "displayName": "프로틴 쉐이크", "baseG": 30, "adjustable": false, "liquid": false, "drink": true, "portion": { "name": "스쿱", "g": 30 } }
+      ]
+    },
+    {
+      "id": "d03", "name": "그릭요거트볼", "category": "식단식", "meals": ["아침"], "tags": [],
+      "items": [
+        { "query": "그릭요거트", "baseG": 200, "adjustable": false },
+        { "query": "그래놀라", "baseG": 40, "adjustable": true, "stepG": 20 },
+        { "query": "냉동 블루베리", "displayName": "블루베리", "baseG": 80, "adjustable": false },
+        { "query": "믹스넛", "displayName": "견과류", "baseG": 15, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d04", "name": "통밀토스트 + 스크램블에그 + 아보카도", "category": "식단식", "meals": ["아침"], "tags": [],
+      "items": [
+        { "query": "식빵_통밀식빵", "displayName": "통밀식빵", "baseG": 70, "adjustable": true, "stepG": 35, "portion": { "name": "장", "g": 35 } },
+        { "query": "스크램블드에그", "displayName": "스크램블에그", "baseG": 150, "adjustable": false },
+        { "query": "아보카도", "baseG": 50, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d05", "name": "베이글 + 훈제연어", "category": "식단식", "meals": ["아침", "점심"], "tags": [],
+      "items": [
+        { "query": "베이글_플레인 베이글", "displayName": "베이글", "baseG": 100, "adjustable": true, "stepG": 50, "portion": { "name": "개", "g": 100 } },
+        { "query": "훈제연어슬라이스", "displayName": "훈제연어", "baseG": 80, "adjustable": false },
+        { "query": "크림치즈", "baseG": 20, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d06", "name": "오버나이트 오트", "category": "식단식", "meals": ["아침"], "tags": [],
+      "items": [
+        { "query": "오트밀", "displayName": "오트밀", "baseG": 50, "adjustable": true, "stepG": 25 },
+        { "query": "서울우유", "displayName": "우유", "baseG": 200, "adjustable": false, "portion": { "name": "팩", "g": 200 } },
+        { "query": "그릭요거트", "baseG": 100, "adjustable": false },
+        { "query": "냉동 블루베리", "displayName": "블루베리", "baseG": 50, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d07", "name": "프로틴 팬케이크 + 블루베리 + 그릭요거트", "category": "식단식", "meals": ["아침"], "tags": [],
+      "items": [
+        { "query": "프로틴 팬케이크 바닐라크림 필링", "displayName": "프로틴 팬케이크", "baseG": 120, "adjustable": true, "stepG": 40 },
+        { "query": "냉동 블루베리", "displayName": "블루베리", "baseG": 80, "adjustable": false },
+        { "query": "그릭요거트", "baseG": 100, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d19", "name": "고구마 + 닭가슴살 + 우유", "category": "식단식", "meals": ["아침"], "tags": [],
+      "items": [
+        { "query": "고구마_찐고구마", "displayName": "찐고구마", "baseG": 150, "adjustable": true, "stepG": 50 },
+        { "query": "닭가슴살", "baseG": 100, "adjustable": false, "portion": { "name": "팩", "g": 100 } },
+        { "query": "서울우유", "displayName": "우유", "baseG": 200, "adjustable": false, "portion": { "name": "팩", "g": 200 } }
+      ]
+    },
+    {
+      "id": "d08", "name": "닭가슴살 + 고구마 + 브로콜리", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "닭가슴살", "baseG": 150, "adjustable": false, "portion": { "name": "팩", "g": 100 } },
+        { "query": "고구마_찐고구마", "displayName": "찐고구마", "baseG": 150, "adjustable": true, "stepG": 50 },
+        { "query": "브로콜리", "displayName": "브로콜리", "baseG": 100, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d09", "name": "닭가슴살 현미밥 + 샐러드", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "현미밥", "baseG": 140, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
+        { "query": "닭가슴살", "baseG": 150, "adjustable": false, "portion": { "name": "팩", "g": 100 } },
+        { "query": "샐러드_양상추", "displayName": "양상추 샐러드", "baseG": 100, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d10", "name": "소고기 우둔살 + 현미밥 + 브로콜리", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "한우 한입두입 스테이크(우둔)", "displayName": "소고기 우둔살", "baseG": 150, "adjustable": false },
+        { "query": "현미밥", "baseG": 140, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
+        { "query": "브로콜리", "displayName": "브로콜리", "baseG": 100, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d11", "name": "연어 포케볼", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "현미밥", "baseG": 140, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
+        { "query": "연어구이", "baseG": 100, "adjustable": false },
+        { "query": "아보카도", "baseG": 50, "adjustable": false },
+        { "query": "샐러드_양상추", "displayName": "양상추 샐러드", "baseG": 80, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d12", "name": "참치 샐러드 + 통밀빵", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "참치_캔", "displayName": "참치캔", "baseG": 100, "adjustable": false },
+        { "query": "샐러드_양상추", "displayName": "양상추 샐러드", "baseG": 100, "adjustable": false },
+        { "query": "식빵_통밀식빵", "displayName": "통밀식빵", "baseG": 70, "adjustable": true, "stepG": 35, "portion": { "name": "장", "g": 35 } }
+      ]
+    },
+    {
+      "id": "d13", "name": "닭가슴살 또띠아 랩", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "또띠아", "baseG": 60, "adjustable": true, "stepG": 30, "portion": { "name": "장", "g": 60 } },
+        { "query": "닭가슴살", "baseG": 100, "adjustable": false, "portion": { "name": "팩", "g": 100 } },
+        { "query": "샐러드_양상추", "displayName": "양상추 샐러드", "baseG": 50, "adjustable": false },
+        { "query": "크림치즈", "baseG": 20, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d14", "name": "두부구이 + 현미밥 + 브로콜리", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "두부구이", "baseG": 200, "adjustable": false },
+        { "query": "현미밥", "baseG": 140, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
+        { "query": "브로콜리", "displayName": "브로콜리", "baseG": 100, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d15", "name": "현미 새우볶음밥 + 닭가슴살", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "탱자마미 새우현미볶음밥", "displayName": "현미 새우볶음밥", "baseG": 250, "adjustable": true, "stepG": 125, "portion": { "name": "개", "g": 250 } },
+        { "query": "닭가슴살", "baseG": 100, "adjustable": false, "portion": { "name": "팩", "g": 100 } }
+      ]
+    },
+    {
+      "id": "d16", "name": "연어구이 + 귀리밥 + 샐러드", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "연어구이", "baseG": 120, "adjustable": false },
+        { "query": "귀리밥", "baseG": 140, "adjustable": true, "stepG": 70, "portion": { "name": "공기", "g": 210 } },
+        { "query": "샐러드_양상추", "displayName": "양상추 샐러드", "baseG": 100, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d17", "name": "통밀 토마토 파스타 + 닭가슴살", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "루틴잇 토마토라구 통밀파스타", "displayName": "통밀 토마토 파스타", "baseG": 300, "adjustable": true, "serving": true },
+        { "query": "닭가슴살", "baseG": 100, "adjustable": false, "portion": { "name": "팩", "g": 100 } }
+      ]
+    },
+    {
+      "id": "d18", "name": "소고기 곤약 볶음밥 + 삶은달걀", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "소고기곤약볶음밥", "displayName": "소고기 곤약 볶음밥", "baseG": 250, "adjustable": true, "stepG": 125, "portion": { "name": "개", "g": 250 } },
+        { "query": "달걀_삶은것", "displayName": "삶은달걀", "baseG": 100, "adjustable": false, "portion": { "name": "개", "g": 50 } }
+      ]
+    },
+    {
+      "id": "d20", "name": "소고기 우둔살 + 고구마 + 샐러드", "category": "식단식", "meals": ["점심", "저녁"], "tags": [],
+      "items": [
+        { "query": "한우 한입두입 스테이크(우둔)", "displayName": "소고기 우둔살", "baseG": 150, "adjustable": false },
+        { "query": "고구마_찐고구마", "displayName": "찐고구마", "baseG": 150, "adjustable": true, "stepG": 50 },
+        { "query": "샐러드_양상추", "displayName": "양상추 샐러드", "baseG": 100, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d21", "name": "프로틴 쉐이크 + 바나나", "category": "식단식", "meals": ["간식", "아침"], "tags": ["간편식"],
+      "items": [
+        { "query": "분리유청단백질 파워쉐이크 웨이 무맛", "displayName": "프로틴 쉐이크", "baseG": 30, "adjustable": false, "liquid": false, "drink": true, "portion": { "name": "스쿱", "g": 30 } },
+        { "query": "바나나", "foodCategory": "농산가공식품류", "baseG": 100, "adjustable": true, "stepG": 50, "portion": { "name": "개", "g": 100 } }
+      ]
+    },
+    {
+      "id": "d22", "name": "쌀과자 + 땅콩버터", "category": "식단식", "meals": ["간식"], "tags": ["간편식"],
+      "items": [
+        { "query": "쌀과자", "baseG": 20, "adjustable": true, "stepG": 10 },
+        { "query": "땅콩버터", "baseG": 15, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d23", "name": "그릭요거트 + 블루베리", "category": "식단식", "meals": ["간식"], "tags": ["간편식"],
+      "items": [
+        { "query": "그릭요거트", "baseG": 150, "adjustable": false },
+        { "query": "냉동 블루베리", "displayName": "블루베리", "baseG": 50, "adjustable": false }
+      ]
+    },
+    {
+      "id": "d24", "name": "프로틴바 + 우유", "category": "식단식", "meals": ["간식"], "tags": ["간편식"],
+      "items": [
+        { "query": "프로틴바", "baseG": 40, "adjustable": false, "portion": { "name": "개", "g": 40 } },
+        { "query": "서울우유", "displayName": "우유", "baseG": 200, "adjustable": false, "portion": { "name": "팩", "g": 200 } }
       ]
     }
   ]

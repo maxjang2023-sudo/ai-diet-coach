@@ -5,6 +5,10 @@
    "id": "k01",
    "name": "제육볶음 정식",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -23,6 +27,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -50,6 +58,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -80,6 +92,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -110,6 +126,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -133,6 +153,10 @@
    "id": "k02",
    "name": "김치찌개 정식",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -151,6 +175,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -178,6 +206,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -208,6 +240,10 @@
      "portion": null,
      "drink": false,
      "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -231,6 +267,10 @@
    "id": "k03",
    "name": "고등어구이 정식",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -249,6 +289,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -276,6 +320,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -306,6 +354,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -336,6 +388,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -362,6 +418,10 @@
    "id": "k04",
    "name": "소불고기 정식",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -380,6 +440,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -407,6 +471,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -434,6 +502,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -464,6 +536,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -487,6 +563,10 @@
    "id": "k05",
    "name": "순두부찌개 정식",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -505,6 +585,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -532,6 +616,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -562,6 +650,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -588,6 +680,10 @@
    "id": "k06",
    "name": "순대국밥",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -603,6 +699,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -636,6 +736,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -663,6 +767,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -686,6 +794,10 @@
    "id": "k07",
    "name": "비빔밥 + 미역국",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -701,6 +813,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -728,6 +844,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -754,6 +874,11 @@
    "id": "k08",
    "name": "닭볶음탕 정식",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -772,6 +897,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -799,6 +928,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -829,6 +962,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -852,6 +989,10 @@
    "id": "k09",
    "name": "오징어볶음 정식",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -870,6 +1011,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -897,6 +1042,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -924,6 +1073,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -950,6 +1103,10 @@
    "id": "k10",
    "name": "달걀찜 아침 백반",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "아침"
    ],
@@ -967,6 +1124,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -994,6 +1155,10 @@
      "portion": null,
      "drink": false,
      "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1021,6 +1186,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1051,6 +1220,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1074,6 +1247,10 @@
    "id": "k11",
    "name": "두부조림 잡곡밥 백반",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "아침",
     "점심",
@@ -1093,6 +1270,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1123,6 +1304,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1153,6 +1338,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1183,6 +1372,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1209,6 +1402,10 @@
    "id": "k12",
    "name": "소고기무국 아침",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "아침"
    ],
@@ -1226,6 +1423,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1253,6 +1454,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1286,6 +1491,10 @@
      },
      "drink": false,
      "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1316,6 +1525,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1339,6 +1552,10 @@
    "id": "k13",
    "name": "닭갈비 정식",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -1357,6 +1574,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1384,6 +1605,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1414,6 +1639,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1437,6 +1666,10 @@
    "id": "k14",
    "name": "보리밥 두부부침 정식",
    "category": "한식",
+   "mainType": null,
+   "tags": [
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -1455,6 +1688,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1485,6 +1722,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1512,6 +1753,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1542,6 +1787,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1568,6 +1817,8 @@
    "id": "g01",
    "name": "닭가슴살 샐러드 + 고구마",
    "category": "일반식",
+   "mainType": null,
+   "tags": [],
    "meals": [
     "점심",
     "저녁"
@@ -1583,6 +1834,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1613,6 +1868,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1639,6 +1898,8 @@
    "id": "g02",
    "name": "달걀 토스트 아침",
    "category": "일반식",
+   "mainType": null,
+   "tags": [],
    "meals": [
     "아침"
    ],
@@ -1656,6 +1917,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1686,6 +1951,10 @@
      },
      "drink": false,
      "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1716,6 +1985,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1742,6 +2015,10 @@
    "id": "g03",
    "name": "닭가슴살 샌드위치",
    "category": "일반식",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
    "meals": [
     "아침",
     "점심"
@@ -1760,6 +2037,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1786,6 +2067,8 @@
    "id": "g04",
    "name": "연어구이 현미밥",
    "category": "일반식",
+   "mainType": null,
+   "tags": [],
    "meals": [
     "점심",
     "저녁"
@@ -1804,6 +2087,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1834,6 +2121,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1861,6 +2152,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1887,6 +2182,8 @@
    "id": "g05",
    "name": "카레라이스",
    "category": "일반식",
+   "mainType": null,
+   "tags": [],
    "meals": [
     "점심",
     "저녁"
@@ -1902,6 +2199,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1932,6 +2233,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1955,6 +2260,8 @@
    "id": "g06",
    "name": "오므라이스",
    "category": "일반식",
+   "mainType": null,
+   "tags": [],
    "meals": [
     "점심",
     "저녁"
@@ -1970,6 +2277,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -1996,6 +2307,8 @@
    "id": "g07",
    "name": "삶은 달걀 + 고구마",
    "category": "일반식",
+   "mainType": null,
+   "tags": [],
    "meals": [
     "아침",
     "간식"
@@ -2011,6 +2324,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2044,6 +2361,10 @@
      },
      "drink": false,
      "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2067,6 +2388,10 @@
    "id": "c01",
    "name": "삼각김밥 + 구운란 + 우유",
    "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
    "meals": [
     "아침",
     "점심"
@@ -2085,6 +2410,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2115,6 +2444,10 @@
      },
      "drink": false,
      "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2148,6 +2481,10 @@
      },
      "drink": true,
      "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2174,6 +2511,11 @@
    "id": "c02",
    "name": "김밥 한 줄 + 두유",
    "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "간편식",
+    "한식"
+   ],
    "meals": [
     "아침",
     "점심"
@@ -2192,6 +2534,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2225,6 +2571,10 @@
      },
      "drink": true,
      "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2248,6 +2598,10 @@
    "id": "c03",
    "name": "닭가슴살 샐러드 + 삼각김밥",
    "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -2263,6 +2617,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2296,6 +2654,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2326,6 +2688,10 @@
      },
      "drink": false,
      "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2352,6 +2718,11 @@
    "id": "c04",
    "name": "즉석밥 + 훈제 닭가슴살",
    "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "간편식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -2370,6 +2741,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2403,6 +2778,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2433,6 +2812,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2456,6 +2839,10 @@
    "id": "c05",
    "name": "햄달걀 샌드위치 + 저지방우유",
    "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
    "meals": [
     "아침"
    ],
@@ -2473,6 +2860,10 @@
      },
      "drink": false,
      "egg": true,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2506,6 +2897,10 @@
      },
      "drink": true,
      "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2532,6 +2927,10 @@
    "id": "c06",
    "name": "고구마 + 우유",
    "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
    "meals": [
     "아침",
     "간식"
@@ -2547,6 +2946,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2580,6 +2983,10 @@
      },
      "drink": true,
      "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2606,6 +3013,11 @@
    "id": "c07",
    "name": "제육덮밥 도시락",
    "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "간편식",
+    "한식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -2624,6 +3036,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2657,6 +3073,10 @@
      },
      "drink": false,
      "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2683,6 +3103,10 @@
    "id": "c08",
    "name": "닭가슴살 볶음밥",
    "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -2698,6 +3122,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2731,6 +3159,500 @@
      },
      "drink": false,
      "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P118-100010700-0478",
+      "name": "구운란",
+      "brand": "다한영농조합법인",
+      "category": "알가공품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 150,
+       "proteinG": 16,
+       "carbsG": 4,
+       "fatG": 8
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "name": "닭가슴살 도시락",
+   "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "간편식"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "닭가슴살 도시락",
+     "displayName": "닭가슴살 도시락",
+     "baseG": 300,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 300
+     },
+     "drink": false,
+     "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P110-500050000-0818",
+      "name": "닭가슴살 도시락 오리엔탈 드레싱",
+      "brand": "농업회사법인(주)별담푸드",
+      "category": "특수영양식품",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 138,
+       "proteinG": 10.2,
+       "carbsG": 20.4,
+       "fatG": 1.8
+      },
+      "serving": {
+       "amount": 275,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "name": "콥샐러드 + 삶은달걀",
+   "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "샐러드_콥샐러드",
+     "displayName": "콥샐러드",
+     "baseG": 274,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 274
+     },
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "franchise",
+      "id": "D214-640000000-0047",
+      "name": "샐러드_콥샐러드",
+      "brand": "뚜레쥬르",
+      "category": "생채·무침류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 108,
+       "proteinG": 6.94,
+       "carbsG": null,
+       "fatG": null
+      },
+      "serving": {
+       "amount": 274,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "달걀_삶은것",
+     "displayName": "삶은달걀",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 50
+     },
+     "drink": false,
+     "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D327-758010000-0001",
+      "name": "달걀_삶은것",
+      "brand": null,
+      "category": "수·조·어·육류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 150,
+       "proteinG": 12.8,
+       "carbsG": 0.63,
+       "fatG": 10.65
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "name": "컵밥 + 구운란",
+   "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "컵밥",
+     "displayName": "컵밥",
+     "baseG": 280,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 280
+     },
+     "drink": false,
+     "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P123-201020300-2623",
+      "name": "컵밥소시지야채덮밥",
+      "brand": "(주)오뚜기",
+      "category": "즉석식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 164,
+       "proteinG": 5,
+       "carbsG": 25.71,
+       "fatG": 4.64
+      },
+      "serving": {
+       "amount": 280,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "구운란",
+     "displayName": "구운란",
+     "baseG": 30,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 30
+     },
+     "drink": false,
+     "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P118-100010700-0478",
+      "name": "구운란",
+      "brand": "다한영농조합법인",
+      "category": "알가공품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 150,
+       "proteinG": 16,
+       "carbsG": 4,
+       "fatG": 8
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "name": "참치 샌드위치 + 우유",
+   "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
+   "meals": [
+    "아침",
+    "점심"
+   ],
+   "items": [
+    {
+     "query": "샌드위치_참치",
+     "displayName": "참치 샌드위치",
+     "baseG": 180,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 180
+     },
+     "drink": false,
+     "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D302-096280000-0001",
+      "name": "샌드위치_참치",
+      "brand": null,
+      "category": "빵 및 과자류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 222,
+       "proteinG": 9.32,
+       "carbsG": 14.6,
+       "fatG": 14.04
+      },
+      "serving": {
+       "amount": 250,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "서울우유",
+     "displayName": "우유",
+     "baseG": 200,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 200
+     },
+     "drink": true,
+     "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P119-101010100-0364",
+      "name": "서울우유",
+      "brand": "서울우유협동조합양주신공장",
+      "category": "유가공품류",
+      "basisUnit": "ml",
+      "per100": {
+       "kcal": 70,
+       "proteinG": 3,
+       "carbsG": 5,
+       "fatG": 4
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "ml"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "name": "프로틴 음료 + 바나나",
+   "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "간편식"
+   ],
+   "meals": [
+    "아침",
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "프로틴 드링크",
+     "displayName": "프로틴 음료",
+     "baseG": 250,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "병",
+      "g": 250
+     },
+     "drink": true,
+     "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P109-801080100-4726",
+      "name": "프로틴 드링크 초코맛",
+      "brand": "MEGGLE SLOVAKIA S.R.O.",
+      "category": "음료류",
+      "basisUnit": "ml",
+      "per100": {
+       "kcal": 78,
+       "proteinG": 10,
+       "carbsG": 7.7,
+       "fatG": 0.7
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "바나나",
+     "displayName": "바나나",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-701070100-2375",
+      "name": "바나나",
+      "brand": "WEST FOOD HAU GIANG JOINT STOCK COMPANY",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 82,
+       "proteinG": 1.08,
+       "carbsG": 19,
+       "fatG": 0.18
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "name": "유부초밥 + 구운란",
+   "category": "편의점",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
+   "meals": [
+    "아침",
+    "점심"
+   ],
+   "items": [
+    {
+     "query": "초밥_유부초밥",
+     "displayName": "유부초밥",
+     "baseG": 200,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 40
+     },
+     "drink": false,
+     "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D301-042410000-0001",
+      "name": "초밥_유부초밥",
+      "brand": null,
+      "category": "밥류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 165,
+       "proteinG": 4.32,
+       "carbsG": 31.26,
+       "fatG": 2.51
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "구운란",
+     "displayName": "구운란",
+     "baseG": 60,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 30
+     },
+     "drink": false,
+     "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -2757,6 +3679,10 @@
    "id": "o01",
    "name": "쌀국수",
    "category": "외식",
+   "mainType": null,
+   "tags": [
+    "외식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -2775,6 +3701,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "noodle",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2801,6 +3731,11 @@
    "id": "o02",
    "name": "물냉면",
    "category": "외식",
+   "mainType": null,
+   "tags": [
+    "한식",
+    "외식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -2819,6 +3754,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "noodle",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2845,6 +3784,11 @@
    "id": "o03",
    "name": "칼국수",
    "category": "외식",
+   "mainType": null,
+   "tags": [
+    "한식",
+    "외식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -2863,6 +3807,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "noodle",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2893,6 +3841,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2916,6 +3868,11 @@
    "id": "o04",
    "name": "회덮밥",
    "category": "외식",
+   "mainType": null,
+   "tags": [
+    "한식",
+    "외식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -2931,6 +3888,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2961,6 +3922,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -2987,6 +3952,10 @@
    "id": "o05",
    "name": "돈가스 정식",
    "category": "외식",
+   "mainType": "튀김",
+   "tags": [
+    "외식"
+   ],
    "meals": [
     "점심",
     "저녁"
@@ -3002,6 +3971,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -3032,6 +4005,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -3059,6 +4036,670 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D315-665000000-0001",
+      "name": "깍두기",
+      "brand": null,
+      "category": "김치류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 40,
+       "proteinG": 1.36,
+       "carbsG": 8.27,
+       "fatG": 0.21
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "o06",
+   "name": "설렁탕",
+   "category": "외식",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "한식",
+    "외식"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "설렁탕",
+     "displayName": "설렁탕",
+     "baseG": 600,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D105-231000000-0001",
+      "name": "설렁탕",
+      "brand": null,
+      "category": "국 및 탕류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 24,
+       "proteinG": 4.26,
+       "carbsG": 0.36,
+       "fatG": 0.58
+      },
+      "serving": {
+       "amount": 500,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "쌀밥",
+     "displayName": "쌀밥",
+     "baseG": 210,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 70,
+     "portion": {
+      "name": "공기",
+      "g": 210
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D301-022000000-0001",
+      "name": "쌀밥",
+      "brand": null,
+      "category": "밥류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 166,
+       "proteinG": 3.36,
+       "carbsG": 37.33,
+       "fatG": 0.32
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "깍두기",
+     "displayName": "깍두기",
+     "baseG": 40,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D315-665000000-0001",
+      "name": "깍두기",
+      "brand": null,
+      "category": "김치류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 40,
+       "proteinG": 1.36,
+       "carbsG": 8.27,
+       "fatG": 0.21
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "o07",
+   "name": "샤브샤브",
+   "category": "외식",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "외식"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "샤브샤브_소고기",
+     "displayName": "소고기 샤브샤브",
+     "baseG": 600,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": true,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D306-287180000-0001",
+      "name": "샤브샤브_소고기",
+      "brand": null,
+      "category": "찌개 및 전골류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 44,
+       "proteinG": 4.85,
+       "carbsG": 2.45,
+       "fatG": 1.63
+      },
+      "serving": {
+       "amount": 600,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "쌀밥",
+     "displayName": "쌀밥",
+     "baseG": 140,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 70,
+     "portion": {
+      "name": "공기",
+      "g": 210
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D301-022000000-0001",
+      "name": "쌀밥",
+      "brand": null,
+      "category": "밥류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 166,
+       "proteinG": 3.36,
+       "carbsG": 37.33,
+       "fatG": 0.32
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "o08",
+   "name": "모둠초밥",
+   "category": "외식",
+   "mainType": null,
+   "tags": [
+    "간편식",
+    "외식"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "초밥_모듬",
+     "displayName": "모둠초밥",
+     "baseG": 300,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 60,
+     "portion": {
+      "name": "개",
+      "g": 30
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D301-042200000-0001",
+      "name": "초밥_모듬",
+      "brand": null,
+      "category": "밥류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 154,
+       "proteinG": 8.47,
+       "carbsG": 25.48,
+       "fatG": 2.02
+      },
+      "serving": {
+       "amount": 300,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "o09",
+   "name": "햄버거 세트",
+   "category": "외식",
+   "mainType": null,
+   "tags": [
+    "간편식",
+    "외식"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "햄버거_불고기버거",
+     "displayName": "불고기버거",
+     "baseG": 166,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 166
+     },
+     "drink": false,
+     "egg": false,
+     "role": "dish",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D302-123170000-0010",
+      "name": "햄버거_불고기버거",
+      "brand": null,
+      "category": "빵 및 과자류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 270,
+       "proteinG": 9.73,
+       "carbsG": 25.41,
+       "fatG": 14.44
+      },
+      "serving": {
+       "amount": 166,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "코카콜라 제로",
+     "displayName": "제로콜라",
+     "baseG": 355,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "캔",
+      "g": 355
+     },
+     "drink": true,
+     "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P109-401040100-2384",
+      "name": "코카콜라 제로 레전드",
+      "brand": "코카콜라음료주식회사",
+      "category": "음료류",
+      "basisUnit": "ml",
+      "per100": {
+       "kcal": 0,
+       "proteinG": 0,
+       "carbsG": 0,
+       "fatG": 0
+      },
+      "serving": {
+       "amount": 355,
+       "unit": "ml"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "o10",
+   "name": "조기구이 백반",
+   "category": "외식",
+   "mainType": null,
+   "tags": [
+    "한식",
+    "외식"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "쌀밥",
+     "displayName": "쌀밥",
+     "baseG": 210,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 70,
+     "portion": {
+      "name": "공기",
+      "g": 210
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D301-022000000-0001",
+      "name": "쌀밥",
+      "brand": null,
+      "category": "밥류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 166,
+       "proteinG": 3.36,
+       "carbsG": 37.33,
+       "fatG": 0.32
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "조기구이",
+     "displayName": "조기구이",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D108-399000000-0001",
+      "name": "조기구이",
+      "brand": null,
+      "category": "구이류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 177,
+       "proteinG": 19.33,
+       "carbsG": 0.44,
+       "fatG": 10.86
+      },
+      "serving": {
+       "amount": 180,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "된장찌개",
+     "displayName": "된장찌개",
+     "baseG": 200,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D106-275000000-0001",
+      "name": "된장찌개",
+      "brand": null,
+      "category": "찌개 및 전골류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 46,
+       "proteinG": 3.38,
+       "carbsG": 4.44,
+       "fatG": 1.63
+      },
+      "serving": {
+       "amount": 200,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "배추김치",
+     "displayName": "배추김치",
+     "baseG": 40,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D315-670000000-0001",
+      "name": "배추김치",
+      "brand": null,
+      "category": "김치류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 38,
+       "proteinG": 1.98,
+       "carbsG": 6.49,
+       "fatG": 0.43
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "o11",
+   "name": "우동",
+   "category": "외식",
+   "mainType": null,
+   "tags": [
+    "외식"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "우동_일식",
+     "displayName": "우동",
+     "baseG": 700,
+     "adjustable": true,
+     "serving": true,
+     "stepG": null,
+     "portion": {
+      "serving": true,
+      "g": 700
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "noodle",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D303-164400000-0001",
+      "name": "우동_일식",
+      "brand": null,
+      "category": "면 및 만두류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 60,
+       "proteinG": 1.91,
+       "carbsG": 10.6,
+       "fatG": 1.13
+      },
+      "serving": {
+       "amount": 700,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "o12",
+   "name": "갈비탕",
+   "category": "외식",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "한식",
+    "외식"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "갈비탕",
+     "displayName": "갈비탕",
+     "baseG": 600,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "soup",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D105-199000000-0001",
+      "name": "갈비탕",
+      "brand": null,
+      "category": "국 및 탕류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 54,
+       "proteinG": 8.51,
+       "carbsG": 0.4,
+       "fatG": 2.06
+      },
+      "serving": {
+       "amount": 670,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "쌀밥",
+     "displayName": "쌀밥",
+     "baseG": 210,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 70,
+     "portion": {
+      "name": "공기",
+      "g": 210
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D301-022000000-0001",
+      "name": "쌀밥",
+      "brand": null,
+      "category": "밥류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 166,
+       "proteinG": 3.36,
+       "carbsG": 37.33,
+       "fatG": 0.32
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "깍두기",
+     "displayName": "깍두기",
+     "baseG": 40,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": true,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "general",
@@ -3082,6 +4723,11 @@
    "id": "p01",
    "name": "그릭요거트 + 견과류",
    "category": "단백질간식",
+   "mainType": null,
+   "tags": [
+    "간편식",
+    "저탄수"
+   ],
    "meals": [
     "간식",
     "아침"
@@ -3097,6 +4743,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -3127,6 +4777,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -3153,6 +4807,12 @@
    "id": "p02",
    "name": "구운란 2개 + 저지방우유",
    "category": "단백질간식",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "간편식",
+    "저탄수"
+   ],
    "meals": [
     "간식",
     "아침"
@@ -3171,6 +4831,10 @@
      },
      "drink": false,
      "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -3204,6 +4868,10 @@
      },
      "drink": true,
      "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -3230,6 +4898,11 @@
    "id": "p03",
    "name": "닭가슴살 소시지 + 두유",
    "category": "단백질간식",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "간편식"
+   ],
    "meals": [
     "간식"
    ],
@@ -3247,6 +4920,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -3280,6 +4957,10 @@
      },
      "drink": true,
      "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -3303,6 +4984,11 @@
    "id": "p04",
    "name": "스트링치즈 + 아몬드",
    "category": "단백질간식",
+   "mainType": null,
+   "tags": [
+    "간편식",
+    "저탄수"
+   ],
    "meals": [
     "간식"
    ],
@@ -3320,6 +5006,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -3347,6 +5037,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -3370,6 +5064,12 @@
    "id": "p05",
    "name": "훈제 닭가슴살 한 팩",
    "category": "단백질간식",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "간편식",
+    "저탄수"
+   ],
    "meals": [
     "간식"
    ],
@@ -3387,6 +5087,10 @@
      },
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -3413,6 +5117,10 @@
    "id": "p06",
    "name": "플레인요거트 + 그래놀라",
    "category": "단백질간식",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
    "meals": [
     "간식",
     "아침"
@@ -3428,6 +5136,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -3458,6 +5170,10 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
      "food": {
       "source": "mfds",
       "kind": "processed",
@@ -3475,6 +5191,2966 @@
       "serving": {
        "amount": 1000,
        "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p07",
+   "name": "프로틴바",
+   "category": "단백질간식",
+   "mainType": null,
+   "tags": [
+    "간편식",
+    "저탄수"
+   ],
+   "meals": [
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "프로틴바",
+     "displayName": "프로틴바",
+     "baseG": 40,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 40
+     },
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-303030200-0630",
+      "name": "프로틴바",
+      "brand": "에스앤푸드주식회사",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 550,
+       "proteinG": 30,
+       "carbsG": 33.33,
+       "fatG": 33.33
+      },
+      "serving": {
+       "amount": 120,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p08",
+   "name": "두유 + 삶은달걀",
+   "category": "단백질간식",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
+   "meals": [
+    "간식",
+    "아침"
+   ],
+   "items": [
+    {
+     "query": "두유",
+     "displayName": "두유",
+     "baseG": 190,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 190
+     },
+     "drink": true,
+     "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P109-500050200-0568",
+      "name": "두유",
+      "brand": "LACTASOY CO.,LTD",
+      "category": "음료류",
+      "basisUnit": "ml",
+      "per100": {
+       "kcal": 73,
+       "proteinG": 2.67,
+       "carbsG": 8,
+       "fatG": 3.33
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "달걀_삶은것",
+     "displayName": "삶은달걀",
+     "baseG": 50,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 50
+     },
+     "drink": false,
+     "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D327-758010000-0001",
+      "name": "달걀_삶은것",
+      "brand": null,
+      "category": "수·조·어·육류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 150,
+       "proteinG": 12.8,
+       "carbsG": 0.63,
+       "fatG": 10.65
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "p09",
+   "name": "반숙란 2개",
+   "category": "단백질간식",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "간편식",
+    "저탄수"
+   ],
+   "meals": [
+    "간식",
+    "아침"
+   ],
+   "items": [
+    {
+     "query": "반숙란",
+     "displayName": "반숙란",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 50
+     },
+     "drink": false,
+     "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P118-100010700-0061",
+      "name": "반숙란",
+      "brand": "농업회사법인조인(주) 맹동지점",
+      "category": "알가공품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 120,
+       "proteinG": 12,
+       "carbsG": 4,
+       "fatG": 6
+      },
+      "serving": {
+       "amount": 500,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "p10",
+   "name": "닭가슴살 소시지 2개",
+   "category": "단백질간식",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "간편식",
+    "저탄수"
+   ],
+   "meals": [
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "닭가슴살 소시지",
+     "displayName": "닭가슴살 소시지",
+     "baseG": 140,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 70
+     },
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P117-201020100-2091",
+      "name": "닭가슴살 소시지",
+      "brand": "주식회사 에스앤비푸드",
+      "category": "식육가공품 및 포장육",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 161,
+       "proteinG": 17.2,
+       "carbsG": 5.28,
+       "fatG": 7.86
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d01",
+   "name": "크림오브라이스 + 블루베리 + 프로틴 쉐이크",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "아침"
+   ],
+   "items": [
+    {
+     "query": "크림오브라이스",
+     "displayName": "크림오브라이스",
+     "baseG": 60,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 15,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-705070200-0733",
+      "name": "크림오브라이스",
+      "brand": "노비스바이오(주)",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 399,
+       "proteinG": 7.3,
+       "carbsG": 88.1,
+       "fatG": 1.9
+      },
+      "serving": {
+       "amount": 500,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "냉동 블루베리",
+     "displayName": "블루베리",
+     "baseG": 80,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-701070100-2165",
+      "name": "냉동 블루베리",
+      "brand": "BERRIES CHILE S.A.",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 60,
+       "proteinG": 1,
+       "carbsG": 14,
+       "fatG": 0
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "분리유청단백질 파워쉐이크 웨이 무맛",
+     "displayName": "프로틴 쉐이크",
+     "baseG": 30,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "스쿱",
+      "g": 30
+     },
+     "drink": true,
+     "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P124-200020000-0448",
+      "name": "분리유청단백질 파워쉐이크 웨이 무맛",
+      "brand": "아이럽뉴트리션",
+      "category": "기타식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 365,
+       "proteinG": 88.35,
+       "carbsG": 3,
+       "fatG": 0.87
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d02",
+   "name": "오트밀 + 바나나 + 프로틴 쉐이크",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "아침"
+   ],
+   "items": [
+    {
+     "query": "오트밀",
+     "displayName": "오트밀",
+     "baseG": 60,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 15,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P123-220020300-0001",
+      "name": "오트밀",
+      "brand": "BEKTROM FOODS INC",
+      "category": "즉석식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 395,
+       "proteinG": 13,
+       "carbsG": 68,
+       "fatG": 8
+      },
+      "serving": {
+       "amount": 495,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "바나나",
+     "displayName": "바나나",
+     "baseG": 100,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 50,
+     "portion": {
+      "name": "개",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-701070100-2375",
+      "name": "바나나",
+      "brand": "WEST FOOD HAU GIANG JOINT STOCK COMPANY",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 82,
+       "proteinG": 1.08,
+       "carbsG": 19,
+       "fatG": 0.18
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "분리유청단백질 파워쉐이크 웨이 무맛",
+     "displayName": "프로틴 쉐이크",
+     "baseG": 30,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "스쿱",
+      "g": 30
+     },
+     "drink": true,
+     "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P124-200020000-0448",
+      "name": "분리유청단백질 파워쉐이크 웨이 무맛",
+      "brand": "아이럽뉴트리션",
+      "category": "기타식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 365,
+       "proteinG": 88.35,
+       "carbsG": 3,
+       "fatG": 0.87
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d03",
+   "name": "그릭요거트볼",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [],
+   "meals": [
+    "아침"
+   ],
+   "items": [
+    {
+     "query": "그릭요거트",
+     "displayName": "그릭요거트",
+     "baseG": 200,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P119-202040200-1846",
+      "name": "그릭요거트",
+      "brand": "반뜻",
+      "category": "유가공품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 135,
+       "proteinG": 9,
+       "carbsG": 4,
+       "fatG": 9
+      },
+      "serving": {
+       "amount": 400,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "그래놀라",
+     "displayName": "그래놀라",
+     "baseG": 40,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 20,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-400070200-0157",
+      "name": "그래놀라",
+      "brand": "케이씨이앤씨",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 391,
+       "proteinG": 10.45,
+       "carbsG": 29.09,
+       "fatG": 25.91
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "냉동 블루베리",
+     "displayName": "블루베리",
+     "baseG": 80,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-701070100-2165",
+      "name": "냉동 블루베리",
+      "brand": "BERRIES CHILE S.A.",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 60,
+       "proteinG": 1,
+       "carbsG": 14,
+       "fatG": 0
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "믹스넛",
+     "displayName": "견과류",
+     "baseG": 15,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-302030200-2302",
+      "name": "믹스넛",
+      "brand": "아영푸드",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 485,
+       "proteinG": 10.31,
+       "carbsG": 65.94,
+       "fatG": 19.96
+      },
+      "serving": {
+       "amount": 200,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d04",
+   "name": "통밀토스트 + 스크램블에그 + 아보카도",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [],
+   "meals": [
+    "아침"
+   ],
+   "items": [
+    {
+     "query": "식빵_통밀식빵",
+     "displayName": "통밀식빵",
+     "baseG": 70,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 35,
+     "portion": {
+      "name": "장",
+      "g": 35
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D302-100380000-0001",
+      "name": "식빵_통밀식빵",
+      "brand": null,
+      "category": "빵 및 과자류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 279,
+       "proteinG": 9.33,
+       "carbsG": 48.64,
+       "fatG": 5.26
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "스크램블드에그",
+     "displayName": "스크램블에그",
+     "baseG": 150,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D309-433000000-0001",
+      "name": "스크램블드에그",
+      "brand": null,
+      "category": "전·적 및 부침류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 149,
+       "proteinG": 9.99,
+       "carbsG": 1.61,
+       "fatG": 10.98
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "아보카도",
+     "displayName": "아보카도",
+     "baseG": 50,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-702070100-0991",
+      "name": "아보카도",
+      "brand": "DANPER TRUJILLO S.A.C.",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 118,
+       "proteinG": 1,
+       "carbsG": 7,
+       "fatG": 11
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "d05",
+   "name": "베이글 + 훈제연어",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [],
+   "meals": [
+    "아침",
+    "점심"
+   ],
+   "items": [
+    {
+     "query": "베이글_플레인 베이글",
+     "displayName": "베이글",
+     "baseG": 100,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 50,
+     "portion": {
+      "name": "개",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "franchise",
+      "id": "D202-095000000-0047",
+      "name": "베이글_플레인 베이글",
+      "brand": "탐앤탐스",
+      "category": "빵 및 과자류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 277,
+       "proteinG": 9.09,
+       "carbsG": 55.45,
+       "fatG": 1.82
+      },
+      "serving": {
+       "amount": 110,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "훈제연어슬라이스",
+     "displayName": "훈제연어",
+     "baseG": 80,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P120-111060000-0239",
+      "name": "훈제연어슬라이스",
+      "brand": "(주)다해씨푸드",
+      "category": "수산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 197,
+       "proteinG": 22.1,
+       "carbsG": 4.7,
+       "fatG": 10
+      },
+      "serving": {
+       "amount": 200,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "크림치즈",
+     "displayName": "크림치즈",
+     "baseG": 20,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P119-900090100-1530",
+      "name": "크림치즈",
+      "brand": "Moondarra Cheese PTY LTD",
+      "category": "유가공품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 341,
+       "proteinG": 8.3,
+       "carbsG": 3.3,
+       "fatG": 33.3
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "d06",
+   "name": "오버나이트 오트",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [],
+   "meals": [
+    "아침"
+   ],
+   "items": [
+    {
+     "query": "오트밀",
+     "displayName": "오트밀",
+     "baseG": 50,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 25,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P123-220020300-0001",
+      "name": "오트밀",
+      "brand": "BEKTROM FOODS INC",
+      "category": "즉석식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 395,
+       "proteinG": 13,
+       "carbsG": 68,
+       "fatG": 8
+      },
+      "serving": {
+       "amount": 495,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "서울우유",
+     "displayName": "우유",
+     "baseG": 200,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 200
+     },
+     "drink": true,
+     "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P119-101010100-0364",
+      "name": "서울우유",
+      "brand": "서울우유협동조합양주신공장",
+      "category": "유가공품류",
+      "basisUnit": "ml",
+      "per100": {
+       "kcal": 70,
+       "proteinG": 3,
+       "carbsG": 5,
+       "fatG": 4
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "ml"
+      }
+     }
+    },
+    {
+     "query": "그릭요거트",
+     "displayName": "그릭요거트",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P119-202040200-1846",
+      "name": "그릭요거트",
+      "brand": "반뜻",
+      "category": "유가공품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 135,
+       "proteinG": 9,
+       "carbsG": 4,
+       "fatG": 9
+      },
+      "serving": {
+       "amount": 400,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "냉동 블루베리",
+     "displayName": "블루베리",
+     "baseG": 50,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-701070100-2165",
+      "name": "냉동 블루베리",
+      "brand": "BERRIES CHILE S.A.",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 60,
+       "proteinG": 1,
+       "carbsG": 14,
+       "fatG": 0
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "d07",
+   "name": "프로틴 팬케이크 + 블루베리 + 그릭요거트",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [],
+   "meals": [
+    "아침"
+   ],
+   "items": [
+    {
+     "query": "프로틴 팬케이크 바닐라크림 필링",
+     "displayName": "프로틴 팬케이크",
+     "baseG": 120,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 40,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P101-432000400-0313",
+      "name": "프로틴 팬케이크 바닐라크림 필링",
+      "brand": "PANITO FOOD FOREIGN TRADE INDUSTRY LIMITED COMPANY",
+      "category": "과자류·빵류 또는 떡류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 188,
+       "proteinG": 13,
+       "carbsG": 16,
+       "fatG": 8
+      },
+      "serving": {
+       "amount": 55,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "냉동 블루베리",
+     "displayName": "블루베리",
+     "baseG": 80,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-701070100-2165",
+      "name": "냉동 블루베리",
+      "brand": "BERRIES CHILE S.A.",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 60,
+       "proteinG": 1,
+       "carbsG": 14,
+       "fatG": 0
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "그릭요거트",
+     "displayName": "그릭요거트",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P119-202040200-1846",
+      "name": "그릭요거트",
+      "brand": "반뜻",
+      "category": "유가공품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 135,
+       "proteinG": 9,
+       "carbsG": 4,
+       "fatG": 9
+      },
+      "serving": {
+       "amount": 400,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d19",
+   "name": "고구마 + 닭가슴살 + 우유",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "아침"
+   ],
+   "items": [
+    {
+     "query": "고구마_찐고구마",
+     "displayName": "찐고구마",
+     "baseG": 150,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 50,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D107-128180000-0001",
+      "name": "고구마_찐고구마",
+      "brand": null,
+      "category": "찜류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 139,
+       "proteinG": 1.67,
+       "carbsG": 32.47,
+       "fatG": 0.24
+      },
+      "serving": {
+       "amount": 200,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "닭가슴살",
+     "displayName": "닭가슴살",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P117-501050100-2870",
+      "name": "닭가슴살",
+      "brand": "주식회사진성푸드",
+      "category": "식육가공품 및 포장육",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 110,
+       "proteinG": 24,
+       "carbsG": 1,
+       "fatG": 1.2
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "서울우유",
+     "displayName": "우유",
+     "baseG": 200,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 200
+     },
+     "drink": true,
+     "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P119-101010100-0364",
+      "name": "서울우유",
+      "brand": "서울우유협동조합양주신공장",
+      "category": "유가공품류",
+      "basisUnit": "ml",
+      "per100": {
+       "kcal": 70,
+       "proteinG": 3,
+       "carbsG": 5,
+       "fatG": 4
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "ml"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d08",
+   "name": "닭가슴살 + 고구마 + 브로콜리",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "닭가슴살",
+     "displayName": "닭가슴살",
+     "baseG": 150,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P117-501050100-2870",
+      "name": "닭가슴살",
+      "brand": "주식회사진성푸드",
+      "category": "식육가공품 및 포장육",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 110,
+       "proteinG": 24,
+       "carbsG": 1,
+       "fatG": 1.2
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "고구마_찐고구마",
+     "displayName": "찐고구마",
+     "baseG": 150,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 50,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D107-128180000-0001",
+      "name": "고구마_찐고구마",
+      "brand": null,
+      "category": "찜류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 139,
+       "proteinG": 1.67,
+       "carbsG": 32.47,
+       "fatG": 0.24
+      },
+      "serving": {
+       "amount": 200,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "브로콜리",
+     "displayName": "브로콜리",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-702070100-1159",
+      "name": "브로콜리",
+      "brand": "ZHEJIANG HONGYANG FOODS CO., LTD",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 30,
+       "proteinG": 3,
+       "carbsG": 4,
+       "fatG": 0
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d09",
+   "name": "닭가슴살 현미밥 + 샐러드",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "현미밥",
+     "displayName": "현미밥",
+     "baseG": 140,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 70,
+     "portion": {
+      "name": "공기",
+      "g": 210
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D101-050000000-0001",
+      "name": "현미밥",
+      "brand": null,
+      "category": "밥류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 172,
+       "proteinG": 3.1,
+       "carbsG": 38.9,
+       "fatG": 0.47
+      },
+      "serving": {
+       "amount": 230,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "닭가슴살",
+     "displayName": "닭가슴살",
+     "baseG": 150,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P117-501050100-2870",
+      "name": "닭가슴살",
+      "brand": "주식회사진성푸드",
+      "category": "식육가공품 및 포장육",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 110,
+       "proteinG": 24,
+       "carbsG": 1,
+       "fatG": 1.2
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "샐러드_양상추",
+     "displayName": "양상추 샐러드",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D114-640230000-0001",
+      "name": "샐러드_양상추",
+      "brand": null,
+      "category": "생채·무침류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 126,
+       "proteinG": 4.91,
+       "carbsG": 3.42,
+       "fatG": 10.3
+      },
+      "serving": {
+       "amount": 150,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d10",
+   "name": "소고기 우둔살 + 현미밥 + 브로콜리",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "한우 한입두입 스테이크(우둔)",
+     "displayName": "소고기 우둔살",
+     "baseG": 150,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P117-501050100-0612",
+      "name": "한우 한입두입 스테이크(우둔)",
+      "brand": "농업회사법인 주식회사 케이씨푸드",
+      "category": "식육가공품 및 포장육",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 137,
+       "proteinG": 22.1,
+       "carbsG": 0,
+       "fatG": 4.9
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "현미밥",
+     "displayName": "현미밥",
+     "baseG": 140,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 70,
+     "portion": {
+      "name": "공기",
+      "g": 210
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D101-050000000-0001",
+      "name": "현미밥",
+      "brand": null,
+      "category": "밥류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 172,
+       "proteinG": 3.1,
+       "carbsG": 38.9,
+       "fatG": 0.47
+      },
+      "serving": {
+       "amount": 230,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "브로콜리",
+     "displayName": "브로콜리",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-702070100-1159",
+      "name": "브로콜리",
+      "brand": "ZHEJIANG HONGYANG FOODS CO., LTD",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 30,
+       "proteinG": 3,
+       "carbsG": 4,
+       "fatG": 0
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d11",
+   "name": "연어 포케볼",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "현미밥",
+     "displayName": "현미밥",
+     "baseG": 140,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 70,
+     "portion": {
+      "name": "공기",
+      "g": 210
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D101-050000000-0001",
+      "name": "현미밥",
+      "brand": null,
+      "category": "밥류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 172,
+       "proteinG": 3.1,
+       "carbsG": 38.9,
+       "fatG": 0.47
+      },
+      "serving": {
+       "amount": 230,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "연어구이",
+     "displayName": "연어구이",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D308-388000000-0001",
+      "name": "연어구이",
+      "brand": null,
+      "category": "구이류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 234,
+       "proteinG": 24.78,
+       "carbsG": 0.2,
+       "fatG": 14.94
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "아보카도",
+     "displayName": "아보카도",
+     "baseG": 50,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-702070100-0991",
+      "name": "아보카도",
+      "brand": "DANPER TRUJILLO S.A.C.",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 118,
+       "proteinG": 1,
+       "carbsG": 7,
+       "fatG": 11
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "샐러드_양상추",
+     "displayName": "양상추 샐러드",
+     "baseG": 80,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D114-640230000-0001",
+      "name": "샐러드_양상추",
+      "brand": null,
+      "category": "생채·무침류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 126,
+       "proteinG": 4.91,
+       "carbsG": 3.42,
+       "fatG": 10.3
+      },
+      "serving": {
+       "amount": 150,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d12",
+   "name": "참치 샐러드 + 통밀빵",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "참치_캔",
+     "displayName": "참치캔",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P120-600060000-4486",
+      "name": "참치_캔",
+      "brand": null,
+      "category": "수산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 113,
+       "proteinG": 19.54,
+       "carbsG": 1.39,
+       "fatG": 3.25
+      },
+      "serving": {
+       "amount": 135,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "샐러드_양상추",
+     "displayName": "양상추 샐러드",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D114-640230000-0001",
+      "name": "샐러드_양상추",
+      "brand": null,
+      "category": "생채·무침류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 126,
+       "proteinG": 4.91,
+       "carbsG": 3.42,
+       "fatG": 10.3
+      },
+      "serving": {
+       "amount": 150,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "식빵_통밀식빵",
+     "displayName": "통밀식빵",
+     "baseG": 70,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 35,
+     "portion": {
+      "name": "장",
+      "g": 35
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D302-100380000-0001",
+      "name": "식빵_통밀식빵",
+      "brand": null,
+      "category": "빵 및 과자류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 279,
+       "proteinG": 9.33,
+       "carbsG": 48.64,
+       "fatG": 5.26
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "d13",
+   "name": "닭가슴살 또띠아 랩",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "또띠아",
+     "displayName": "또띠아",
+     "baseG": 60,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 30,
+     "portion": {
+      "name": "장",
+      "g": 60
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P101-405000400-0486",
+      "name": "또띠아",
+      "brand": "A.AKSULAR GIDA TIC.VE SAN.A.S.",
+      "category": "과자류·빵류 또는 떡류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 305,
+       "proteinG": 8.41,
+       "carbsG": 55.87,
+       "fatG": 6.04
+      },
+      "serving": {
+       "amount": 300,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "닭가슴살",
+     "displayName": "닭가슴살",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P117-501050100-2870",
+      "name": "닭가슴살",
+      "brand": "주식회사진성푸드",
+      "category": "식육가공품 및 포장육",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 110,
+       "proteinG": 24,
+       "carbsG": 1,
+       "fatG": 1.2
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "샐러드_양상추",
+     "displayName": "양상추 샐러드",
+     "baseG": 50,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D114-640230000-0001",
+      "name": "샐러드_양상추",
+      "brand": null,
+      "category": "생채·무침류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 126,
+       "proteinG": 4.91,
+       "carbsG": 3.42,
+       "fatG": 10.3
+      },
+      "serving": {
+       "amount": 150,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "크림치즈",
+     "displayName": "크림치즈",
+     "baseG": 20,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P119-900090100-1530",
+      "name": "크림치즈",
+      "brand": "Moondarra Cheese PTY LTD",
+      "category": "유가공품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 341,
+       "proteinG": 8.3,
+       "carbsG": 3.3,
+       "fatG": 33.3
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "d14",
+   "name": "두부구이 + 현미밥 + 브로콜리",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "두부구이",
+     "displayName": "두부구이",
+     "baseG": 200,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P123-212020300-1412",
+      "name": "두부구이",
+      "brand": "주식회사프씽",
+      "category": "즉석식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 77,
+       "proteinG": 7.5,
+       "carbsG": 3.8,
+       "fatG": 3.2
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "현미밥",
+     "displayName": "현미밥",
+     "baseG": 140,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 70,
+     "portion": {
+      "name": "공기",
+      "g": 210
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D101-050000000-0001",
+      "name": "현미밥",
+      "brand": null,
+      "category": "밥류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 172,
+       "proteinG": 3.1,
+       "carbsG": 38.9,
+       "fatG": 0.47
+      },
+      "serving": {
+       "amount": 230,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "브로콜리",
+     "displayName": "브로콜리",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-702070100-1159",
+      "name": "브로콜리",
+      "brand": "ZHEJIANG HONGYANG FOODS CO., LTD",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 30,
+       "proteinG": 3,
+       "carbsG": 4,
+       "fatG": 0
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d15",
+   "name": "현미 새우볶음밥 + 닭가슴살",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "탱자마미 새우현미볶음밥",
+     "displayName": "현미 새우볶음밥",
+     "baseG": 250,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 125,
+     "portion": {
+      "name": "개",
+      "g": 250
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P123-201020300-3836",
+      "name": "탱자마미 새우현미볶음밥",
+      "brand": "(주)푸드트리",
+      "category": "즉석식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 135,
+       "proteinG": 7,
+       "carbsG": 18.33,
+       "fatG": 3.67
+      },
+      "serving": {
+       "amount": 300,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "닭가슴살",
+     "displayName": "닭가슴살",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P117-501050100-2870",
+      "name": "닭가슴살",
+      "brand": "주식회사진성푸드",
+      "category": "식육가공품 및 포장육",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 110,
+       "proteinG": 24,
+       "carbsG": 1,
+       "fatG": 1.2
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d16",
+   "name": "연어구이 + 귀리밥 + 샐러드",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "연어구이",
+     "displayName": "연어구이",
+     "baseG": 120,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D308-388000000-0001",
+      "name": "연어구이",
+      "brand": null,
+      "category": "구이류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 234,
+       "proteinG": 24.78,
+       "carbsG": 0.2,
+       "fatG": 14.94
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "귀리밥",
+     "displayName": "귀리밥",
+     "baseG": 140,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 70,
+     "portion": {
+      "name": "공기",
+      "g": 210
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "rice",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D301-005000000-0001",
+      "name": "귀리밥",
+      "brand": null,
+      "category": "밥류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 162,
+       "proteinG": 3.9,
+       "carbsG": 34.54,
+       "fatG": 0.87
+      },
+      "serving": null
+     }
+    },
+    {
+     "query": "샐러드_양상추",
+     "displayName": "양상추 샐러드",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D114-640230000-0001",
+      "name": "샐러드_양상추",
+      "brand": null,
+      "category": "생채·무침류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 126,
+       "proteinG": 4.91,
+       "carbsG": 3.42,
+       "fatG": 10.3
+      },
+      "serving": {
+       "amount": 150,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d17",
+   "name": "통밀 토마토 파스타 + 닭가슴살",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "루틴잇 토마토라구 통밀파스타",
+     "displayName": "통밀 토마토 파스타",
+     "baseG": 300,
+     "adjustable": true,
+     "serving": true,
+     "stepG": null,
+     "portion": {
+      "serving": true,
+      "g": 300
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "noodle",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P111-000030100-0205",
+      "name": "루틴잇 토마토라구 통밀파스타",
+      "brand": "잇츠올레주식회사",
+      "category": "특수의료용도식품",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 154,
+       "proteinG": 6.8,
+       "carbsG": 20.66,
+       "fatG": 4.79
+      },
+      "serving": {
+       "amount": 397,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "닭가슴살",
+     "displayName": "닭가슴살",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P117-501050100-2870",
+      "name": "닭가슴살",
+      "brand": "주식회사진성푸드",
+      "category": "식육가공품 및 포장육",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 110,
+       "proteinG": 24,
+       "carbsG": 1,
+       "fatG": 1.2
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d18",
+   "name": "소고기 곤약 볶음밥 + 삶은달걀",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "소고기곤약볶음밥",
+     "displayName": "소고기 곤약 볶음밥",
+     "baseG": 250,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 125,
+     "portion": {
+      "name": "개",
+      "g": 250
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P123-201020300-1809",
+      "name": "소고기곤약볶음밥",
+      "brand": "(주)태송",
+      "category": "즉석식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 88,
+       "proteinG": 5,
+       "carbsG": 13.5,
+       "fatG": 1.6
+      },
+      "serving": {
+       "amount": 200,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "달걀_삶은것",
+     "displayName": "삶은달걀",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 50
+     },
+     "drink": false,
+     "egg": true,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D327-758010000-0001",
+      "name": "달걀_삶은것",
+      "brand": null,
+      "category": "수·조·어·육류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 150,
+       "proteinG": 12.8,
+       "carbsG": 0.63,
+       "fatG": 10.65
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "d20",
+   "name": "소고기 우둔살 + 고구마 + 샐러드",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백"
+   ],
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "items": [
+    {
+     "query": "한우 한입두입 스테이크(우둔)",
+     "displayName": "소고기 우둔살",
+     "baseG": 150,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P117-501050100-0612",
+      "name": "한우 한입두입 스테이크(우둔)",
+      "brand": "농업회사법인 주식회사 케이씨푸드",
+      "category": "식육가공품 및 포장육",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 137,
+       "proteinG": 22.1,
+       "carbsG": 0,
+       "fatG": 4.9
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "고구마_찐고구마",
+     "displayName": "찐고구마",
+     "baseG": 150,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 50,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D107-128180000-0001",
+      "name": "고구마_찐고구마",
+      "brand": null,
+      "category": "찜류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 139,
+       "proteinG": 1.67,
+       "carbsG": 32.47,
+       "fatG": 0.24
+      },
+      "serving": {
+       "amount": 200,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "샐러드_양상추",
+     "displayName": "양상추 샐러드",
+     "baseG": 100,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "veg",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D114-640230000-0001",
+      "name": "샐러드_양상추",
+      "brand": null,
+      "category": "생채·무침류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 126,
+       "proteinG": 4.91,
+       "carbsG": 3.42,
+       "fatG": 10.3
+      },
+      "serving": {
+       "amount": 150,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d21",
+   "name": "프로틴 쉐이크 + 바나나",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "고단백",
+    "간편식"
+   ],
+   "meals": [
+    "간식",
+    "아침"
+   ],
+   "items": [
+    {
+     "query": "분리유청단백질 파워쉐이크 웨이 무맛",
+     "displayName": "프로틴 쉐이크",
+     "baseG": 30,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "스쿱",
+      "g": 30
+     },
+     "drink": true,
+     "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P124-200020000-0448",
+      "name": "분리유청단백질 파워쉐이크 웨이 무맛",
+      "brand": "아이럽뉴트리션",
+      "category": "기타식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 365,
+       "proteinG": 88.35,
+       "carbsG": 3,
+       "fatG": 0.87
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "바나나",
+     "displayName": "바나나",
+     "baseG": 100,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 50,
+     "portion": {
+      "name": "개",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-701070100-2375",
+      "name": "바나나",
+      "brand": "WEST FOOD HAU GIANG JOINT STOCK COMPANY",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 82,
+       "proteinG": 1.08,
+       "carbsG": 19,
+       "fatG": 0.18
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "d22",
+   "name": "쌀과자 + 땅콩버터",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "간편식"
+   ],
+   "meals": [
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "쌀과자",
+     "displayName": "쌀과자",
+     "baseG": 20,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 10,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P101-106000100-8057",
+      "name": "쌀과자",
+      "brand": "주식회사 맘모스산업",
+      "category": "과자류·빵류 또는 떡류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 388,
+       "proteinG": 9.98,
+       "carbsG": 83.39,
+       "fatG": 1.61
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "땅콩버터",
+     "displayName": "땅콩버터",
+     "baseG": 15,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-301030100-0128",
+      "name": "땅콩버터",
+      "brand": "GOLDEN BOY FOODS LTD",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 620,
+       "proteinG": 20,
+       "carbsG": 26,
+       "fatG": 46
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "d23",
+   "name": "그릭요거트 + 블루베리",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "간편식",
+    "저탄수"
+   ],
+   "meals": [
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "그릭요거트",
+     "displayName": "그릭요거트",
+     "baseG": 150,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "protein",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P119-202040200-1846",
+      "name": "그릭요거트",
+      "brand": "반뜻",
+      "category": "유가공품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 135,
+       "proteinG": 9,
+       "carbsG": 4,
+       "fatG": 9
+      },
+      "serving": {
+       "amount": 400,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "냉동 블루베리",
+     "displayName": "블루베리",
+     "baseG": 50,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-701070100-2165",
+      "name": "냉동 블루베리",
+      "brand": "BERRIES CHILE S.A.",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 60,
+       "proteinG": 1,
+       "carbsG": 14,
+       "fatG": 0
+      },
+      "serving": null
+     }
+    }
+   ]
+  },
+  {
+   "id": "d24",
+   "name": "프로틴바 + 우유",
+   "category": "식단식",
+   "mainType": null,
+   "tags": [
+    "간편식",
+    "저탄수"
+   ],
+   "meals": [
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "프로틴바",
+     "displayName": "프로틴바",
+     "baseG": 40,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "개",
+      "g": 40
+     },
+     "drink": false,
+     "egg": false,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-303030200-0630",
+      "name": "프로틴바",
+      "brand": "에스앤푸드주식회사",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 550,
+       "proteinG": 30,
+       "carbsG": 33.33,
+       "fatG": 33.33
+      },
+      "serving": {
+       "amount": 120,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "서울우유",
+     "displayName": "우유",
+     "baseG": 200,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 200
+     },
+     "drink": true,
+     "egg": false,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P119-101010100-0364",
+      "name": "서울우유",
+      "brand": "서울우유협동조합양주신공장",
+      "category": "유가공품류",
+      "basisUnit": "ml",
+      "per100": {
+       "kcal": 70,
+       "proteinG": 3,
+       "carbsG": 5,
+       "fatG": 4
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "ml"
       }
      }
     }
@@ -3499,6 +8175,7 @@
     "g": 50
    },
    "displayName": "삶은달걀",
+   "role": "protein",
    "drink": false,
    "egg": true,
    "food": {
@@ -3534,6 +8211,7 @@
     "g": 200
    },
    "displayName": "우유",
+   "role": "protein",
    "drink": true,
    "egg": false,
    "food": {
@@ -3572,6 +8250,7 @@
     "g": 100
    },
    "displayName": "바나나",
+   "role": "carb",
    "drink": false,
    "egg": false,
    "food": {
@@ -3610,6 +8289,7 @@
     "g": 300
    },
    "displayName": "두부",
+   "role": "protein",
    "drink": false,
    "egg": false,
    "food": {
@@ -3649,6 +8329,7 @@
     "g": 100
    },
    "displayName": "닭가슴살",
+   "role": "protein",
    "drink": false,
    "egg": false,
    "food": {
@@ -3688,6 +8369,7 @@
     "g": 20
    },
    "displayName": "견과류",
+   "role": "fat",
    "drink": false,
    "egg": false,
    "food": {
@@ -3724,6 +8406,7 @@
    ],
    "portion": null,
    "displayName": "찐고구마",
+   "role": "carb",
    "drink": false,
    "egg": false,
    "food": {

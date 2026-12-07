@@ -81,9 +81,15 @@ function RootNavigator() {
       <Stack.Protected guard={isLoggedIn && hasProfile}>
         <Stack.Screen name="(tabs)" />
         {/* 운동 추가/수정: 아래에서 올라오는 창(모달) */}
-        <Stack.Screen name="exercise-form" options={{ presentation: 'modal', headerShown: true }} />
+        <Stack.Screen
+          name="exercise-form"
+          options={{ presentation: 'modal', headerShown: true, headerTransparent: false }} // iOS 26+ 투명 제목줄 끄기
+        />
         {/* 음식 추가/수정: 아래에서 올라오는 창(모달) */}
-        <Stack.Screen name="meal-form" options={{ presentation: 'modal', headerShown: true }} />
+        <Stack.Screen
+          name="meal-form"
+          options={{ presentation: 'modal', headerShown: true, headerTransparent: false }} // iOS 26+ 투명 제목줄 끄기
+        />
         {/* 사진으로 음식 추가 → 확인: 아래에서 올라오는 창(모달) */}
         <Stack.Screen
           name="photo-meal"
@@ -104,7 +110,13 @@ function RootNavigator() {
         />
         <Stack.Screen
           name="my-info"
-          options={{ headerShown: true, title: '내 정보', headerBackTitle: '리포트', headerTintColor: colors.primary }}
+          options={{
+            headerShown: true,
+            title: '내 정보',
+            headerBackTitle: '리포트',
+            headerTintColor: colors.primary,
+            headerTransparent: false, // iOS 26+ 투명 제목줄 끄기 (맨 위 닉네임 칸이 제목줄 뒤로 가려지지 않게)
+          }}
         />
         <Stack.Screen
           name="coach-history"

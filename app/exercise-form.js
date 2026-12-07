@@ -275,6 +275,7 @@ export default function ExerciseFormScreen() {
     <KeyboardAvoidingView style={styles.flex} behavior="padding" keyboardVerticalOffset={headerHeight}>
       {header}
       <ScrollView
+        contentInsetAdjustmentBehavior="never"
         style={styles.flex}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"

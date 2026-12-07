@@ -206,6 +206,7 @@ export default function MealFormScreen() {
     <KeyboardAvoidingView style={styles.flex} behavior="padding" keyboardVerticalOffset={headerHeight}>
       {header}
       <ScrollView
+        contentInsetAdjustmentBehavior="never"
         style={styles.flex}
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps="handled"

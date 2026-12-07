@@ -9,7 +9,8 @@
 // 음식 찾는 규칙
 //   1) 이름이 검색어와 똑같은 것 → 2) 검색어로 시작하는 것 → 3) 검색어가 들어간 것
 //   각 단계 안에서 종류 순서: 일반 음식 > 프랜차이즈 > 가공식품
-//   가공식품은 분류가 편의점·단백질간식인 식단과 곁들임(sides)에서만 쓴다.
+//   가공식품은 분류가 편의점·단백질간식·식단식인 식단과 곁들임(sides)에서만 쓴다.
+//   (음식 줄에 "processed": true 를 쓰면 그 음식만 가공식품도 찾는다. 예: 햄버거 세트의 제로콜라)
 //   foodCategory 가 있으면 foods 의 식품 분류가 그것인 것만 본다 (예: 바나나 → 농산가공식품류).
 //   같은 단계·같은 종류에 여러 개면 100g(ml)당 칼로리가 가운데인 것을 고른다.
 // "애매" 표시: 이름이 똑같지 않음 / 똑같은 이름이 여러 개인데 칼로리 차이가 큼 / 영양값이 비어 있음
@@ -24,10 +25,24 @@ const OUT_FILE = path.join(ROOT, 'lib', 'meal-templates.json');
 const SHOW_ALL = process.argv.includes('--all');
 
 const PROCESSED_SOURCE = '가공식품';
-const PROCESSED_OK = ['편의점', '단백질간식'];
-const CATEGORIES = ['한식', '일반식', '편의점', '외식', '단백질간식'];
+const PROCESSED_OK = ['편의점', '단백질간식', '식단식']; // 식단식: 오트밀·프로틴 파우더 등 가공식품 재료가 많음
+const CATEGORIES = ['한식', '일반식', '편의점', '외식', '단백질간식', '식단식'];
 const MEAL_TYPES = ['아침', '점심', '저녁', '간식'];
 const KIND_ORDER = ['general', 'franchise', 'processed'];
+
+// 태그 (화면에는 아직 안 씀. lib/meal-templates.json 에만 넣는다)
+//   원본에 직접 적는 태그: 간편식 (조리 없이 편의점·포장으로 바로 먹을 수 있음 — 사람이 판단)
+//                         한식 (분류가 한식이 아닌 한국 음식: 물냉면·조기구이 백반·김밥 등 — 사람이 판단)
+//   자동 태그 (기본 양 기준, 곁들임 제외):
+//     고단백 = 단백질 칼로리 비율(단백질g×4 ÷ kcal) 25% 이상
+//     저탄수 = 탄수 칼로리 비율(탄수g×4 ÷ kcal) 26% 미만
+//     한식   = 분류가 한식이면 자동 (원본에 한식 태그가 있으면 그대로)
+//     외식   = 분류가 외식
+//   음식 중 하나라도 단백질·탄수 값이 비어 있으면 고단백·저탄수는 붙이지 않는다 (잘못 붙지 않게).
+const TAG_ORDER = ['고단백', '간편식', '저탄수', '한식', '외식'];
+const MANUAL_TAGS = ['간편식', '한식'];
+const HIGH_PROTEIN_RATIO = 0.25;
+const LOW_CARB_RATIO = 0.26;
 const KIND_NAME = { general: '일반', franchise: '프랜차이즈', processed: '가공' };
 const SPREAD_LIMIT = 1.5; // 똑같은 이름 여러 개의 칼로리 (최대 ÷ 최소) 가 이보다 크면 애매
 const COLUMNS =
@@ -120,10 +135,41 @@ const LIQUID_RE = /국|찌개|탕|냉면|우유|두유|음료|주스|커피|아�
 // 음료 (식단에 음료가 있으면 음료 곁들임을 안 붙인다). 원본에 drink 를 직접 쓰면 그 값을 따른다.
 const DRINK_RE = /우유|두유|커피|아메리카노|라떼|주스|음료|요구르트\(액상\)/;
 // 달걀 메뉴 (식단에 달걀 메뉴가 있으면 달걀 곁들임을 안 붙인다). 원본에 egg 를 직접 쓰면 그 값을 따른다.
-const EGG_RE = /달걀|계란|구운란|반숙란|메추리알/;
+const EGG_RE = /달걀|계란|구운란|반숙란|메추리알|스크램블|에그/;
 const isLiquid = (it) => (typeof it.liquid === 'boolean' ? it.liquid : LIQUID_RE.test(it.query));
 const isDrink = (it) => (typeof it.drink === 'boolean' ? it.drink : DRINK_RE.test(it.query));
 const isEgg = (it) => (typeof it.egg === 'boolean' ? it.egg : EGG_RE.test(it.query));
+// 음식 역할 (아침·점심·저녁 양 맞추기에 씀). 원본에 role 을 적으면 그 값.
+//   carb   = 양 조절 탄수 (adjustable): carbKind rice(밥, 최대 1공기·최소 1/2공기) / noodle(한 그릇 면, 1인분만) / other(빵·오트밀·고구마 등)
+//   soup   = 국·찌개·탕 (국물) / drink = 음료
+//   dish   = 한 그릇 요리 (김밥·덮밥·볶음밥·샌드위치 등, 양 고정)
+//   protein= 단백질 메인 (100g당 칼로리 중 단백질 25% 이상이거나 고기·생선·두부·달걀 이름)
+//   veg    = 채소 (나물·무침·샐러드·브로콜리·김치 등). vegFixed = 김치·깍두기 (양은 안 늘림)
+//   other  = 그 밖 (견과·소스·과일 등, 양 고정)
+const RICE_RE = /^(쌀밥|현미밥|잡곡밥|보리밥|귀리밥|햇반)$/;
+const DISH_RE = /김밥|덮밥|볶음밥|비빔밥|카레|오므라이스|샌드위치|버거|초밥|컵밥|도시락|국밥|냉면|국수|파스타|팬케이크/;
+const PROTEIN_RE = /닭가슴살|연어|소고기|우둔|돼지|제육|불고기|고등어|조기|두부|달걀|계란|구운란|반숙란|참치|오징어|닭|새우|스테이크|돈가스|훈제|소시지|스크램블|갈비|요거트/;
+const VEG_RE = /나물|무침|양상추|브로콜리|시금치|김치|깍두기|채소|샐러드/;
+const VEG_FIXED_RE = /김치|깍두기/;
+function roleOf(it, food) {
+  const r = { role: it.role ?? null, carbKind: null, vegFixed: false };
+  const name = it.query;
+  if (!r.role) {
+    const p = food.per100;
+    const share = p.kcal > 0 && p.proteinG != null ? (p.proteinG * 4) / p.kcal : 0;
+    if (it.adjustable) r.role = 'carb';
+    else if (isDrink(it)) r.role = 'drink';
+    else if (isLiquid(it)) r.role = 'soup';
+    else if (DISH_RE.test(name)) r.role = 'dish';
+    else if (VEG_RE.test(name) && !PROTEIN_RE.test(name)) r.role = 'veg'; // 채소 이름 (단백질 이름이 같이 있으면 단백질)
+    else if (share >= 0.25 || PROTEIN_RE.test(name)) r.role = 'protein';
+    else r.role = 'other';
+  }
+  if (r.role === 'carb') r.carbKind = it.serving ? 'noodle' : RICE_RE.test(name) ? 'rice' : 'other';
+  if (r.role === 'veg') r.vegFixed = VEG_FIXED_RE.test(name);
+  return r;
+}
+
 // 화면·저장에 쓸 이름 (식단 음식은 displayName, 없으면 검색어 / 곁들임은 name)
 const displayNameOf = (it) => (it.displayName ?? it.name ?? it.query).trim();
 
@@ -177,6 +223,10 @@ function checkSource(templates) {
       if (!it.query || !(it.baseG > 0)) problems.push(`${t.id}: 검색어나 기본 양이 비어 있어요`);
       if (it.adjustable && !it.serving && !(it.stepG > 0)) problems.push(`${t.id}: ${it.query} 조절 단위가 없어요`);
     }
+    if (!Array.isArray(t.tags)) problems.push(`${t.id}: tags 배열이 없어요 (없으면 [])`);
+    for (const tag of t.tags ?? []) {
+      if (!MANUAL_TAGS.includes(tag)) problems.push(`${t.id}: 태그 "${tag}" 는 원본에 적지 않아요 (직접 적는 태그: ${MANUAL_TAGS.join(', ')} / 나머지는 자동)`);
+    }
   }
   return problems;
 }
@@ -192,6 +242,27 @@ function checkSides(sides) {
     if (!s.meals?.length || s.meals.some((m) => !MEAL_TYPES.includes(m))) problems.push(`${s.id}: 끼니가 이상해요`);
   }
   return problems;
+}
+
+// 식단 태그: 원본 태그 + 자동 태그 → TAG_ORDER 순서. ratios 는 확인 표용
+function tagsFor(t, items, korean) {
+  let kcal = 0, protein = 0, carbs = 0;
+  let missing = false;
+  for (const it of items) {
+    const p = it.food.per100;
+    if (p.kcal == null || p.proteinG == null || p.carbsG == null) missing = true;
+    kcal += ((p.kcal ?? 0) * it.baseG) / 100;
+    protein += ((p.proteinG ?? 0) * it.baseG) / 100;
+    carbs += ((p.carbsG ?? 0) * it.baseG) / 100;
+  }
+  const proteinRatio = kcal > 0 ? (protein * 4) / kcal : null;
+  const carbRatio = kcal > 0 ? (carbs * 4) / kcal : null;
+  const tags = new Set(t.tags ?? []);
+  if (!missing && proteinRatio !== null && proteinRatio >= HIGH_PROTEIN_RATIO) tags.add('고단백');
+  if (!missing && carbRatio !== null && carbRatio < LOW_CARB_RATIO) tags.add('저탄수');
+  if (korean) tags.add('한식');
+  if (t.category === '외식') tags.add('외식');
+  return { tags: TAG_ORDER.filter((x) => tags.has(x)), proteinRatio, carbRatio, missing };
 }
 
 // 검색어 → 고른 음식 (같은 조건은 한 번만 찾는다)
@@ -277,6 +348,7 @@ async function main() {
   console.log(`식단 ${templates.length}개 · ` + CATEGORIES.map((c) => `${c} ${counts[c]}`).join(' · '));
 
   const report = [];
+  const tagRows = [];
   const out = [];
   const skipped = [];
 
@@ -285,7 +357,7 @@ async function main() {
     const items = [];
     let missing = false;
     for (const it of t.items) {
-      const found = await findFood(it.query, allowProcessed, it.foodCategory, isLiquid(it));
+      const found = await findFood(it.query, allowProcessed || it.processed === true, it.foodCategory, isLiquid(it));
       if (!found || found.ambiguous || SHOW_ALL) report.push(reportRow(`${t.id} ${t.name}`, it.query, found));
       if (!found) {
         missing = true;
@@ -303,6 +375,8 @@ async function main() {
         portion: it.adjustable && it.serving ? { serving: true, g: it.baseG } : it.portion ?? null,
         drink: isDrink(it),
         egg: isEgg(it),
+        ...roleOf(it, food),
+        fixed: it.fixed === true,
         food,
       });
     }
@@ -310,7 +384,11 @@ async function main() {
       skipped.push(`${t.id} ${t.name}`);
       continue;
     }
-    out.push({ id: t.id, name: t.name, category: t.category, meals: t.meals, items });
+    // 한식: 분류가 한식이거나 원본 tags 에 한식 (한식 비중 규칙은 결과 tags 의 한식으로 센다)
+    const korean = t.category === '한식' || (t.tags ?? []).includes('한식');
+    const tagInfo = tagsFor(t, items, korean);
+    tagRows.push([t.id, t.name, tagInfo.proteinRatio === null ? '—' : `${Math.round(tagInfo.proteinRatio * 100)}%`, tagInfo.carbRatio === null ? '—' : `${Math.round(tagInfo.carbRatio * 100)}%`, tagInfo.tags.join(' · ') || '(없음)', tagInfo.missing ? '⚠ 영양값 빈 음식 있음 → 고단백·저탄수 계산 안 함' : '']);
+    out.push({ id: t.id, name: t.name, category: t.category, mainType: t.mainType ?? null, tags: tagInfo.tags, meals: t.meals, items });
   }
 
   // 곁들임: 일반 음식 DB 에 없으면 가공식품도 허용
@@ -332,6 +410,7 @@ async function main() {
       meals: s.meals,
       portion: s.portion ?? null,
       displayName: displayNameOf(s),
+      role: s.role ?? 'other',
       drink: isDrink(s),
       egg: isEgg(s),
       food: found.food,
@@ -389,6 +468,32 @@ async function main() {
   console.log(`표시 이름에 밑줄·괄호 남은 것: ${ugly.join(', ') || '없음'}`);
   const eggs = out.filter((t) => t.items.some((it) => it.egg)).map((t) => t.id);
   console.log(`달걀 메뉴가 있는 식단 (삶은달걀 곁들임 제외): ${eggs.join(', ')}`);
+  // 단백질간식: 기본 양 기준 단백질 10g 이상인지
+  const PROTEIN_SNACK_MIN = 10;
+  const proteinRows = out
+    .filter((t) => t.category === '단백질간식')
+    .map((t) => {
+      const p = t.items.reduce((sum, it) => sum + ((it.food.per100.proteinG ?? 0) * it.baseG) / 100, 0);
+      const k = t.items.reduce((sum, it) => sum + ((it.food.per100.kcal ?? 0) * it.baseG) / 100, 0);
+      return [t.id, t.name, t.items.map((it) => `${it.displayName} ${it.baseG}${it.food.basisUnit}`).join(' + '), Math.round(k), Math.round(p * 10) / 10, p >= PROTEIN_SNACK_MIN ? 'OK' : '⚠ 10g 미만'];
+    });
+  console.log(`
+단백질간식 단백질 확인 (기본 양 기준, ${PROTEIN_SNACK_MIN}g 이상)`);
+  printTable(proteinRows, ['id', '식단', '음식', 'kcal', '단백질g', '확인'], 60);
+  console.log(`
+태그 (자동 기준: 고단백 = 단백질 칼로리 ${HIGH_PROTEIN_RATIO * 100}% 이상, 저탄수 = 탄수 칼로리 ${LOW_CARB_RATIO * 100}% 미만, 기본 양·곁들임 제외)`);
+  printTable(tagRows, ['id', '식단', '단백질%', '탄수%', '태그', '메모'], 60);
+  console.log('태그별 개수: ' + TAG_ORDER.map((tag) => `${tag} ${out.filter((t) => t.tags.includes(tag)).length}`).join(' · '));
+  // 음식 역할 표 (아침·점심·저녁 양 맞추기 기준)
+  const ROLE_NAME = { protein: '단백질', carb: '탄수', veg: '채소', soup: '국', drink: '음료', dish: '한그릇', other: '기타' };
+  console.log('\n음식 역할 (단백질 = 먼저 늘림, 탄수 = 마지막에 늘림·먼저 줄임, 채소 = 세 번째로 늘림)');
+  for (const t of out) {
+    const desc = t.items.map((it) => `${it.displayName}:${ROLE_NAME[it.role]}${it.carbKind === 'rice' ? '(밥)' : it.carbKind === 'noodle' ? '(면)' : ''}${it.fixed ? '(고정)' : ''}`).join(', ');
+    console.log(`  ${t.id} ${t.name}${t.mainType ? ` [${t.mainType}]` : ''}: ${desc}`);
+  }
+  const koreanIds = out.filter((t) => t.tags.includes('한식')).map((t) => t.id);
+  console.log(`
+한식 식단 (${koreanIds.length}개): ${koreanIds.join(', ')}`);
   const ml = out.flatMap((t) => t.items.filter((it) => it.food.basisUnit === 'ml').map((it) => `${t.id} ${it.food.name}`));
   console.log(`\nml 기준으로 남은 식단 음식 (국물·음료만 있어야 함): ${ml.join(', ') || '없음'}`);
   console.log(`\n✅ ${path.relative(ROOT, OUT_FILE)} 저장 (식단 ${out.length}개 · 곁들임 ${sides.length}개)`);
