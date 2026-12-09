@@ -18,6 +18,7 @@ import {
   nextRoutine,
   programFor,
   repsText,
+  settingsOf,
   restText,
   rpeText,
   showLightOption,
@@ -27,7 +28,7 @@ import {
 
 // 오늘의 추천 루틴 화면 (운동 탭 카드 → "루틴 보기")
 //   /workout-routine?date=2026-12-07&routine=전신 B
-// 준비운동 → 운동별 세트×횟수(시간), 휴식, 지난번 기록, 오늘 제안 (첫 종목은 워밍업 1세트) → 마무리 유산소. 계산은 모두 lib/workout-recommend.js (AI 안 씀). 화면에는 숫자만.
+// 준비운동 → 운동별 세트×횟수(시간), 휴식, 지난번 기록, 오늘 제안 (첫 주운동은 워밍업 1세트) → 마무리 유산소. 계산은 모두 lib/workout-recommend.js (AI 안 씀). 화면에는 숫자만.
 // "이 루틴으로 기록 시작" → 제안 무게·횟수로 세트를 미리 채워 저장(완료 표시 없음), 메모 "루틴: 전신 B" → 운동 탭으로 돌아감.
 // 가볍게 버전: GLP-1 모드 + 오늘 메스꺼움 또는 피로 2 이상일 때만 고를 수 있게 보인다 (자동으로 바꾸지 않음).
 
@@ -59,9 +60,11 @@ export default function WorkoutRoutineScreen() {
     }, [date])
   );
 
-  const program = profile
-    ? programFor({ place: profile.workoutPlace, level: profile.workoutLevel, days: profile.workoutDays, mode: profile.mode })
-    : null;
+  // 그날 루틴 묶음: 운동 사전 + 루틴 틀로 만든다 (매번 바뀌는 칸은 이 날짜 전까지 완료한 횟수로)
+  const program = useMemo(
+    () => (profile && data ? programFor(settingsOf(profile), { logs: data.logs, date }) : null),
+    [profile, data, date]
+  );
   const lightOk = Boolean(data && showLightOption(profile?.mode, data.todayRecord));
 
   const plan = useMemo(() => {

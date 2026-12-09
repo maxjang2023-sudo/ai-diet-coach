@@ -6,6 +6,7 @@ import {
   ACTIVITY_OPTIONS,
   KOREAN_PREF_OPTIONS,
   MODE_OPTIONS,
+  ROUTINE_STYLE_OPTIONS,
   SEX_OPTIONS,
   WORKOUT_DAYS_OPTIONS,
   WORKOUT_LEVEL_OPTIONS,
@@ -57,11 +58,12 @@ export default function ProfileField({ fieldKey, form, onChange, autoFocus = fal
     );
   }
 
-  // 운동 추천 설정 (가로 선택 3개)
+  // 운동 추천 설정 (가로 선택 4개)
   const workout = {
     workoutPlace: [WORKOUT_PLACE_OPTIONS, '헬스장'],
     workoutLevel: [WORKOUT_LEVEL_OPTIONS, '초급'],
     workoutDays: [WORKOUT_DAYS_OPTIONS, 3],
+    routineStyle: [ROUTINE_STYLE_OPTIONS, '자동'],
   }[fieldKey];
   if (workout) {
     return (

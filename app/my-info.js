@@ -31,10 +31,17 @@ const SECTIONS = [
   { key: 'workoutPlace', title: '운동 장소', hint: '운동 탭의 추천 루틴에 쓰여요.' },
   { key: 'workoutLevel', title: '운동 레벨' },
   { key: 'workoutDays', title: '주 운동 횟수' },
+  { key: 'routineStyle', title: '루틴 스타일', hint: '자동이면 성별이 여성일 때 하체·둔근 위주 여성 루틴을 추천해요.' },
 ];
 
 // 저장 못 한 설정 이름 (DB 에 칸이 아직 없을 때)
-const FIELD_LABELS = { koreanPref: '한식 비중', workoutPlace: '운동 장소', workoutLevel: '운동 레벨', workoutDays: '주 운동 횟수' };
+const FIELD_LABELS = {
+  koreanPref: '한식 비중',
+  workoutPlace: '운동 장소',
+  workoutLevel: '운동 레벨',
+  workoutDays: '주 운동 횟수',
+  routineStyle: '루틴 스타일',
+};
 
 export default function MyInfoScreen() {
   const { session } = useAuth();

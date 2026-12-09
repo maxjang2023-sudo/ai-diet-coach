@@ -6,7 +6,14 @@ import { colors } from '../../constants/theme';
 import { addDays, todayKey } from '../../lib/date';
 import { useProfile } from '../../lib/profile';
 import { loadExerciseLogs } from '../../lib/storage';
-import { estimateMinutes, isCardioCoreDay, nextRoutine, programFor, todaySession } from '../../lib/workout-recommend';
+import {
+  estimateMinutes,
+  isCardioCoreDay,
+  nextRoutine,
+  programFor,
+  settingsOf,
+  todaySession,
+} from '../../lib/workout-recommend';
 
 // 운동 탭 맨 위 "오늘의 추천 루틴" 카드.
 //   - 오늘 루틴 기록이 있으면: "오늘 루틴: 전신 A · 완료 3/16세트" + "이어서 하기"(운동 목록으로) + 다음 루틴은 내일부터
@@ -49,13 +56,9 @@ export default function RoutineCard({ todayHasLogs, onOpen, onContinue }) {
     );
   }
 
-  const program = programFor({
-    place: profile.workoutPlace,
-    level: profile.workoutLevel,
-    days: profile.workoutDays,
-    mode: profile.mode,
-  });
   const today = todayKey();
+  // 오늘 루틴 묶음 (운동 사전 + 루틴 틀, 매번 바뀌는 칸은 어제까지 완료한 횟수로) — 루틴 화면과 같은 계산
+  const program = programFor(settingsOf(profile), { logs, date: today });
   const { routine } = nextRoutine(program, logs, { today }); // 오늘 기록은 빼고 → 오늘 한 루틴의 다음은 내일부터
   const strength = estimateMinutes(routine, { withCardio: false });
   const total = estimateMinutes(routine, { withCardio: true });

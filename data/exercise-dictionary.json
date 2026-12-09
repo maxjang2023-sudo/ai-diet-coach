@@ -1,0 +1,5651 @@
+{
+ "_설명": [
+  "운동 사전 (트레이너 검토 완료 2026-12-09, 원본: 운동 루틴 검토표 '운동 사전' 탭).",
+  "name = 앱에 보이는 이름. aliases = 예전 기록 이름(지난번 기록·다음 무게 제안을 이어 붙일 때 같은 운동으로 본다).",
+  "levels: beginner/intermediate/advanced, places: gym/home_dumbbell/home_body.",
+  "equipment: 장비 코드 (나중에 '내 헬스장 기구' 체크 → 있는 기구로만 추천, 없으면 alternatives 순서대로 대체). bodyweight 만 있으면 어디서나 가능.",
+  "muscles: react-native-body-highlighter 의 slug (chest, upper-back, lower-back, deltoids, trapezius, biceps, triceps, forearm, abs, obliques, quadriceps, hamstring, gluteal, adductors, calves). primary=빨강 진하게, secondary=옅게.",
+  "progress: 증량 단위 {type: kg|reps|sec, value}. measure: reps|sec|minutes. perSide: 한쪽 기준 횟수.",
+  "animation: 동작 애니메이션 파일 (지금은 null, 나중에 채움)."
+ ],
+ "exercises": [
+  {
+   "name": "벤치프레스",
+   "aliases": [
+    "바벨 벤치프레스"
+   ],
+   "part": "가슴",
+   "detail": "가슴 중부",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "덤벨 벤치프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "triceps",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "인클라인 벤치프레스",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 상부",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "인클라인 덤벨 프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "경사 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest",
+     "deltoids"
+    ],
+    "secondary": [
+     "triceps"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "디클라인 벤치프레스",
+   "aliases": [
+    "디클라인 프레스"
+   ],
+   "part": "가슴",
+   "detail": "가슴 하부",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "딥스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "triceps",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 벤치프레스",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 중부",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "덤벨 플로어 프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "triceps",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "인클라인 덤벨 프레스",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 상부",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "인클라인 체스트 프레스 머신"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "경사 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest",
+     "deltoids"
+    ],
+    "secondary": [
+     "triceps"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "체스트 프레스 머신",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 중부",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "덤벨 벤치프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "triceps",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "인클라인 체스트 프레스 머신",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 상부",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "인클라인 덤벨 프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "경사 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest",
+     "deltoids"
+    ],
+    "secondary": [
+     "triceps"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "스미스 머신 벤치프레스",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 중부",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine",
+    "smith"
+   ],
+   "equipmentText": "스미스 머신",
+   "alternatives": [
+    "벤치프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "triceps",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "펙덱 플라이",
+   "aliases": [
+    "버터플라이"
+   ],
+   "part": "가슴",
+   "detail": "가슴 안쪽",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "케이블 플라이"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "가슴 모으기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "케이블 플라이",
+   "aliases": [
+    "케이블 크로스오버"
+   ],
+   "part": "가슴",
+   "detail": "가슴 전체",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "펙덱 플라이"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "가슴 모으기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 플라이",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 전체",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "케이블 플라이"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "가슴 모으기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "딥스",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 하부·삼두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "bodyweight",
+    "dip_bar"
+   ],
+   "equipmentText": "맨몸(딥스 바)",
+   "alternatives": [
+    "어시스트 딥스"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수직 밀기(아래)",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest",
+     "triceps"
+    ],
+    "secondary": [
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "어시스트 딥스",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 하부·삼두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "디클라인 푸시업"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수직 밀기(아래)",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest",
+     "triceps"
+    ],
+    "secondary": [
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 플로어 프레스",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 중부",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "푸시업"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "triceps",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "푸시업",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 중부·삼두",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "무릎 푸시업"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "triceps",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "무릎 푸시업",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 중부",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "인클라인 푸시업"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "triceps",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "인클라인 푸시업",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 하부",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "chair"
+   ],
+   "equipmentText": "맨몸(의자·책상)",
+   "alternatives": [
+    "무릎 푸시업"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "triceps",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "디클라인 푸시업",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 상부",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "chair"
+   ],
+   "equipmentText": "맨몸(의자)",
+   "alternatives": [
+    "푸시업"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "경사 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "triceps",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "와이드 푸시업",
+   "aliases": [],
+   "part": "가슴",
+   "detail": "가슴 바깥쪽",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "푸시업"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "chest"
+    ],
+    "secondary": [
+     "triceps",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "컨벤셔널 데드리프트",
+   "aliases": [
+    "데드리프트"
+   ],
+   "part": "등·하체",
+   "detail": "후면 전체(햄스트링·둔근·척추기립근)",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "트랩바 데드리프트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "힙 힌지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "hamstring",
+     "gluteal",
+     "lower-back"
+    ],
+    "secondary": [
+     "quadriceps",
+     "trapezius",
+     "forearm"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "루마니안 데드리프트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "햄스트링·둔근",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "덤벨 루마니안 데드리프트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "힙 힌지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "hamstring",
+     "gluteal"
+    ],
+    "secondary": [
+     "lower-back"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "스티프 레그 데드리프트",
+   "aliases": [
+    "스티프 데드리프트"
+   ],
+   "part": "하체",
+   "detail": "햄스트링",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "barbell",
+    "dumbbell"
+   ],
+   "equipmentText": "바벨·덤벨",
+   "alternatives": [
+    "루마니안 데드리프트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "힙 힌지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "hamstring",
+     "gluteal"
+    ],
+    "secondary": [
+     "lower-back"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "트랩바 데드리프트",
+   "aliases": [
+    "헥스바 데드리프트"
+   ],
+   "part": "하체",
+   "detail": "하체 전체",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "trap_bar"
+   ],
+   "equipmentText": "트랩바",
+   "alternatives": [
+    "컨벤셔널 데드리프트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "힙 힌지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "hamstring",
+     "gluteal",
+     "lower-back"
+    ],
+    "secondary": [
+     "quadriceps",
+     "trapezius",
+     "forearm"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "바벨 로우",
+   "aliases": [
+    "벤트오버 로우"
+   ],
+   "part": "등",
+   "detail": "등 중부·광배",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "티바 로우"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수평 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps",
+     "deltoids",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "티바 로우",
+   "aliases": [],
+   "part": "등",
+   "detail": "등 중부",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell",
+    "machine"
+   ],
+   "equipmentText": "바벨·머신",
+   "alternatives": [
+    "바벨 로우"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수평 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps",
+     "deltoids",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "랫풀다운",
+   "aliases": [],
+   "part": "등",
+   "detail": "광배",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "어시스트 풀업"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수직 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "시티드 케이블 로우(롱 풀)",
+   "aliases": [
+    "시티드 케이블 로우",
+    "롱 풀"
+   ],
+   "part": "등",
+   "detail": "등 중부",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "머신 로우"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수평 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps",
+     "deltoids",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "머신 로우",
+   "aliases": [
+    "시티드 로우 머신"
+   ],
+   "part": "등",
+   "detail": "등 중부",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "시티드 케이블 로우(롱 풀)"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수평 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps",
+     "deltoids",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "원암 덤벨 로우",
+   "aliases": [],
+   "part": "등",
+   "detail": "광배·등 중부",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "덤벨 로우"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수평 당기기",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps",
+     "deltoids",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 로우",
+   "aliases": [],
+   "part": "등",
+   "detail": "등 중부",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "원암 덤벨 로우"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "수평 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps",
+     "deltoids",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "풀업",
+   "aliases": [
+    "턱걸이"
+   ],
+   "part": "등",
+   "detail": "광배",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "bodyweight",
+    "pullup_bar"
+   ],
+   "equipmentText": "맨몸(철봉)",
+   "alternatives": [
+    "어시스트 풀업"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 1
+   },
+   "pattern": "수직 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "친업",
+   "aliases": [],
+   "part": "등",
+   "detail": "광배·이두",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "bodyweight",
+    "pullup_bar"
+   ],
+   "equipmentText": "맨몸(철봉)",
+   "alternatives": [
+    "어시스트 풀업"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 1
+   },
+   "pattern": "수직 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back",
+     "biceps"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "어시스트 풀업",
+   "aliases": [],
+   "part": "등",
+   "detail": "광배",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "랫풀다운"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수직 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "스트레이트 암 풀다운",
+   "aliases": [],
+   "part": "등",
+   "detail": "광배",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "덤벨 풀오버"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "팔 펴고 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 풀오버",
+   "aliases": [],
+   "part": "등",
+   "detail": "광배·가슴",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "스트레이트 암 풀다운"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "팔 펴고 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "인버티드 로우",
+   "aliases": [],
+   "part": "등",
+   "detail": "등 중부",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "chair",
+    "smith"
+   ],
+   "equipmentText": "맨몸(책상·스미스 바)",
+   "alternatives": [
+    "타월 로우"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수평 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps",
+     "deltoids",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "타월 로우",
+   "aliases": [],
+   "part": "등",
+   "detail": "등 중부",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "towel"
+   ],
+   "equipmentText": "맨몸(수건·문)",
+   "alternatives": [
+    "인버티드 로우"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수평 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back"
+    ],
+    "secondary": [
+     "biceps",
+     "deltoids",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "백 익스텐션",
+   "aliases": [],
+   "part": "등",
+   "detail": "척추기립근·둔근",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine",
+    "roman_chair"
+   ],
+   "equipmentText": "머신(로만체어)",
+   "alternatives": [
+    "슈퍼맨"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "힙 힌지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "lower-back"
+    ],
+    "secondary": [
+     "gluteal",
+     "hamstring"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "슈퍼맨",
+   "aliases": [],
+   "part": "등",
+   "detail": "척추기립근",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "백 익스텐션"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "등 펴기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "lower-back"
+    ],
+    "secondary": [
+     "gluteal",
+     "hamstring"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "리버스 스노우 엔젤",
+   "aliases": [],
+   "part": "등",
+   "detail": "등 상부·후면 어깨",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "Y-T-W 레이즈"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "등 상부",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back",
+     "deltoids"
+    ],
+    "secondary": [
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "오버헤드 프레스",
+   "aliases": [
+    "밀리터리 프레스"
+   ],
+   "part": "어깨",
+   "detail": "어깨 전면·측면",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "덤벨 숄더 프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수직 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "triceps",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 숄더 프레스",
+   "aliases": [],
+   "part": "어깨",
+   "detail": "어깨 전면·측면",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "머신 숄더 프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "수직 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "triceps",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "머신 숄더 프레스",
+   "aliases": [],
+   "part": "어깨",
+   "detail": "어깨 전면·측면",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "덤벨 숄더 프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수직 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "triceps",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "아놀드 프레스",
+   "aliases": [],
+   "part": "어깨",
+   "detail": "어깨 전체",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "덤벨 숄더 프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "수직 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "triceps",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "사이드 레터럴 레이즈",
+   "aliases": [
+    "덤벨 레터럴 레이즈"
+   ],
+   "part": "어깨",
+   "detail": "어깨 측면",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "케이블 레터럴 레이즈"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 1.0
+   },
+   "pattern": "팔 옆으로 들기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "케이블 레터럴 레이즈",
+   "aliases": [],
+   "part": "어깨",
+   "detail": "어깨 측면",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "사이드 레터럴 레이즈"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "팔 옆으로 들기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "벤트오버 레터럴 레이즈",
+   "aliases": [
+    "덤벨 리어 델트 플라이"
+   ],
+   "part": "어깨",
+   "detail": "어깨 후면",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "리어 델트 플라이 머신"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 1.0
+   },
+   "pattern": "팔 뒤로 벌리기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "upper-back",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "리어 델트 플라이 머신",
+   "aliases": [
+    "리어 델트 플라이",
+    "리버스 펙덱"
+   ],
+   "part": "어깨",
+   "detail": "어깨 후면",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "벤트오버 레터럴 레이즈"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "팔 뒤로 벌리기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "upper-back",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "프론트 레이즈",
+   "aliases": [],
+   "part": "어깨",
+   "detail": "어깨 전면",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell",
+    "plate"
+   ],
+   "equipmentText": "덤벨·원판",
+   "alternatives": [],
+   "progress": {
+    "type": "kg",
+    "value": 1.0
+   },
+   "pattern": "팔 앞으로 들기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "페이스 풀",
+   "aliases": [],
+   "part": "어깨",
+   "detail": "어깨 후면·등 상부",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "벤트오버 레터럴 레이즈"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "당기기(얼굴 쪽)",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "upper-back",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "업라이트 로우",
+   "aliases": [],
+   "part": "어깨",
+   "detail": "어깨 측면·승모",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "barbell",
+    "cable",
+    "dumbbell"
+   ],
+   "equipmentText": "바벨·덤벨·케이블",
+   "alternatives": [
+    "사이드 레터럴 레이즈"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "위로 당기기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids",
+     "trapezius"
+    ],
+    "secondary": [
+     "biceps"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "파이크 푸시업",
+   "aliases": [],
+   "part": "어깨",
+   "detail": "어깨 전면",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "무릎 푸시업"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수직 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "triceps",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "엘리베이티드 파이크 푸시업",
+   "aliases": [],
+   "part": "어깨",
+   "detail": "어깨 전면",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "chair"
+   ],
+   "equipmentText": "맨몸(의자)",
+   "alternatives": [
+    "파이크 푸시업"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수직 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "deltoids"
+    ],
+    "secondary": [
+     "triceps",
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "Y-T-W 레이즈",
+   "aliases": [],
+   "part": "어깨",
+   "detail": "어깨 후면·등 상부",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "리버스 스노우 엔젤"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "등 상부",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "upper-back",
+     "deltoids"
+    ],
+    "secondary": [
+     "trapezius"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "바벨 컬",
+   "aliases": [],
+   "part": "팔",
+   "detail": "이두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell",
+    "ez_bar"
+   ],
+   "equipmentText": "바벨·EZ바",
+   "alternatives": [
+    "덤벨 컬"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "팔 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "biceps"
+    ],
+    "secondary": [
+     "forearm"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 컬",
+   "aliases": [],
+   "part": "팔",
+   "detail": "이두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "케이블 컬"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 1.0
+   },
+   "pattern": "팔 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "biceps"
+    ],
+    "secondary": [
+     "forearm"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "해머 컬",
+   "aliases": [
+    "덤벨 해머 컬"
+   ],
+   "part": "팔",
+   "detail": "상완근·전완",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "덤벨 컬"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 1.0
+   },
+   "pattern": "팔 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "biceps",
+     "forearm"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "케이블 컬",
+   "aliases": [],
+   "part": "팔",
+   "detail": "이두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "덤벨 컬"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "팔 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "biceps"
+    ],
+    "secondary": [
+     "forearm"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "프리처 컬",
+   "aliases": [],
+   "part": "팔",
+   "detail": "이두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "ez_bar",
+    "machine"
+   ],
+   "equipmentText": "머신·EZ바",
+   "alternatives": [
+    "덤벨 컬"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "팔 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "biceps"
+    ],
+    "secondary": [
+     "forearm"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "타월 컬",
+   "aliases": [],
+   "part": "팔",
+   "detail": "이두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "towel"
+   ],
+   "equipmentText": "맨몸(수건)",
+   "alternatives": [],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "팔 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "biceps"
+    ],
+    "secondary": [
+     "forearm"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "케이블 푸시다운",
+   "aliases": [
+    "트라이셉스 푸시다운"
+   ],
+   "part": "팔",
+   "detail": "삼두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "덤벨 킥백"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "팔 펴기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "라잉 트라이셉스 익스텐션",
+   "aliases": [
+    "스컬 크러셔"
+   ],
+   "part": "팔",
+   "detail": "삼두(장두)",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell",
+    "ez_bar"
+   ],
+   "equipmentText": "EZ바·덤벨",
+   "alternatives": [
+    "덤벨 오버헤드 익스텐션"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "팔 펴기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "오버헤드 케이블 익스텐션",
+   "aliases": [],
+   "part": "팔",
+   "detail": "삼두(장두)",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "덤벨 오버헤드 익스텐션"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "팔 펴기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 오버헤드 익스텐션",
+   "aliases": [],
+   "part": "팔",
+   "detail": "삼두(장두)",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "라잉 트라이셉스 익스텐션"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "팔 펴기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 킥백",
+   "aliases": [],
+   "part": "팔",
+   "detail": "삼두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "케이블 푸시다운"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 1.0
+   },
+   "pattern": "팔 펴기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "클로즈 그립 벤치프레스",
+   "aliases": [],
+   "part": "팔",
+   "detail": "삼두·가슴",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "내로우 푸시업"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "triceps",
+     "chest"
+    ],
+    "secondary": [
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "내로우 푸시업",
+   "aliases": [],
+   "part": "팔",
+   "detail": "삼두·가슴",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "의자 딥스"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "수평 밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "triceps",
+     "chest"
+    ],
+    "secondary": [
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "의자 딥스",
+   "aliases": [
+    "벤치 딥스"
+   ],
+   "part": "팔",
+   "detail": "삼두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "chair"
+   ],
+   "equipmentText": "맨몸(의자)",
+   "alternatives": [
+    "내로우 푸시업"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "팔 펴기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "triceps"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "스쿼트",
+   "aliases": [
+    "백 스쿼트",
+    "바벨 스쿼트"
+   ],
+   "part": "하체",
+   "detail": "대퇴사두·둔근",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "스미스 머신 스쿼트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "스쿼트",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps",
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "프론트 스쿼트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "대퇴사두",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "고블릿 스쿼트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "스쿼트",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps",
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "스미스 머신 스쿼트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "대퇴사두·둔근",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine",
+    "smith"
+   ],
+   "equipmentText": "스미스 머신",
+   "alternatives": [
+    "고블릿 스쿼트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "스쿼트",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps",
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "핵 스쿼트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "대퇴사두",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "파워 레그 프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "스쿼트",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps",
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "고블릿 스쿼트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "대퇴사두·둔근",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell",
+    "kettlebell"
+   ],
+   "equipmentText": "덤벨·케틀벨",
+   "alternatives": [
+    "맨몸 스쿼트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "스쿼트",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps",
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "파워 레그 프레스",
+   "aliases": [
+    "45도 레그 프레스"
+   ],
+   "part": "하체",
+   "detail": "대퇴사두·둔근",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine",
+    "plate"
+   ],
+   "equipmentText": "머신(원판 끼우는 45도)",
+   "alternatives": [
+    "핵 스쿼트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 10.0
+   },
+   "pattern": "레그 프레스",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps",
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "머신 레그 프레스",
+   "aliases": [
+    "레그 프레스"
+   ],
+   "part": "하체",
+   "detail": "대퇴사두·둔근",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신(핀 꽂는 방식)",
+   "alternatives": [
+    "파워 레그 프레스"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "레그 프레스",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps",
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "레그 익스텐션",
+   "aliases": [],
+   "part": "하체",
+   "detail": "대퇴사두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "무릎 펴기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "시티드 레그 컬",
+   "aliases": [
+    "레그 컬"
+   ],
+   "part": "하체",
+   "detail": "햄스트링",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "라잉 레그 컬"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "무릎 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "hamstring"
+    ],
+    "secondary": [
+     "calves"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "라잉 레그 컬",
+   "aliases": [],
+   "part": "하체",
+   "detail": "햄스트링",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "시티드 레그 컬"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "무릎 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "hamstring"
+    ],
+    "secondary": [
+     "calves"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 런지",
+   "aliases": [
+    "런지"
+   ],
+   "part": "하체",
+   "detail": "대퇴사두·둔근",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "리버스 런지"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "런지",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal",
+     "quadriceps"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "리버스 런지",
+   "aliases": [],
+   "part": "하체",
+   "detail": "둔근·대퇴사두",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "dumbbell"
+   ],
+   "equipmentText": "맨몸·덤벨",
+   "alternatives": [
+    "덤벨 런지"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "런지",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal",
+     "quadriceps"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "워킹 런지",
+   "aliases": [],
+   "part": "하체",
+   "detail": "둔근·대퇴사두",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "bodyweight",
+    "dumbbell"
+   ],
+   "equipmentText": "맨몸·덤벨",
+   "alternatives": [
+    "리버스 런지"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "런지",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal",
+     "quadriceps"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "사이드 런지",
+   "aliases": [],
+   "part": "하체",
+   "detail": "내전근·둔근",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "dumbbell"
+   ],
+   "equipmentText": "맨몸·덤벨",
+   "alternatives": [],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "런지(옆)",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "adductors",
+     "gluteal",
+     "quadriceps"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "불가리안 스플릿 스쿼트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "둔근·대퇴사두",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "dumbbell"
+   ],
+   "equipmentText": "맨몸·덤벨",
+   "alternatives": [
+    "리버스 런지"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "런지",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal",
+     "quadriceps"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "스텝업",
+   "aliases": [],
+   "part": "하체",
+   "detail": "둔근·대퇴사두",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "box",
+    "dumbbell"
+   ],
+   "equipmentText": "맨몸·덤벨(박스·계단)",
+   "alternatives": [
+    "리버스 런지"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "런지",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal",
+     "quadriceps"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "맨몸 스쿼트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "대퇴사두·둔근",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "스쿼트",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps",
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "템포 스쿼트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "대퇴사두·둔근",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "맨몸 스쿼트"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "스쿼트",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps",
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "와이드 스쿼트",
+   "aliases": [
+    "맨몸 스모 스쿼트"
+   ],
+   "part": "하체",
+   "detail": "내전근·둔근",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "스쿼트",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "adductors",
+     "gluteal",
+     "quadriceps"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 스모 스쿼트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "내전근·둔근",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "와이드 스쿼트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "스쿼트",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "adductors",
+     "gluteal",
+     "quadriceps"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "스모 데드리프트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "내전근·둔근",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "덤벨 스모 스쿼트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "힙 힌지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "gluteal",
+     "adductors",
+     "hamstring"
+    ],
+    "secondary": [
+     "quadriceps",
+     "lower-back"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 루마니안 데드리프트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "햄스트링·둔근",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "싱글 레그 루마니안 데드리프트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "힙 힌지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "hamstring",
+     "gluteal"
+    ],
+    "secondary": [
+     "lower-back"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "싱글 레그 루마니안 데드리프트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "햄스트링·둔근",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "dumbbell"
+   ],
+   "equipmentText": "맨몸·덤벨",
+   "alternatives": [
+    "덤벨 루마니안 데드리프트"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "힙 힌지",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "hamstring",
+     "gluteal"
+    ],
+    "secondary": [
+     "lower-back"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "점프 스쿼트",
+   "aliases": [],
+   "part": "하체",
+   "detail": "하체 전체(순발력)",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "맨몸 스쿼트"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "점프",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps",
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "점프 런지",
+   "aliases": [],
+   "part": "하체",
+   "detail": "하체 전체(순발력)",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "리버스 런지"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "점프",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal",
+     "quadriceps"
+    ],
+    "secondary": [
+     "hamstring",
+     "adductors"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "굿모닝",
+   "aliases": [],
+   "part": "하체",
+   "detail": "햄스트링·척추기립근",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell"
+   ],
+   "equipmentText": "바벨",
+   "alternatives": [
+    "루마니안 데드리프트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "힙 힌지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "hamstring",
+     "gluteal"
+    ],
+    "secondary": [
+     "lower-back"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "카프 레이즈",
+   "aliases": [
+    "스탠딩 카프 레이즈"
+   ],
+   "part": "하체",
+   "detail": "종아리",
+   "roles": [
+    "워밍업(하체 날 첫 운동)"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "dumbbell",
+    "machine"
+   ],
+   "equipmentText": "맨몸·덤벨·머신",
+   "alternatives": [
+    "시티드 카프 레이즈"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "발목 펴기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "calves"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "시티드 카프 레이즈",
+   "aliases": [],
+   "part": "하체",
+   "detail": "종아리(가자미근)",
+   "roles": [
+    "워밍업(하체 날 첫 운동)"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "카프 레이즈"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "발목 펴기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "calves"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "싱글 레그 카프 레이즈",
+   "aliases": [],
+   "part": "하체",
+   "detail": "종아리",
+   "roles": [
+    "워밍업(하체 날 첫 운동)"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "카프 레이즈"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "발목 펴기",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "calves"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "힙 쓰러스트",
+   "aliases": [
+    "바벨 힙 쓰러스트"
+   ],
+   "part": "둔근",
+   "detail": "둔근",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "barbell",
+    "machine"
+   ],
+   "equipmentText": "바벨·머신",
+   "alternatives": [
+    "덤벨 힙 쓰러스트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "힙 브릿지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 힙 쓰러스트",
+   "aliases": [],
+   "part": "둔근",
+   "detail": "둔근",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "싱글 레그 힙 쓰러스트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "힙 브릿지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "싱글 레그 힙 쓰러스트",
+   "aliases": [],
+   "part": "둔근",
+   "detail": "둔근",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "chair"
+   ],
+   "equipmentText": "맨몸(소파·의자)",
+   "alternatives": [
+    "싱글 레그 글루트 브릿지"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "힙 브릿지",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "글루트 브릿지",
+   "aliases": [],
+   "part": "둔근",
+   "detail": "둔근",
+   "roles": [
+    "주운동",
+    "보조"
+   ],
+   "levels": [
+    "beginner"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "힙 브릿지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "싱글 레그 글루트 브릿지",
+   "aliases": [],
+   "part": "둔근",
+   "detail": "둔근",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "글루트 브릿지"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "힙 브릿지",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "케이블 킥백",
+   "aliases": [],
+   "part": "둔근",
+   "detail": "둔근(대둔근)",
+   "roles": [
+    "보조",
+    "마무리"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "덩키킥"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "다리 뒤로 차기",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "힙 어브덕션(아웃타이)",
+   "aliases": [
+    "힙 어브덕션 머신",
+    "아웃타이"
+   ],
+   "part": "둔근",
+   "detail": "중둔근(엉덩이 옆)",
+   "roles": [
+    "보조",
+    "마무리"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "루프밴드 사이드 워크"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "다리 벌리기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "힙 어덕션(이너타이)",
+   "aliases": [
+    "힙 어덕션 머신",
+    "이너타이"
+   ],
+   "part": "하체",
+   "detail": "내전근(허벅지 안쪽)",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "machine"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "사이드 런지"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 5.0
+   },
+   "pattern": "다리 모으기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "adductors"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "케이블 풀스루",
+   "aliases": [],
+   "part": "둔근",
+   "detail": "둔근·햄스트링",
+   "roles": [
+    "보조"
+   ],
+   "levels": [
+    "intermediate"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "덤벨 루마니안 데드리프트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "힙 힌지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "gluteal",
+     "hamstring"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "덩키킥",
+   "aliases": [],
+   "part": "둔근",
+   "detail": "둔근(대둔근)",
+   "roles": [
+    "마무리(펌핑)"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "loop_band"
+   ],
+   "equipmentText": "맨몸·루프밴드",
+   "alternatives": [
+    "케이블 킥백"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "다리 뒤로 차기",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "루프밴드 사이드 킥백",
+   "aliases": [],
+   "part": "둔근",
+   "detail": "중둔근",
+   "roles": [
+    "마무리(펌핑)"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "loop_band"
+   ],
+   "equipmentText": "루프밴드",
+   "alternatives": [
+    "힙 어브덕션(아웃타이)"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "다리 옆뒤로 차기",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "루프밴드 클램쉘",
+   "aliases": [],
+   "part": "둔근",
+   "detail": "중둔근",
+   "roles": [
+    "마무리(펌핑)"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "loop_band"
+   ],
+   "equipmentText": "루프밴드",
+   "alternatives": [
+    "파이어 하이드런트"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "다리 벌리기",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "루프밴드 사이드 워크",
+   "aliases": [
+    "몬스터 워크"
+   ],
+   "part": "둔근",
+   "detail": "중둔근",
+   "roles": [
+    "워밍업",
+    "마무리"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "loop_band"
+   ],
+   "equipmentText": "루프밴드",
+   "alternatives": [
+    "힙 어브덕션(아웃타이)"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "옆으로 걷기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "파이어 하이드런트",
+   "aliases": [],
+   "part": "둔근",
+   "detail": "중둔근",
+   "roles": [
+    "마무리(펌핑)"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "loop_band"
+   ],
+   "equipmentText": "맨몸·루프밴드",
+   "alternatives": [
+    "루프밴드 클램쉘"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "다리 벌리기",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "프로그 펌프",
+   "aliases": [],
+   "part": "둔근",
+   "detail": "둔근",
+   "roles": [
+    "마무리(펌핑)"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "글루트 브릿지"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "힙 브릿지",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "gluteal"
+    ],
+    "secondary": [
+     "hamstring"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "플랭크",
+   "aliases": [],
+   "part": "코어",
+   "detail": "복부 전체",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [],
+   "progress": {
+    "type": "sec",
+    "value": 5
+   },
+   "pattern": "버티기",
+   "measure": "sec",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques",
+     "lower-back"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "사이드 플랭크",
+   "aliases": [],
+   "part": "코어",
+   "detail": "옆구리",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [],
+   "progress": {
+    "type": "sec",
+    "value": 5
+   },
+   "pattern": "버티기",
+   "measure": "sec",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "obliques"
+    ],
+    "secondary": [
+     "abs"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "데드버그",
+   "aliases": [],
+   "part": "코어",
+   "detail": "복부 깊은 근육",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "몸통 고정",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques",
+     "lower-back"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "버드독",
+   "aliases": [],
+   "part": "코어",
+   "detail": "몸통 안정",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "몸통 고정",
+   "measure": "reps",
+   "perSide": true,
+   "muscles": {
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques",
+     "lower-back"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "크런치",
+   "aliases": [],
+   "part": "코어",
+   "detail": "복직근 상부",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "몸통 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "리버스 크런치",
+   "aliases": [],
+   "part": "코어",
+   "detail": "복직근 하부",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "라잉 레그 레이즈"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "몸통 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "라잉 레그 레이즈",
+   "aliases": [],
+   "part": "코어",
+   "detail": "복직근 하부",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "리버스 크런치"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "다리 들기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "행잉 레그 레이즈",
+   "aliases": [],
+   "part": "코어",
+   "detail": "복직근 하부",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "bodyweight",
+    "pullup_bar"
+   ],
+   "equipmentText": "맨몸(철봉)",
+   "alternatives": [
+    "라잉 레그 레이즈"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "다리 들기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "케이블 크런치",
+   "aliases": [],
+   "part": "코어",
+   "detail": "복직근",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "크런치"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "몸통 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "할로우 홀드",
+   "aliases": [],
+   "part": "코어",
+   "detail": "복부 전체",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "플랭크"
+   ],
+   "progress": {
+    "type": "sec",
+    "value": 5
+   },
+   "pattern": "버티기",
+   "measure": "sec",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques",
+     "lower-back"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "V업",
+   "aliases": [],
+   "part": "코어",
+   "detail": "복직근",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "크런치"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "몸통 굽히기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "마운틴 클라이머",
+   "aliases": [],
+   "part": "코어",
+   "detail": "복부·전신",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [],
+   "progress": {
+    "type": "reps",
+    "value": 5
+   },
+   "pattern": "컨디셔닝",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "abs",
+     "quadriceps"
+    ],
+    "secondary": [
+     "chest",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "러시안 트위스트",
+   "aliases": [],
+   "part": "코어",
+   "detail": "옆구리",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight",
+    "dumbbell"
+   ],
+   "equipmentText": "맨몸·덤벨",
+   "alternatives": [
+    "사이드 플랭크"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "몸통 비틀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "obliques"
+    ],
+    "secondary": [
+     "abs"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "앱 롤아웃",
+   "aliases": [],
+   "part": "코어",
+   "detail": "복부 전체",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "ab_roller"
+   ],
+   "equipmentText": "앱 롤러",
+   "alternatives": [
+    "플랭크"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "몸통 고정",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "abs"
+    ],
+    "secondary": [
+     "obliques",
+     "lower-back"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "팔로프 프레스",
+   "aliases": [],
+   "part": "코어",
+   "detail": "옆구리(버티기)",
+   "roles": [
+    "코어"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "cable"
+   ],
+   "equipmentText": "케이블",
+   "alternatives": [
+    "사이드 플랭크"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.5
+   },
+   "pattern": "몸통 고정",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "obliques"
+    ],
+    "secondary": [
+     "abs"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "실내 사이클",
+   "aliases": [],
+   "part": "유산소",
+   "detail": "유산소",
+   "roles": [
+    "준비",
+    "유산소"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "bike"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "빠르게 걷기"
+   ],
+   "progress": null,
+   "pattern": "유산소",
+   "measure": "minutes",
+   "perSide": false,
+   "muscles": {
+    "primary": [],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "빠르게 걷기",
+   "aliases": [],
+   "part": "유산소",
+   "detail": "유산소",
+   "roles": [
+    "유산소"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "treadmill"
+   ],
+   "equipmentText": "트레드밀·야외",
+   "alternatives": [
+    "실내 사이클"
+   ],
+   "progress": null,
+   "pattern": "유산소",
+   "measure": "minutes",
+   "perSide": false,
+   "muscles": {
+    "primary": [],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "인클라인 걷기",
+   "aliases": [],
+   "part": "유산소",
+   "detail": "유산소",
+   "roles": [
+    "유산소"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "treadmill"
+   ],
+   "equipmentText": "트레드밀(경사)",
+   "alternatives": [
+    "빠르게 걷기"
+   ],
+   "progress": null,
+   "pattern": "유산소",
+   "measure": "minutes",
+   "perSide": false,
+   "muscles": {
+    "primary": [],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "일립티컬",
+   "aliases": [],
+   "part": "유산소",
+   "detail": "유산소(관절 부담 적음)",
+   "roles": [
+    "유산소"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "elliptical"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "인클라인 걷기",
+    "실내 사이클"
+   ],
+   "progress": null,
+   "pattern": "유산소",
+   "measure": "minutes",
+   "perSide": false,
+   "muscles": {
+    "primary": [],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "로잉 머신",
+   "aliases": [],
+   "part": "유산소",
+   "detail": "유산소(전신)",
+   "roles": [
+    "유산소"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "rower"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "실내 사이클"
+   ],
+   "progress": null,
+   "pattern": "유산소",
+   "measure": "minutes",
+   "perSide": false,
+   "muscles": {
+    "primary": [],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "스텝밀",
+   "aliases": [
+    "천국의 계단"
+   ],
+   "part": "유산소",
+   "detail": "유산소(하체)",
+   "roles": [
+    "유산소"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym"
+   ],
+   "equipment": [
+    "stepmill"
+   ],
+   "equipmentText": "머신",
+   "alternatives": [
+    "인클라인 걷기"
+   ],
+   "progress": null,
+   "pattern": "유산소",
+   "measure": "minutes",
+   "perSide": false,
+   "muscles": {
+    "primary": [],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "줄넘기",
+   "aliases": [],
+   "part": "유산소",
+   "detail": "유산소",
+   "roles": [
+    "유산소"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "jump_rope"
+   ],
+   "equipmentText": "줄넘기",
+   "alternatives": [
+    "제자리 걷기·스텝"
+   ],
+   "progress": null,
+   "pattern": "유산소",
+   "measure": "minutes",
+   "perSide": false,
+   "muscles": {
+    "primary": [],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "제자리 걷기·스텝",
+   "aliases": [],
+   "part": "유산소",
+   "detail": "유산소",
+   "roles": [
+    "유산소"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "빠르게 걷기"
+   ],
+   "progress": null,
+   "pattern": "유산소",
+   "measure": "minutes",
+   "perSide": false,
+   "muscles": {
+    "primary": [],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "제자리 걷기·가벼운 맨몸 동작",
+   "aliases": [],
+   "part": "유산소",
+   "detail": "몸 데우기",
+   "roles": [
+    "준비"
+   ],
+   "levels": [
+    "beginner",
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [],
+   "progress": null,
+   "pattern": "준비",
+   "measure": "minutes",
+   "perSide": false,
+   "muscles": {
+    "primary": [],
+    "secondary": []
+   },
+   "animation": null
+  },
+  {
+   "name": "버피",
+   "aliases": [],
+   "part": "전신",
+   "detail": "전신",
+   "roles": [
+    "보조(컨디셔닝)"
+   ],
+   "levels": [
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell",
+    "home_body"
+   ],
+   "equipment": [
+    "bodyweight"
+   ],
+   "equipmentText": "맨몸",
+   "alternatives": [
+    "마운틴 클라이머"
+   ],
+   "progress": {
+    "type": "reps",
+    "value": 2
+   },
+   "pattern": "컨디셔닝",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "abs",
+     "quadriceps"
+    ],
+    "secondary": [
+     "chest",
+     "deltoids"
+    ]
+   },
+   "animation": null
+  },
+  {
+   "name": "덤벨 스러스터",
+   "aliases": [],
+   "part": "전신",
+   "detail": "하체·어깨",
+   "roles": [
+    "주운동"
+   ],
+   "levels": [
+    "intermediate",
+    "advanced"
+   ],
+   "places": [
+    "gym",
+    "home_dumbbell"
+   ],
+   "equipment": [
+    "dumbbell"
+   ],
+   "equipmentText": "덤벨",
+   "alternatives": [
+    "고블릿 스쿼트"
+   ],
+   "progress": {
+    "type": "kg",
+    "value": 2.0
+   },
+   "pattern": "스쿼트+밀기",
+   "measure": "reps",
+   "perSide": false,
+   "muscles": {
+    "primary": [
+     "quadriceps",
+     "deltoids"
+    ],
+    "secondary": [
+     "gluteal",
+     "triceps"
+    ]
+   },
+   "animation": null
+  }
+ ]
+}

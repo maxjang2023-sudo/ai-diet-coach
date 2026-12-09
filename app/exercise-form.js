@@ -27,7 +27,7 @@ import { CATEGORIES, STRENGTH } from '../lib/exercise-stats';
 import { cancelRestTimerAlert, requestReschedule, scheduleRestTimerAlert } from '../lib/notifications';
 import { toNumber, toText } from '../lib/number-input';
 import { useProfile } from '../lib/profile';
-import { isTimedExerciseName, restSecondsFor, routineExerciseNames } from '../lib/workout-recommend';
+import { isTimedExerciseName, restSecondsFor, routineExerciseNames, settingsOf } from '../lib/workout-recommend';
 import {
   deleteExerciseLog,
   loadExerciseLog,
@@ -220,14 +220,9 @@ export default function ExerciseFormScreen() {
 
   // ───── 휴식 타이머 ─────
   // 시간: 루틴 기록이면 그 루틴의 휴식 초, 아니면 주운동 90초 · 그 밖 60초 (lib/workout-recommend restSecondsFor)
-  const workoutSettings = {
-    place: profile?.workoutPlace,
-    level: profile?.workoutLevel,
-    days: profile?.workoutDays,
-    mode: profile?.mode,
-  };
-  // 종목 이름 버튼: 루틴 기록이면 그 루틴의 운동들 먼저, 그다음 예전에 입력한 종목
-  const routineNames = routineExerciseNames(form.memo, workoutSettings, form.category);
+  const workoutSettings = settingsOf(profile);
+  // 종목 이름 버튼: 루틴 기록이면 그날 그 루틴으로 만든 운동들 먼저(기록 순서), 그다음 예전에 입력한 종목
+  const routineNames = routineExerciseNames(form.memo, form.category, dayLogs);
   const nameChoices = [...new Set([...routineNames, ...(names[form.category] ?? [])])];
 
   function startRest() {
