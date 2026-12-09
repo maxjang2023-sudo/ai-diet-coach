@@ -11,12 +11,13 @@ import {
 import {
   ensurePermission,
   getPermissionStatus,
-  requestReschedule,
+  rescheduleNotifications,
   sendTestNotification,
 } from '../lib/notifications';
 
 // 내 정보 화면의 "알림 설정" 칸: 알림마다 켜기/끄기 + 시간 바꾸기 + 테스트 알림.
-// 바꾸면 바로 이 기기에 저장하고 알림 예약을 다시 건다. (아래 "저장" 버튼과 상관없음)
+// 바꾸면 바로 이 기기에 저장하고 알림 예약을 바로 다시 건다.
+// onSaveStatus('saving' | 'saved'): 내 정보 화면 위쪽 저장 상태에 알려 줌 (실패는 이 칸의 안내 문구로)
 
 const ITEMS = [
   { key: 'morning', title: '아침 미션', desc: '오늘 목표 칼로리·단백질과 오늘의 미션 1가지' },
@@ -33,7 +34,7 @@ function shiftTime({ hour, minute }, part, direction) {
   return { hour: Math.floor(total / 60), minute: total % 60 };
 }
 
-export default function NotificationSettings() {
+export default function NotificationSettings({ onSaveStatus }) {
   const [settings, setSettings] = useState(null); // null = 불러오는 중
   const [notice, setNotice] = useState(''); // 안내 문구
   const [noticeIsError, setNoticeIsError] = useState(false);
@@ -62,10 +63,13 @@ export default function NotificationSettings() {
 
   async function apply(next) {
     setSettings(next);
+    onSaveStatus?.('saving');
     try {
       await saveNotificationSettings(next);
-      requestReschedule();
+      rescheduleNotifications().catch(() => {}); // 바뀐 켜기/끄기·시간으로 바로 다시 예약
+      onSaveStatus?.('saved');
     } catch {
+      onSaveStatus?.(null);
       showNotice('설정을 저장하지 못했어요. 다시 시도해 주세요.', true);
     }
   }

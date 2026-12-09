@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
@@ -6,17 +6,25 @@ import FormSection from '../components/form-section';
 import NotificationSettings from '../components/notification-settings';
 import ProfileField from '../components/profile/profile-field';
 import TargetsSummary from '../components/profile/targets-summary';
+import SaveStatus from '../components/save-status';
 import { colors } from '../constants/theme';
 import { useAuth } from '../lib/auth';
 import { targetsForProfile } from '../lib/nutrition-targets';
-import { requestReschedule } from '../lib/notifications';
+import { rescheduleNotifications } from '../lib/notifications';
 import { useProfile } from '../lib/profile';
-import { formToProfile, profileToForm, validateProfile } from '../lib/profile-form';
+import { formToProfile, PROFILE_FIELD_ORDER, profileToForm, validateProfile, validateProfileField } from '../lib/profile-form';
 import { loadLatestWeight } from '../lib/storage';
 import { supabase } from '../lib/supabase';
+import { useAutoSave, useSaveBeforeLeave } from '../lib/use-auto-save';
 
 // "내 정보" 화면: 리포트 탭 오른쪽 위 버튼으로 연다.
-// 프로필 수정 + 모드 변경 + 알림 설정 + 로그아웃. 입력을 바꾸면 아래 목표가 바로 다시 계산된다.
+// 프로필 수정 + 모드 변경 + 알림 설정 + 로그아웃.
+// 자동 저장 (19일차): 저장 버튼 없음. lib/use-auto-save.js
+//   선택 버튼(성별·활동량·모드·약·한식 비중·운동 설정·루틴 스타일)은 누르는 순간 저장
+//   글자·숫자 칸(닉네임·출생연도·키·체중·목표 체중·약 시작일)은 입력 멈추고 1초 뒤 저장
+//   범위를 벗어나거나 빈 칸은 저장하지 않고 칸 아래에 안내 (그 칸만 빼고 나머지는 저장)
+//   알림 설정은 이 기기에 바로 저장하고 알림을 바로 다시 예약 (components/notification-settings)
+// 처음 가입 때 온보딩 화면은 지금처럼 "완료" 버튼 (이 화면과 상관없음)
 
 const SECTIONS = [
   { key: 'nickname', title: '닉네임' },
@@ -34,6 +42,9 @@ const SECTIONS = [
   { key: 'routineStyle', title: '루틴 스타일', hint: '자동이면 성별이 여성일 때 하체·둔근 위주 여성 루틴을 추천해요.' },
 ];
 
+// 입력 멈추고 1초 뒤 저장하는 글자·숫자 칸 (그 밖은 누르는 순간 저장)
+const TEXT_KEYS = new Set(['nickname', 'birthYear', 'heightCm', 'startWeightKg', 'goalWeightKg', 'glp1StartDate']);
+
 // 저장 못 한 설정 이름 (DB 에 칸이 아직 없을 때)
 const FIELD_LABELS = {
   koreanPref: '한식 비중',
@@ -43,16 +54,46 @@ const FIELD_LABELS = {
   routineStyle: '루틴 스타일',
 };
 
+// 칸마다 문제 확인 → { 칸 key: 안내 문구 } (약 이름·시작일 문제는 'mode' 칸 아래에)
+function fieldErrorsOf(form) {
+  const errors = {};
+  for (const key of PROFILE_FIELD_ORDER) {
+    const message = validateProfileField(key, form);
+    if (message) errors[key] = message;
+  }
+  return errors;
+}
+
+// 문제가 있는 칸은 마지막으로 저장된 값으로 바꾼 입력 (나머지 바뀐 값만 저장하려고)
+function withSavedValues(form, savedForm, errors) {
+  const merged = { ...form };
+  for (const key of Object.keys(errors)) {
+    if (key === 'mode') {
+      merged.mode = savedForm.mode;
+      merged.glp1Drug = savedForm.glp1Drug;
+      merged.glp1StartDate = savedForm.glp1StartDate;
+    } else {
+      merged[key] = savedForm[key];
+    }
+  }
+  return merged;
+}
+
 export default function MyInfoScreen() {
   const { session } = useAuth();
   const { profile, save } = useProfile();
   const headerHeight = useHeaderHeight();
 
   const [form, setForm] = useState(() => profileToForm(profile));
-  const [status, setStatus] = useState('idle'); // idle / saving / saved
-  const [message, setMessage] = useState('');
+  const formRef = useRef(form);
+  const savedRef = useRef(profile); // 마지막으로 저장된 프로필
+  const [fieldErrors, setFieldErrors] = useState({}); // 저장하지 않은 칸 → 안내 (입력 멈춘 뒤 보임)
+  const [message, setMessage] = useState(''); // DB 칸이 아직 없어 저장 못 한 설정 안내
   const [latest, setLatest] = useState(null);
   const [loggingOut, setLoggingOut] = useState(false);
+  // 위쪽 저장 상태: 프로필(자동 저장)과 알림 설정 중 마지막으로 바꾼 쪽
+  const [lastSource, setLastSource] = useState('profile');
+  const [notifStatus, setNotifStatus] = useState(null);
 
   useEffect(() => {
     loadLatestWeight()
@@ -60,45 +101,69 @@ export default function MyInfoScreen() {
       .catch(() => setLatest(null));
   }, []);
 
-  // 지금 입력 기준으로 다시 계산한 목표 (저장 전 미리 보기)
-  const preview = useMemo(
-    () => targetsForProfile(formToProfile(form), latest, new Date().getFullYear()),
-    [form, latest]
+  // 목표 칼로리·단백질: 저장된 정보로 계산 → 저장되면 바로 다시 계산되어 보임
+  const targets = useMemo(
+    () => targetsForProfile(profile, latest, new Date().getFullYear()),
+    [profile, latest]
   );
 
+  // ───── 자동 저장 ─────
+  async function persist(f) {
+    const errors = fieldErrorsOf(f);
+    setFieldErrors(errors);
+    const savedForm = profileToForm(savedRef.current);
+    const merged = withSavedValues(f, savedForm, errors);
+    if (validateProfile(merged)) return { skipped: '안내가 있는 칸을 고치면 저장돼요' };
+    const next = formToProfile(merged);
+    // 바뀐 게 없으면 (예: 틀린 칸만 고치는 중) 보내지 않음
+    if (JSON.stringify(next) === JSON.stringify(formToProfile(savedForm))) {
+      return Object.keys(errors).length ? { skipped: '안내가 있는 칸은 저장되지 않았어요' } : null;
+    }
+    const saved = await save(next);
+    savedRef.current = saved;
+    if (saved.unsavedFields?.length) {
+      // DB 에 칸이 아직 없음 (supabase/sql 의 SQL 실행 전) → 그 칸만 빼고 저장됨
+      const names = saved.unsavedFields.map((k) => FIELD_LABELS[k] ?? k).join('·');
+      setMessage(`${names}은(는) 아직 저장되지 않았어요. (서버 준비 중) 나머지는 저장됐어요.`);
+    } else {
+      setMessage('');
+    }
+    rescheduleNotifications().catch(() => {}); // 목표 숫자가 바뀌었을 수 있으니 알림 문구 바로 다시 예약
+    return Object.keys(errors).length ? { skipped: '안내가 있는 칸은 저장되지 않았어요' } : null;
+  }
+  const autoSave = useAutoSave(persist, { delay: 1000 });
+  useSaveBeforeLeave(autoSave); // 나갈 때 남은 변경 저장
+
   function update(changes) {
-    setForm((prev) => ({ ...prev, ...changes }));
-    setMessage('');
-    setStatus((prev) => (prev === 'saving' ? prev : 'idle'));
+    const next = { ...formRef.current, ...changes };
+    formRef.current = next;
+    setForm(next);
+    setLastSource('profile');
+    // 고친 칸의 안내는 입력하는 동안 지움 (입력 멈추고 저장할 때 다시 확인)
+    setFieldErrors((prev) => {
+      const keys = Object.keys(changes).map((k) => (k === 'glp1Drug' || k === 'glp1StartDate' ? 'mode' : k));
+      if (!keys.some((k) => prev[k])) return prev;
+      const copy = { ...prev };
+      for (const k of keys) delete copy[k];
+      return copy;
+    });
+    const immediate = !Object.keys(changes).some((k) => TEXT_KEYS.has(k));
+    autoSave.schedule(next, { immediate });
   }
 
-  async function handleSave() {
-    const problem = validateProfile(form);
-    if (problem) {
-      setMessage(problem.message);
-      return;
-    }
-    setStatus('saving');
-    setMessage('');
-    try {
-      const saved = await save(formToProfile(form));
-      setForm(profileToForm(saved));
-      setStatus('saved');
-      if (saved.unsavedFields?.length) {
-        // DB 에 칸이 아직 없음 (supabase/sql 의 SQL 실행 전)
-        const names = saved.unsavedFields.map((k) => FIELD_LABELS[k] ?? k).join('·');
-        setMessage(`${names}은(는) 아직 저장되지 않았어요. (서버 준비 중) 나머지는 저장됐어요.`);
-      }
-      requestReschedule(); // 목표 숫자가 바뀌었을 수 있으니 알림 문구 다시 예약
-    } catch (e) {
-      setStatus('idle');
-      setMessage('저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.');
-    }
+  function handleNotifStatus(s) {
+    setNotifStatus(s);
+    if (s) setLastSource('notif');
   }
 
-  // 로그아웃하면 app/_layout.js 가 알아서 로그인 화면으로 넘긴다.
+  // 위쪽 표시: 저장 안 된 프로필 변경이 있으면 그것, 아니면 마지막으로 바꾼 쪽
+  const shownStatus =
+    autoSave.dirty || lastSource === 'profile' ? autoSave.status : notifStatus ?? autoSave.status;
+
+  // 로그아웃하면 app/_layout.js 가 알아서 로그인 화면으로 넘긴다. (남은 변경은 먼저 저장)
   async function handleLogout() {
     setLoggingOut(true);
+    await autoSave.flush();
     const { error } = await supabase.auth.signOut();
     if (error) {
       setLoggingOut(false);
@@ -115,15 +180,7 @@ export default function MyInfoScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       >
-        {SECTIONS.map((s) => (
-          <FormSection key={s.key} title={s.title} hint={s.hint}>
-            <ProfileField fieldKey={s.key} form={form} onChange={update} />
-          </FormSection>
-        ))}
-
-        <FormSection title="목표 (지금 입력 기준)">
-          <TargetsSummary targets={preview} />
-        </FormSection>
+        <SaveStatus status={shownStatus} note={autoSave.note} onRetry={autoSave.retry} />
 
         {message ? (
           <Text style={styles.error} accessibilityRole="alert">
@@ -131,22 +188,25 @@ export default function MyInfoScreen() {
           </Text>
         ) : null}
 
-        <Pressable
-          onPress={handleSave}
-          disabled={status === 'saving'}
-          style={({ pressed }) => [styles.saveButton, pressed && styles.pressed, status === 'saving' && styles.disabled]}
-          accessibilityRole="button"
-        >
-          <Text style={styles.saveText}>{status === 'saving' ? '저장 중…' : '저장'}</Text>
-        </Pressable>
-        <Text style={[styles.status, status === 'saved' && styles.statusSaved]}>
-          {status === 'saved' ? '저장됨 ✓' : ' '}
-        </Text>
+        {SECTIONS.map((s) => (
+          <FormSection key={s.key} title={s.title} hint={s.hint}>
+            <ProfileField fieldKey={s.key} form={form} onChange={update} />
+            {fieldErrors[s.key] ? (
+              <Text style={styles.fieldError} accessibilityRole="alert">
+                {fieldErrors[s.key]}
+              </Text>
+            ) : null}
+          </FormSection>
+        ))}
 
-        {/* 알림 설정: 바꾸면 바로 적용 (위 저장 버튼과 상관없음) */}
+        <FormSection title="목표 (저장된 정보 기준)">
+          <TargetsSummary targets={targets} />
+        </FormSection>
+
+        {/* 알림 설정: 바꾸면 이 기기에 바로 저장하고 바로 다시 예약 */}
         <View style={styles.notificationBox}>
           <FormSection title="알림 설정">
-            <NotificationSettings />
+            <NotificationSettings onSaveStatus={handleNotifStatus} />
           </FormSection>
         </View>
 
@@ -170,18 +230,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { padding: 16, paddingBottom: 48, backgroundColor: colors.background, flexGrow: 1 },
   error: { marginBottom: 12, fontSize: 16, lineHeight: 22, fontWeight: '600', color: '#C62828', textAlign: 'center' },
-  saveButton: {
-    height: 58,
-    borderRadius: 14,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  saveText: { fontSize: 20, fontWeight: '700', color: '#fff' },
-  pressed: { opacity: 0.85 },
-  disabled: { opacity: 0.5 },
-  status: { marginTop: 10, textAlign: 'center', fontSize: 16, color: colors.subText },
-  statusSaved: { color: colors.primary, fontWeight: '700' },
+  fieldError: { marginTop: 6, fontSize: 14, lineHeight: 20, color: '#C62828' },
   notificationBox: { marginTop: 20 },
   logoutBox: { marginTop: 28 },
   account: { textAlign: 'center', fontSize: 14, color: colors.subText, marginBottom: 10 },

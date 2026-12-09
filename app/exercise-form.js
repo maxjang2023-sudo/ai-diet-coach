@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -20,6 +20,7 @@ import PreviousHint from '../components/exercise/previous-hint';
 import { BAR_HEIGHT, NextExerciseBar, RestTimerBar } from '../components/exercise/rest-timer-bar';
 import SetTable, { newSetKey, setsFromForm } from '../components/exercise/set-table';
 import FormSection from '../components/form-section';
+import SaveStatus from '../components/save-status';
 import ScoreButtons from '../components/score-buttons';
 import { colors } from '../constants/theme';
 import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
@@ -27,6 +28,7 @@ import { CATEGORIES, STRENGTH } from '../lib/exercise-stats';
 import { cancelRestTimerAlert, requestReschedule, scheduleRestTimerAlert } from '../lib/notifications';
 import { toNumber, toText } from '../lib/number-input';
 import { useProfile } from '../lib/profile';
+import { useAutoSave, useSaveBeforeLeave } from '../lib/use-auto-save';
 import { isTimedExerciseName, restSecondsFor, routineExerciseNames, settingsOf } from '../lib/workout-recommend';
 import {
   deleteExerciseLog,
@@ -40,6 +42,10 @@ import {
 // 운동 추가/수정 창 (아래에서 올라오는 모달). 화면 조각은 components/exercise/ 에 있다.
 //   새로 추가: /exercise-form?date=2026-12-02
 //   수정:      /exercise-form?id=123
+// 자동 저장 (19일차): 저장 버튼 없음. lib/use-auto-save.js
+//   바로 저장: 세트 ✓·추가·삭제, 구분, 횟수/시간 고르기, 완료 체크, 힘든 정도, 지난번 불러오기
+//   입력 멈추고 1초 뒤 저장: 종목 이름, 무게·횟수·초, 시간·거리, 메모
+//   새 운동은 첫 저장 때 만들고 그 뒤로는 수정. 화면을 나갈 때(닫기·뒤로가기·다음 운동) 남은 변경을 저장하고 나간다.
 
 const ONE_TO_TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const CARDIO = ['유산소', '하이록스'];
@@ -99,17 +105,15 @@ function filledSets(sets, timed) {
   return setsFromForm(sets, timed).filter((s) => s.weightKg !== null || s.reps !== null || s.durationSec !== null);
 }
 
-// 입력 확인. 문제가 있으면 한국어 안내 문장, 없으면 ''
-function validate(form) {
-  if (!form.name.trim()) return '종목 이름을 입력해 주세요.';
-  if (form.category === STRENGTH && !filledSets(form.sets, form.timed).some((s) => !s.warmup && (s.reps || s.durationSec))) {
-    return form.timed ? '시간(초)을 적은 세트가 하나 이상 있어야 해요.' : '근력은 횟수를 적은 세트가 하나 이상 있어야 해요.';
-  }
-  if (CARDIO.includes(form.category) && toNumber(form.duration) === null && toNumber(form.distance) === null) {
-    return '시간이나 거리 중 하나는 입력해 주세요.';
-  }
-  return '';
+// 세트 표 변경이 "바로 저장"인지: 줄 추가·삭제, ✓(완료)·워밍업 바뀜. 무게·횟수·초 입력만 바뀌면 1초 뒤
+function isSetTap(prev, next) {
+  if (prev.length !== next.length) return true;
+  return next.some((x, i) => x.key !== prev[i].key || x.completed !== prev[i].completed || x.warmup !== prev[i].warmup);
 }
+
+const SAVE_ERROR_TEXT = {
+  NEEDS_SET_COLUMNS: '시간·워밍업 세트는 아직 저장할 수 없어요. (서버 준비 중)',
+};
 
 export default function ExerciseFormScreen() {
   const params = useLocalSearchParams();
@@ -121,8 +125,11 @@ export default function ExerciseFormScreen() {
   const [form, setForm] = useState(EMPTY_FORM);
   const [names, setNames] = useState({}); // 예전에 입력한 종목들 (구분별)
   const [previous, setPrevious] = useState(null); // 같은 종목의 지난번 기록
-  // 상태: loading / idle / saving / deleting / load-error
+  // 상태: loading / idle / deleting / load-error (저장 상태는 autoSave.status)
   const [status, setStatus] = useState(editId ? 'loading' : 'idle');
+  const [savedId, setSavedId] = useState(editId); // DB 에 있는 이 운동 id (새 운동은 첫 저장 뒤 생김)
+  const savedIdRef = useRef(editId);
+  const formRef = useRef(EMPTY_FORM); // 가장 최근 입력 (저장할 때 이 값을 보냄)
   const [message, setMessage] = useState('');
   const { profile } = useProfile();
   // 휴식 타이머: { endAt(끝나는 시각 ms), totalSec } (null 이면 없음)
@@ -156,7 +163,9 @@ export default function ExerciseFormScreen() {
         loadExerciseLogs({ from: entry.date, to: entry.date })
           .then((list) => active && setDayLogs(list))
           .catch(() => {});
-        setForm(entryToForm(entry));
+        const loaded = entryToForm(entry);
+        formRef.current = loaded;
+        setForm(loaded);
         setStatus('idle');
       })
       .catch(() => {
@@ -190,31 +199,65 @@ export default function ExerciseFormScreen() {
     };
   }, [trimmedName, showSets, originalId]);
 
-  function update(changes) {
-    setForm((prev) => ({ ...prev, ...changes }));
+  // ───── 자동 저장 ─────
+  // 지금 입력을 DB 에 저장 (한 번에 하나씩, lib/use-auto-save). 종목 이름이 비어 있으면 저장하지 않음
+  async function persist({ form: f, date }) {
+    if (!f.name.trim()) return { skipped: '종목 이름을 입력하면 저장돼요' };
+    const cardio = usesCardio(f.category);
+    const id = await saveExerciseLog({
+      id: savedIdRef.current ?? undefined,
+      date,
+      category: f.category,
+      name: f.name,
+      // 지금 구분에서 안 보이는 입력은 비워서 저장
+      sets: usesSets(f.category) ? filledSets(f.sets, f.timed) : [],
+      durationMin: cardio ? toNumber(f.duration) : null,
+      distanceKm: cardio ? toNumber(f.distance) : null,
+      rpe: f.rpe,
+      memo: f.memo.trim(),
+      // 근력은 세트 완료(✓)로 세므로 기록 자체는 완료. 그 밖은 화면의 완료 체크
+      completed: f.category === STRENGTH ? true : f.completed,
+    });
+    savedIdRef.current = id; // 새 운동: 다음부터는 수정
+    setSavedId(id);
+    requestReschedule(); // 저녁 알림 문구(운동 기록) 다시 예약 (1.5초 묶음)
+    return null;
+  }
+  const autoSave = useAutoSave(persist, { delay: 1000 });
+
+  // 입력 바꾸기 + 저장 예약. immediate: 버튼·체크처럼 바로 저장
+  function update(changes, { immediate = false } = {}) {
+    const next = { ...formRef.current, ...changes };
+    formRef.current = next;
+    setForm(next);
     setMessage('');
+    autoSave.schedule({ form: next, date: entryDate }, { immediate });
   }
 
   // 구분을 바꾸면 종목 이름은 비운다.
   // 단, 저장된 운동을 수정 중이고 처음 구분으로 돌아오면 원래 이름을 다시 보여 준다.
-  // (세트·시간·거리 입력값은 그대로 두고, 저장할 때 그 구분에 맞는 것만 보낸다 → handleSave)
+  // (세트·시간·거리 입력값은 그대로 두고, 저장할 때 그 구분에 맞는 것만 보낸다 → persist)
   function changeCategory(category) {
-    setForm((prev) => {
-      if (prev.category === category) return prev; // 같은 버튼을 다시 누르면 아무것도 안 바꿈
-      return {
-        ...prev,
+    const prev = formRef.current;
+    if (prev.category === category) return; // 같은 버튼을 다시 누르면 아무것도 안 바꿈
+    update(
+      {
         category,
         name: original && category === original.category ? original.name : '',
         // 세트를 쓰는 구분으로 바꿨는데 세트가 하나도 없으면 빈 줄 하나
         sets: usesSets(category) && prev.sets.length === 0 ? [emptySet()] : prev.sets,
-      };
-    });
-    setMessage('');
+      },
+      { immediate: true }
+    );
   }
 
   function loadPreviousSets() {
-    update({ sets: setsToForm(previous.sets, false), timed: isTimedEntry(previous.name, previous.sets) });
+    update({ sets: setsToForm(previous.sets, false), timed: isTimedEntry(previous.name, previous.sets) }, { immediate: true });
   }
+
+  // 화면을 나갈 때(닫기·뒤로가기·아래로 밀기·다음 운동): 남은 변경을 저장하고 나간다
+  //   저장에 실패하면 물어본다 (머무르기 / 저장 안 하고 나가기)
+  const markLeaving = useSaveBeforeLeave(autoSave);
 
   const isBusy = status !== 'idle';
 
@@ -250,8 +293,9 @@ export default function ExerciseFormScreen() {
 
   // 세트 표가 바뀔 때: 근력 세트를 새로 ✓ 하면 휴식 타이머, 본 세트를 모두 ✓ 했으면 타이머 대신 "다음 운동"
   function changeSets(sets) {
-    const prev = form.sets;
-    update({ sets });
+    const prev = formRef.current.sets;
+    // ✓·줄 추가·삭제는 바로 저장, 무게·횟수·초 입력은 1초 뒤
+    update({ sets }, { immediate: isSetTap(prev, sets) });
     if (form.category !== STRENGTH) return;
     const working = sets.filter((x) => !x.warmup);
     const done = working.length > 0 && working.every((x) => x.completed);
@@ -271,46 +315,13 @@ export default function ExerciseFormScreen() {
   })();
   const showNext = allSetsDone && !rest && Boolean(nextEntry) && form.category === STRENGTH;
 
-  // goNext: 저장한 뒤 그 운동의 수정 화면으로 (없으면 창 닫기)
-  async function handleSave(goNext = null) {
-    const problem = validate(form);
-    if (problem) {
-      setMessage(problem);
-      return;
-    }
-    setStatus('saving');
-    setMessage('');
-    const cardio = usesCardio(form.category);
-    try {
-      await saveExerciseLog({
-        id: original?.id,
-        date: entryDate,
-        category: form.category,
-        name: form.name,
-        // 지금 구분에서 안 보이는 입력은 비워서 저장
-        sets: showSets ? filledSets(form.sets, form.timed) : [],
-        durationMin: cardio ? toNumber(form.duration) : null,
-        distanceKm: cardio ? toNumber(form.distance) : null,
-        rpe: form.rpe,
-        memo: form.memo.trim(),
-        // 근력은 세트 완료(✓)로 세므로 기록 자체는 완료. 그 밖은 화면의 완료 체크
-        completed: form.category === STRENGTH ? true : form.completed,
-      });
-      requestReschedule(); // 저녁 알림 문구(운동 기록) 다시 예약
-      if (goNext) router.replace({ pathname: '/exercise-form', params: { id: String(goNext.id) } });
-      else router.back();
-    } catch (e) {
-      setStatus('idle');
-      setMessage(
-        e?.code === 'NEEDS_SET_COLUMNS'
-          ? '시간·워밍업 세트는 아직 저장할 수 없어요. (서버 준비 중)'
-          : '저장하지 못했어요. 인터넷 연결을 확인하고 다시 눌러 주세요.'
-      );
-    }
+  // "다음 운동": 그 운동의 수정 화면으로 (남은 변경은 나가기 전에 저장됨)
+  function goNext(entry) {
+    router.replace({ pathname: '/exercise-form', params: { id: String(entry.id) } });
   }
 
   function handleDelete() {
-    Alert.alert('이 운동을 삭제할까요?', `${original.name} 기록과 세트가 모두 지워져요.`, [
+    Alert.alert('이 운동을 삭제할까요?', `${form.name.trim() || '이 운동'} 기록과 세트가 모두 지워져요.`, [
       { text: '취소', style: 'cancel' },
       {
         text: '삭제',
@@ -318,8 +329,10 @@ export default function ExerciseFormScreen() {
         onPress: async () => {
           setStatus('deleting');
           try {
-            await deleteExerciseLog(original.id);
+            await autoSave.discard(); // 남은 저장은 버리고, 보내는 중인 저장은 끝날 때까지 기다림
+            await deleteExerciseLog(savedIdRef.current);
             requestReschedule();
+            markLeaving();
             router.back();
           } catch (e) {
             setStatus('idle');
@@ -336,7 +349,7 @@ export default function ExerciseFormScreen() {
         title: editId ? '운동 수정' : '운동 추가',
         headerLeft: () => (
           <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button">
-            <Text style={styles.headerButton}>취소</Text>
+            <Text style={styles.headerButton}>닫기</Text>
           </Pressable>
         ),
       }}
@@ -367,6 +380,12 @@ export default function ExerciseFormScreen() {
         keyboardDismissMode="on-drag"
       >
         <Text style={styles.date}>{formatKoreanDate(entryDate)}</Text>
+        <SaveStatus
+          status={autoSave.status}
+          note={autoSave.note}
+          onRetry={autoSave.retry}
+          errorText={SAVE_ERROR_TEXT[autoSave.error?.code]}
+        />
 
         <FormSection title="구분">
           <CategoryPicker value={form.category} onChange={changeCategory} />
@@ -408,7 +427,7 @@ export default function ExerciseFormScreen() {
               ].map(([value, label]) => (
                 <Pressable
                   key={label}
-                  onPress={() => update({ timed: value })}
+                  onPress={() => update({ timed: value }, { immediate: true })}
                   style={[styles.unitItem, form.timed === value && styles.unitOn]}
                   accessibilityRole="button"
                   accessibilityState={{ selected: form.timed === value }}
@@ -433,7 +452,7 @@ export default function ExerciseFormScreen() {
         {form.category !== STRENGTH ? (
           <FormSection title="완료" hint="체크한 운동만 그날 요약·주간 리포트에 들어가요">
             <Pressable
-              onPress={() => update({ completed: !form.completed })}
+              onPress={() => update({ completed: !form.completed }, { immediate: true })}
               style={styles.doneRow}
               accessibilityRole="checkbox"
               accessibilityState={{ checked: form.completed }}
@@ -447,7 +466,12 @@ export default function ExerciseFormScreen() {
         ) : null}
 
         <FormSection title="힘든 정도 (1~10)" hint="1 아주 쉬움 ~ 10 최대로 힘듦 · 다시 누르면 선택 해제">
-          <ScoreButtons values={ONE_TO_TEN} columns={5} selected={form.rpe} onSelect={(v) => update({ rpe: v })} />
+          <ScoreButtons
+            values={ONE_TO_TEN}
+            columns={5}
+            selected={form.rpe}
+            onSelect={(v) => update({ rpe: v }, { immediate: true })}
+          />
         </FormSection>
 
         <FormSection title="메모">
@@ -467,16 +491,7 @@ export default function ExerciseFormScreen() {
           </Text>
         ) : null}
 
-        <Pressable
-          onPress={() => handleSave()}
-          disabled={isBusy}
-          style={({ pressed }) => [styles.saveButton, pressed && styles.pressed, isBusy && styles.disabled]}
-          accessibilityRole="button"
-        >
-          <Text style={styles.saveText}>{status === 'saving' ? '저장 중…' : '저장'}</Text>
-        </Pressable>
-
-        {original ? (
+        {savedId ? (
           <Pressable
             onPress={handleDelete}
             disabled={isBusy}
@@ -487,7 +502,7 @@ export default function ExerciseFormScreen() {
           </Pressable>
         ) : null}
 
-        {/* 아래 막대(휴식 타이머·다음 운동)가 보이는 동안: 막대 높이만큼 빈 공간 → 저장·삭제 버튼까지 스크롤할 수 있게 */}
+        {/* 아래 막대(휴식 타이머·다음 운동)가 보이는 동안: 막대 높이만큼 빈 공간 → 삭제 버튼까지 스크롤할 수 있게 */}
         {rest || showNext ? <View style={{ height: barHeight }} /> : null}
       </ScrollView>
 
@@ -502,7 +517,12 @@ export default function ExerciseFormScreen() {
           onLayout={measureBar}
         />
       ) : showNext ? (
-        <NextExerciseBar nextName={nextEntry.name} saving={status === 'saving'} onNext={() => handleSave(nextEntry)} onLayout={measureBar} />
+        <NextExerciseBar
+          nextName={nextEntry.name}
+          saving={autoSave.status === 'saving'}
+          onNext={() => goNext(nextEntry)}
+          onLayout={measureBar}
+        />
       ) : null}
     </KeyboardAvoidingView>
   );
@@ -563,14 +583,6 @@ const styles = StyleSheet.create({
     color: '#C62828',
     textAlign: 'center',
   },
-  saveButton: {
-    height: 58,
-    borderRadius: 14,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  saveText: { fontSize: 20, fontWeight: '700', color: '#fff' },
   deleteButton: {
     marginTop: 12,
     height: 52,
