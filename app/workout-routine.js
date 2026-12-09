@@ -157,7 +157,7 @@ export default function WorkoutRoutineScreen() {
 
             {/* 안내 줄: RPE 뜻 + (지난 기록 없는 운동이 있을 때만) 처음 무게 고르는 법 */}
             <View style={styles.guide}>
-              {guideLines(plan).map((line) => (
+              {guideLines(plan, { place: program.place }).map((line) => (
                 <Text key={line} style={styles.guideText}>
                   {line}
                 </Text>
