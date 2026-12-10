@@ -38,6 +38,7 @@ const KOREAN = {
   gluteal: '둔근',
   adductors: '내전근',
   calves: '종아리',
+  tibialis: '정강이',
 };
 const koreanName = (slug) => KOREAN[slug] ?? slug;
 

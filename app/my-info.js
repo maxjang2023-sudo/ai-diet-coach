@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { router } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
 import FormSection from '../components/form-section';
@@ -11,6 +13,7 @@ import SaveStatus from '../components/save-status';
 import { colors } from '../constants/theme';
 import { useAuth } from '../lib/auth';
 import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
+import { countHave, TOTAL_EQUIPMENT } from '../lib/gym-equipment';
 import { isValidInterval, lastPassedInjectionDate, withPastPeriod } from '../lib/injection-schedule';
 import { targetsForProfile } from '../lib/nutrition-targets';
 import { toNumber } from '../lib/number-input';
@@ -48,6 +51,8 @@ import { useAutoSave, useSaveBeforeLeave } from '../lib/use-auto-save';
 //     - 마지막 맞은 날·주기·지난 주기는 한 번에 저장 (lib/storage 의 saveProfile). 지난 주기는 지우지 않는다
 //   물 섭취량 안내: 켜기/끄기 누르는 순간 저장. 저장되면 물 알림만 다시 예약 (끄면 취소)
 //   범위를 벗어나거나 빈 칸은 저장하지 않고 칸 아래에 안내 (그 칸만 빼고 나머지는 저장)
+//   내 헬스장 기구 (22일차): 운동 장소가 헬스장일 때만 장소 아래에 줄 → 누르면 app/gym-equipment.js
+//     (그 화면이 따로 저장. 이 화면의 자동 저장과 상관없음)
 //   알림 설정은 이 기기에 바로 저장하고 알림을 바로 다시 예약 (components/notification-settings)
 // 처음 가입 때 온보딩 화면은 지금처럼 "완료" 버튼 (이 화면과 상관없음)
 
@@ -364,6 +369,19 @@ export default function MyInfoScreen() {
             ) : (
               <ProfileField fieldKey={s.key} form={form} onChange={update} />
             )}
+            {s.key === 'workoutPlace' && form.workoutPlace === '헬스장' ? (
+              <Pressable
+                onPress={() => router.push('/gym-equipment')}
+                style={({ pressed }) => [styles.linkRow, pressed && styles.linkRowPressed]}
+                accessibilityRole="button"
+                accessibilityLabel={`내 헬스장 기구, 전체 ${TOTAL_EQUIPMENT}개 중 ${countHave(profile?.gymMissingEquipment)}개 있음`}
+              >
+                <Text style={styles.linkText}>
+                  내 헬스장 기구 · 전체 {TOTAL_EQUIPMENT}개 중 {countHave(profile?.gymMissingEquipment)}개 있음
+                </Text>
+                <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subText} />
+              </Pressable>
+            ) : null}
             {fieldErrors[s.key] ? (
               <Text style={styles.fieldError} accessibilityRole="alert">
                 {fieldErrors[s.key]}
@@ -405,6 +423,19 @@ const styles = StyleSheet.create({
   error: { marginBottom: 12, fontSize: 16, lineHeight: 22, fontWeight: '600', color: '#C62828', textAlign: 'center' },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
   switchLabel: { fontSize: 18, fontWeight: '600', color: colors.text },
+  linkRow: {
+    marginTop: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 48,
+    paddingHorizontal: 14,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.card,
+  },
+  linkRowPressed: { backgroundColor: colors.primaryLight },
+  linkText: { flex: 1, fontSize: 16, fontWeight: '600', color: colors.text },
   fieldError: { marginTop: 6, fontSize: 14, lineHeight: 20, color: '#C62828' },
   notificationBox: { marginTop: 20 },
   logoutBox: { marginTop: 28 },

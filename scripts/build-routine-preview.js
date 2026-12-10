@@ -15,7 +15,7 @@ const OUT = path.join(ROOT, 'docs/routine-preview.md');
 // 앱 코드(JSON import · 확장자 없는 import)를 Node 에서 불러올 수 있게 임시 폴더에 .mjs 로 복사
 function loadLibs() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'routine-preview-'));
-  for (const name of ['exercise-dictionary', 'routine-builder', 'workout-recommend']) {
+  for (const name of ['equipment-search', 'exercise-dictionary', 'gym-equipment', 'routine-builder', 'workout-recommend']) {
     let src = fs.readFileSync(path.join(ROOT, 'lib', `${name}.js`), 'utf8');
     src = src.replace(/import (\w+) from '\.\.\/data\/([\w-]+\.json)';/g, (_, v, file) => {
       const p = path.join(ROOT, 'data', file).replace(/\\/g, '/');
