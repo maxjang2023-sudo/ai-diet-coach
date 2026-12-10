@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
 import FormSection from '../components/form-section';
@@ -11,7 +11,11 @@ import SaveStatus from '../components/save-status';
 import { colors } from '../constants/theme';
 import { useAuth } from '../lib/auth';
 import { targetsForProfile } from '../lib/nutrition-targets';
-import { rescheduleInjectionReminders, rescheduleNotifications } from '../lib/notifications';
+import {
+  rescheduleInjectionReminders,
+  rescheduleNotifications,
+  rescheduleWaterReminders,
+} from '../lib/notifications';
 import { useProfile } from '../lib/profile';
 import {
   formToProfile,
@@ -31,6 +35,7 @@ import { useAutoSave, useSaveBeforeLeave } from '../lib/use-auto-save';
 //   선택 버튼(성별·활동량·모드·약·한식 비중·유제품·운동 설정·루틴 스타일)은 누르는 순간 저장
 //   글자·숫자 칸(닉네임·출생연도·키·체중·목표 체중·마지막 맞은 날·주기)은 입력 멈추고 1초 뒤 저장
 //   주사 주기 (21일차): GLP-1 모드일 때만 보임. 저장되면 주사 알림만 다시 예약
+//   물 섭취량 안내: 켜기/끄기 누르는 순간 저장. 저장되면 물 알림만 다시 예약 (끄면 취소)
 //   범위를 벗어나거나 빈 칸은 저장하지 않고 칸 아래에 안내 (그 칸만 빼고 나머지는 저장)
 //   알림 설정은 이 기기에 바로 저장하고 알림을 바로 다시 예약 (components/notification-settings)
 // 처음 가입 때 온보딩 화면은 지금처럼 "완료" 버튼 (이 화면과 상관없음)
@@ -45,6 +50,11 @@ const SECTIONS = [
   { key: 'activityLevel', title: '활동량' },
   { key: 'mode', title: '관리 방식 (모드)', hint: '모드를 바꿔도 예전에 저장한 기록은 지워지지 않아요.' },
   { key: 'injection', title: '주사 주기', hint: '의료진과 정한 주기를 입력하세요', glp1Only: true },
+  {
+    key: 'waterGuide',
+    title: '물 섭취량 안내',
+    hint: '심장·신장 질환 등으로 수분 제한을 안내받았다면 끄고 의료진이 정한 양을 따르세요.',
+  },
   { key: 'koreanPref', title: '한식 비중', hint: '식단 추천에서 한식을 얼마나 자주 보여 줄지 정해요. (간식은 상관없음)' },
   { key: 'dairyPref', title: '유제품', hint: '우유 빼기면 우유 대신 무가당 두유로 추천해요. 유제품 모두 빼기면 요거트·치즈·유청 단백질도 빼요.' },
   { key: 'workoutPlace', title: '운동 장소', hint: '운동 탭의 추천 루틴에 쓰여요.' },
@@ -76,6 +86,7 @@ const FIELD_LABELS = {
   routineStyle: '루틴 스타일',
   injectionBaseDate: '마지막 맞은 날',
   injectionIntervalDays: '주사 주기',
+  waterGuide: '물 섭취량 안내',
 };
 
 // 칸마다 문제 확인 → { 칸 key: 안내 문구 } (약 이름·시작일 문제는 'mode' 칸 아래에)
@@ -167,6 +178,8 @@ export default function MyInfoScreen() {
     // 모드·주사 주기가 바뀌었을 수 있으니 주사 알림만 방금 저장한 값으로 다시 예약
     // (화면을 나가는 중에 저장이 끝나도 여기까지 실행됨: lib/use-auto-save 가 나가기 전·닫힐 때 남은 변경을 보냄)
     rescheduleInjectionReminders(saved).catch(() => {});
+    // 물 섭취량 안내를 켜고 껐을 수 있으니 물 알림만 방금 저장한 값으로 다시 예약 (끄면 물 알림 취소)
+    rescheduleWaterReminders(saved).catch(() => {});
     return Object.keys(errors).length ? { skipped: '안내가 있는 칸은 저장되지 않았어요' } : null;
   }
   const autoSave = useAutoSave(persist, { delay: 1000 });
@@ -236,6 +249,17 @@ export default function MyInfoScreen() {
                 intervalDays={form.injectionIntervalDays}
                 onChange={update}
               />
+            ) : s.key === 'waterGuide' ? (
+              <View style={styles.switchRow}>
+                <Text style={styles.switchLabel}>{form.waterGuide !== false ? '켜짐' : '꺼짐'}</Text>
+                <Switch
+                  value={form.waterGuide !== false}
+                  onValueChange={(v) => update({ waterGuide: v })}
+                  trackColor={{ false: colors.border, true: colors.primary }}
+                  thumbColor="#fff"
+                  accessibilityLabel="물 섭취량 안내"
+                />
+              </View>
             ) : (
               <ProfileField fieldKey={s.key} form={form} onChange={update} />
             )}
@@ -278,6 +302,8 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { padding: 16, paddingBottom: 48, backgroundColor: colors.background, flexGrow: 1 },
   error: { marginBottom: 12, fontSize: 16, lineHeight: 22, fontWeight: '600', color: '#C62828', textAlign: 'center' },
+  switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
+  switchLabel: { fontSize: 18, fontWeight: '600', color: colors.text },
   fieldError: { marginTop: 6, fontSize: 14, lineHeight: 20, color: '#C62828' },
   notificationBox: { marginTop: 20 },
   logoutBox: { marginTop: 28 },

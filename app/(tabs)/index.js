@@ -14,18 +14,20 @@ import { useHeaderHeight } from 'expo-router/react-navigation';
 import CoachCard from '../../components/coach-card';
 import DateNav from '../../components/date-nav';
 import FormSection from '../../components/form-section';
+import ProgressBar from '../../components/progress-bar';
 import ScoreButtons from '../../components/score-buttons';
 import TodayTargetCard from '../../components/today-target-card';
 import { colors } from '../../constants/theme';
 import { formatDayWithWeekday, isDateKey, todayKey } from '../../lib/date';
 import { isInjectionDay } from '../../lib/injection-schedule';
 import { mealTotals } from '../../lib/meal-plan';
-import { requestReschedule } from '../../lib/notifications';
+import { requestReschedule, rescheduleWaterReminders } from '../../lib/notifications';
 import { formatNumber } from '../../lib/number-input';
 import { useProfile } from '../../lib/profile';
 import { useSelectedDate } from '../../lib/selected-date';
-import { loadDailyRecord, loadMeals, saveDailyRecord } from '../../lib/storage';
+import { loadDailyRecord, loadMeals, saveDailyRecord, saveDailyWater } from '../../lib/storage';
 import { useNutritionTargets } from '../../lib/use-nutrition-targets';
+import { waterGoalForTargets } from '../../lib/water-goal';
 
 // "오늘 기록" 탭: 매일 기록 입력 화면 (엑셀 기록표와 같은 항목, 같은 순서)
 
@@ -40,7 +42,20 @@ const SIDE_EFFECTS = [
 
 const ONE_TO_TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const ZERO_TO_THREE = [0, 1, 2, 3];
-const WATER_STEP = 0.25;
+// 물 버튼 (누르면 바로 저장). 직접 입력은 입력을 멈추고 잠깐 뒤 저장
+const WATER_BUTTONS = [
+  { ml: -200, label: '−200ml', a11y: '물 200밀리리터 빼기' },
+  { ml: 200, label: '+200ml', a11y: '물 200밀리리터 더하기' },
+  { ml: 500, label: '+500ml', a11y: '물 500밀리리터 더하기' },
+];
+const WATER_TYPE_DELAY = 800;
+const WATER_NOTE = '체중과 식사량으로 계산한 참고값이에요. 한 번에 몰아 마시지 말고 나눠 드세요.';
+
+// 1.2 → "1.2", 1.45 → "1.45", 0 → "0.0"
+function formatLiters(liters) {
+  const cents = Math.round((liters ?? 0) * 100);
+  return cents % 10 === 0 ? (cents / 100).toFixed(1) : (cents / 100).toFixed(2);
+}
 
 const SAFETY_MESSAGE =
   '심한 복통이 계속되거나, 구토로 물도 못 마시거나, 눈·피부가 노래지거나, 두드러기·호흡곤란이 있으면 기록보다 먼저 병원에 연락하세요.';
@@ -101,7 +116,7 @@ function formToRecord(form) {
     weightKg: weight === null ? null : Math.round(weight * 10) / 10,
     appetite: form.appetite,
     sideEffects: form.sideEffects,
-    waterL: toNumber(form.water),
+    // 물(waterL)은 보내지 않는다 → 물 칸에서 따로 바로 저장한다 (saveDailyWater). 저장 버튼이 물 값을 덮어쓰지 않게
     // 단백질(proteinG)은 보내지 않는다 → DB 의 예전 protein_g 값이 그대로 남는다 (lib/storage.js)
     sleepHours: toNumber(form.sleep),
     // 컨디션(condition)은 이제 입력받지 않아 보내지 않는다 → DB 의 예전 condition_score 값이 그대로 남는다 (lib/storage.js)
@@ -159,6 +174,111 @@ export default function TodayScreen() {
   const proteinSource = hasMeals ? '식사 기록 합계' : oldProtein !== null ? '예전에 직접 입력한 값' : null;
   const proteinGoal = targets?.protein?.targetG ?? null;
 
+  // ───── 물 (따로 바로 저장) ─────
+  // 물 섭취량 안내가 켜져 있으면 최소량(ml)·진행 막대를 보여 준다. 끄면 물 기록만.
+  const waterGuideOn = profile?.waterGuide !== false;
+  const waterGoalMl = waterGuideOn ? waterGoalForTargets(targets) : null;
+  const waterRef = useRef(null); // 지금 날짜의 물(L). 버튼을 빠르게 여러 번 눌러도 여기에 바로 더한다
+  const unsavedWaterRef = useRef(new Map()); // 아직 저장이 끝나지 않은 물 { 날짜: L } (날짜를 오가도 이 값을 보여 줌)
+  const waterQueueRef = useRef(new Set()); // 저장 보낼 날짜들 (날짜마다 가장 마지막 값만 보냄)
+  const waterRunningRef = useRef(false);
+  const waterTimerRef = useRef(null); // 직접 입력: { date, id }
+  const [waterReady, setWaterReady] = useState(false); // 그날 물 값을 불러왔는지 (모르는 값을 덮어쓰지 않게)
+  const [waterStatus, setWaterStatus] = useState(null); // { date, state: 'saving' | 'saved' | 'error' }
+
+  // 저장할 날짜들을 하나씩 차례대로 보낸다 (순서가 꼬이지 않게)
+  async function runWaterQueue() {
+    if (waterRunningRef.current) return;
+    waterRunningRef.current = true;
+    try {
+      while (waterQueueRef.current.size) {
+        const date = waterQueueRef.current.values().next().value;
+        waterQueueRef.current.delete(date);
+        if (!unsavedWaterRef.current.has(date)) continue;
+        const liters = unsavedWaterRef.current.get(date);
+        setWaterStatus({ date, state: 'saving' });
+        try {
+          await saveDailyWater(date, liters);
+          // 보내는 동안 또 누르지 않았으면 저장 끝
+          if (unsavedWaterRef.current.get(date) === liters && !waterQueueRef.current.has(date)) {
+            unsavedWaterRef.current.delete(date);
+            setWaterStatus({ date, state: 'saved' });
+          }
+          // 오늘 물이 바뀌었을 때만 물 알림을 다시 예약 (지난 날짜를 고칠 때는 그대로)
+          if (date === todayKey()) rescheduleWaterReminders().catch(() => {});
+        } catch {
+          // 값은 unsavedWaterRef 에 남겨 둔다 → 다시 누르거나 "다시 저장"을 누르면 마지막 값으로 다시 보냄
+          if (!waterQueueRef.current.has(date)) {
+            setWaterStatus({ date, state: 'error' });
+            if (formDateRef.current !== date) {
+              setNotice({
+                text: `${formatDayWithWeekday(date)} 물 기록을 저장하지 못했어요. 그 날짜로 가서 다시 저장해 주세요.`,
+                error: true,
+              });
+            }
+          }
+        }
+      }
+    } finally {
+      waterRunningRef.current = false;
+    }
+  }
+
+  function queueWater(date, liters) {
+    unsavedWaterRef.current.set(date, liters);
+    waterQueueRef.current.add(date);
+    runWaterQueue();
+  }
+
+  // 직접 입력하다가 아직 안 보낸 값이 있으면 지금 보낸다 (날짜를 바꿀 때·화면이 닫힐 때)
+  function flushTypedWater() {
+    const t = waterTimerRef.current;
+    if (!t) return;
+    clearTimeout(t.id);
+    waterTimerRef.current = null;
+    queueWater(t.date, t.liters);
+  }
+
+  // 지금 날짜의 물을 바꾸고 화면에도 바로 보여 준다
+  function setWaterValue(liters, text = liters === null ? '' : String(liters)) {
+    waterRef.current = liters;
+    setForm((prev) => ({ ...prev, water: text }));
+  }
+
+  function addWater(ml) {
+    if (!waterReady) return;
+    const date = dateKey;
+    if (waterTimerRef.current) {
+      // 입력하던 값에 이어서 더하므로, 입력 예약은 버튼 저장으로 합친다
+      clearTimeout(waterTimerRef.current.id);
+      waterTimerRef.current = null;
+    }
+    const next = Math.max(0, Math.round((waterRef.current ?? 0) * 1000 + ml) / 1000); // 0 아래로는 안 내려감
+    setWaterValue(next);
+    queueWater(date, next);
+  }
+
+  function typeWater(t) {
+    const text = cleanNumber(t, 2);
+    const liters = toNumber(text);
+    setWaterValue(liters, text);
+    const date = dateKey;
+    if (waterTimerRef.current) clearTimeout(waterTimerRef.current.id);
+    const id = setTimeout(() => {
+      waterTimerRef.current = null;
+      queueWater(date, liters);
+    }, WATER_TYPE_DELAY);
+    waterTimerRef.current = { date, liters, id };
+  }
+
+  function retryWater() {
+    for (const date of unsavedWaterRef.current.keys()) waterQueueRef.current.add(date);
+    runWaterQueue();
+  }
+
+  // 화면이 닫힐 때 입력하던 물 저장
+  useEffect(() => () => flushTypedWater(), []);
+
   // 리포트 탭에서 기록 줄을 누르면 { date, t } 를 받아 그 날짜를 연다.
   // (t는 누를 때마다 바뀌는 값 → 같은 날짜를 다시 눌러도 다시 열림)
   const { date: requestedDate, t: requestNonce } = useLocalSearchParams();
@@ -189,6 +309,7 @@ export default function TodayScreen() {
 
   // 날짜가 바뀔 때마다 그날 기록을 불러온다.
   useEffect(() => {
+    flushTypedWater(); // 입력하던 물은 원래 날짜에 저장
     // 저장 안 한 입력이 있으면 원래 날짜에 저장한다
     const prevDate = formDateRef.current;
     if (prevDate && prevDate !== dateKey && dirtyRef.current) {
@@ -211,6 +332,14 @@ export default function TodayScreen() {
 
     // 저장하지 못했던 입력이 있는 날짜면 그 입력을 다시 보여 준다
     const draft = draftsRef.current[dateKey];
+    // 물: 그날 값을 불러오기 전에는 버튼·입력을 잠근다
+    setWaterReady(false);
+    waterRef.current = null;
+    // 아직 저장이 끝나지 않은 물이 있으면 그 값, 아니면 저장된 값
+    const waterOf = (date, record) =>
+      unsavedWaterRef.current.has(date) ? unsavedWaterRef.current.get(date) : record?.waterL ?? null;
+
+    let active = true; // 빠르게 날짜를 넘길 때, 늦게 도착한 예전 날짜 결과는 무시하기 위함
     if (draft) {
       delete draftsRef.current[dateKey];
       setForm(draft);
@@ -218,10 +347,19 @@ export default function TodayScreen() {
       // loadedRef 는 false 그대로: 또 다른 날짜로 가면 자동 저장하지 않고 다시 남겨 둔다
       setStatus('idle');
       setNotice({ text: '저장하지 못했던 입력이 남아 있어요. 저장을 눌러 주세요.', error: true });
-      return undefined;
+      // 물은 따로 바로 저장되므로 물만 불러온다 (다른 칸은 남겨 둔 입력 그대로)
+      loadDailyRecord(dateKey)
+        .then((record) => {
+          if (!active) return;
+          setWaterValue(waterOf(dateKey, record));
+          setWaterReady(true);
+        })
+        .catch(() => {});
+      return () => {
+        active = false;
+      };
     }
 
-    let active = true; // 빠르게 날짜를 넘길 때, 늦게 도착한 예전 날짜 결과는 무시하기 위함
     setForm(EMPTY_FORM);
     setStatus('loading');
     loadDailyRecord(dateKey)
@@ -229,7 +367,10 @@ export default function TodayScreen() {
         if (!active) return;
         loadedRef.current = true;
         dirtyRef.current = false; // 불러온 기록으로 입력칸을 새로 채움
-        setForm(record ? recordToForm(record) : EMPTY_FORM);
+        const water = waterOf(dateKey, record);
+        waterRef.current = water;
+        setForm({ ...(record ? recordToForm(record) : EMPTY_FORM), water: toText(water) });
+        setWaterReady(true);
         setStatus(record ? 'loaded' : 'idle');
       })
       .catch(() => {
@@ -253,12 +394,6 @@ export default function TodayScreen() {
     editCountRef.current += 1;
     setForm((prev) => ({ ...prev, sideEffects: { ...prev.sideEffects, [key]: value } }));
     setStatus((prev) => (prev === 'loading' || prev === 'saving' ? prev : 'idle'));
-  }
-
-  function changeWater(direction) {
-    const current = toNumber(form.water) ?? 0;
-    const next = Math.max(0, Math.round((current + direction * WATER_STEP) * 100) / 100);
-    update({ water: String(next) });
   }
 
   async function handleSave() {
@@ -414,32 +549,58 @@ export default function TodayScreen() {
         ) : null}
 
         {/* 5. 물 */}
-        <FormSection title="물 (L)" hint="− / + 버튼은 0.25L씩">
+        {/* 물: 버튼을 누르거나 입력하면 바로 자동 저장 (그날 물 칸만. 저장 버튼과 상관없음) */}
+        <FormSection title="물 (L)" hint="누르거나 입력하면 바로 저장돼요">
+          {waterGoalMl !== null ? (
+            <View style={styles.waterGoal}>
+              <Text style={styles.waterGoalText}>
+                {formatLiters(toNumber(form.water))} / 최소 {(waterGoalMl / 1000).toFixed(1)}L
+              </Text>
+              <ProgressBar value={toNumber(form.water) ?? 0} max={waterGoalMl / 1000} />
+            </View>
+          ) : null}
           <View style={styles.inputRow}>
-            <Pressable
-              onPress={() => changeWater(-1)}
-              style={styles.stepButton}
-              accessibilityLabel="물 0.25리터 빼기"
-            >
-              <Text style={styles.stepText}>−</Text>
-            </Pressable>
             <TextInput
-              style={[styles.input, styles.flex, styles.centerText]}
+              style={[styles.input, styles.flex, styles.centerText, !waterReady && styles.inputDisabled]}
               value={form.water}
-              onChangeText={(t) => update({ water: cleanNumber(t, 2) })}
+              onChangeText={typeWater}
+              onBlur={flushTypedWater}
+              editable={waterReady}
               keyboardType="decimal-pad"
               placeholder="0"
               placeholderTextColor={colors.subText}
+              accessibilityLabel="물 리터"
             />
-            <Pressable
-              onPress={() => changeWater(1)}
-              style={styles.stepButton}
-              accessibilityLabel="물 0.25리터 더하기"
-            >
-              <Text style={styles.stepText}>+</Text>
-            </Pressable>
             <Text style={styles.unit}>L</Text>
           </View>
+          <View style={styles.waterButtons}>
+            {WATER_BUTTONS.map((b) => (
+              <Pressable
+                key={b.ml}
+                onPress={() => addWater(b.ml)}
+                disabled={!waterReady}
+                style={({ pressed }) => [
+                  styles.waterButton,
+                  pressed && styles.saveButtonPressed,
+                  !waterReady && styles.saveButtonDisabled,
+                ]}
+                accessibilityRole="button"
+                accessibilityLabel={b.a11y}
+              >
+                <Text style={styles.waterButtonText}>{b.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+          {waterStatus?.date === dateKey && waterStatus.state === 'error' ? (
+            <Pressable onPress={retryWater} accessibilityRole="button">
+              <Text style={[styles.waterStatus, styles.statusError]}>
+                물 기록을 저장하지 못했어요. 눌러서 다시 저장
+              </Text>
+            </Pressable>
+          ) : waterStatus?.date === dateKey ? (
+            <Text style={styles.waterStatus}>{waterStatus.state === 'saving' ? '저장 중…' : '저장됨 ✓'}</Text>
+          ) : null}
+          {waterGoalMl !== null ? <Text style={styles.waterNote}>{WATER_NOTE}</Text> : null}
         </FormSection>
 
         {/* 6. 단백질 (입력칸 없음: 식사 기록에서 자동 합산) */}
@@ -536,15 +697,21 @@ const styles = StyleSheet.create({
   mealHint: { marginTop: 8, fontSize: 14, color: colors.subText },
   proteinValue: { fontSize: 20, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
 
-  stepButton: {
-    width: 52,
+  inputDisabled: { opacity: 0.5 },
+  waterGoal: { marginBottom: 12, gap: 8 },
+  waterGoalText: { fontSize: 20, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
+  waterButtons: { marginTop: 10, flexDirection: 'row', gap: 8 },
+  waterButton: {
+    flex: 1,
     height: 52,
     borderRadius: 10,
     backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  stepText: { fontSize: 26, fontWeight: '600', color: colors.primary },
+  waterButtonText: { fontSize: 18, fontWeight: '700', color: colors.primary },
+  waterStatus: { marginTop: 8, fontSize: 14, color: colors.subText },
+  waterNote: { marginTop: 8, fontSize: 13, lineHeight: 19, color: colors.subText },
 
   sideRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
   sideLabel: { width: 76, fontSize: 17, fontWeight: '600', color: colors.text },

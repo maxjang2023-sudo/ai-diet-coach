@@ -13,6 +13,7 @@ import {
   getPermissionStatus,
   rescheduleInjectionReminders,
   rescheduleNotifications,
+  rescheduleWaterReminders,
   sendTestNotification,
 } from '../lib/notifications';
 import { useProfile } from '../lib/profile';
@@ -27,6 +28,8 @@ const ITEMS = [
   { key: 'weekly', title: '주간 리포트', desc: '매주 월요일, 지난주 체중 평균 변화', dayLabel: '매주 월요일' },
   // GLP-1 모드일 때만 보임. 예정일은 위 "주사 주기"(마지막 맞은 날 + 주기)로 계산
   { key: 'injection', title: '주사 예정일', desc: '예정일에 "오늘은 주사 맞는 날이에요"', dayLabel: '예정일', glp1Only: true },
+  // 내 정보의 "물 섭취량 안내"가 켜져 있을 때만 보임. 오늘 최소량을 채운 날은 그날만 안 옴
+  { key: 'water', title: '물 한 잔', desc: '하루 1번 "물 한 잔 마실 시간이에요"', dayLabel: '매일', waterOnly: true },
 ];
 
 const MINUTE_STEP = 10;
@@ -45,6 +48,7 @@ export default function NotificationSettings({ onSaveStatus }) {
   const [testing, setTesting] = useState(null); // 예약 중인 테스트: 'morning' | 'weekly' | null
   const { profile } = useProfile();
   const isGlp1 = profile?.mode === 'GLP-1';
+  const waterGuideOn = profile?.waterGuide !== false;
 
   useEffect(() => {
     let active = true;
@@ -75,6 +79,7 @@ export default function NotificationSettings({ onSaveStatus }) {
       await saveNotificationSettings(next);
       // 바뀐 켜기/끄기·시간으로 바로 다시 예약
       if (key === 'injection') rescheduleInjectionReminders().catch(() => {});
+      else if (key === 'water') rescheduleWaterReminders().catch(() => {});
       else rescheduleNotifications().catch(() => {});
       onSaveStatus?.('saved');
     } catch {
@@ -118,7 +123,7 @@ export default function NotificationSettings({ onSaveStatus }) {
 
   return (
     <View>
-      {ITEMS.filter((item) => !item.glp1Only || isGlp1).map((item) => {
+      {ITEMS.filter((item) => (!item.glp1Only || isGlp1) && (!item.waterOnly || waterGuideOn)).map((item) => {
         const s = current[item.key];
         return (
           <View key={item.key} style={styles.item}>
