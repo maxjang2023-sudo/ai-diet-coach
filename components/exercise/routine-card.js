@@ -19,10 +19,11 @@ import {
 //   - 오늘 루틴 기록이 있으면: "오늘 루틴: 전신 A · 완료 3/16세트" + "이어서 하기"(운동 목록으로) + 다음 루틴은 내일부터
 //   - 없으면: 다음 루틴 이름 · 운동 개수(준비운동·유산소 빼고) · 예상 시간. 오늘 다른 운동 기록이 있으면 접혀 있다
 // props: todayHasLogs (오늘 운동 기록이 있는지), onOpen(루틴 이름) → 루틴 화면, onContinue() → 운동 목록으로 스크롤
+//        reloadKey: 바뀌면 다시 불러오기 (운동 탭에서 운동을 지웠을 때)
 
 export const ROUTINE_HISTORY_DAYS = 180; // 다음 루틴·지난번 기록을 찾을 기간
 
-export default function RoutineCard({ todayHasLogs, onOpen, onContinue }) {
+export default function RoutineCard({ todayHasLogs, onOpen, onContinue, reloadKey }) {
   const { profile } = useProfile();
   const [logs, setLogs] = useState(null);
   const [failed, setFailed] = useState(false);
@@ -43,7 +44,7 @@ export default function RoutineCard({ todayHasLogs, onOpen, onContinue }) {
       return () => {
         active = false;
       };
-    }, [])
+    }, [reloadKey])
   );
 
   if (failed) return null; // 운동 목록 쪽에서 이미 불러오기 오류를 보여 준다

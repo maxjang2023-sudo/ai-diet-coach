@@ -28,7 +28,7 @@ import { cancelRestTimerAlert, requestReschedule, scheduleRestTimerAlert } from 
 import { toNumber, toText } from '../lib/number-input';
 import { useProfile } from '../lib/profile';
 import { useAutoSave, useSaveBeforeLeave } from '../lib/use-auto-save';
-import { isTimedExerciseName, restSecondsFor, routineExerciseNames, settingsOf } from '../lib/workout-recommend';
+import { isTimedExerciseName, restSecondsFor, settingsOf } from '../lib/workout-recommend';
 import {
   deleteExerciseLog,
   loadExerciseLog,
@@ -260,9 +260,6 @@ export default function ExerciseFormScreen() {
   // ───── 휴식 타이머 ─────
   // 시간: 루틴 기록이면 그 루틴의 휴식 초, 아니면 주운동 90초 · 그 밖 60초 (lib/workout-recommend restSecondsFor)
   const workoutSettings = settingsOf(profile);
-  // 종목 이름 버튼: 루틴 기록이면 그날 그 루틴으로 만든 운동들 먼저(기록 순서), 그다음 예전에 입력한 종목
-  const routineNames = routineExerciseNames(form.memo, form.category, dayLogs);
-  const nameChoices = [...new Set([...routineNames, ...(names[form.category] ?? [])])];
 
   function startRest() {
     const sec = restSecondsFor({ name: form.name, memo: form.memo }, workoutSettings);
@@ -387,20 +384,13 @@ export default function ExerciseFormScreen() {
           <CategoryPicker value={form.category} onChange={changeCategory} />
         </FormSection>
 
-        <FormSection
-          title="종목"
-          hint={
-            routineNames.length
-              ? '루틴 운동이 먼저, 그다음 예전에 입력한 종목이에요'
-              : nameChoices.length
-                ? '예전에 입력한 종목을 눌러서 고를 수 있어요'
-                : null
-          }
-        >
+        <FormSection title="종목">
+          {/* 글자를 치는 동안에만 예전 종목·운동 사전에서 찾은 이름이 아래에 보인다 */}
           <ExerciseNameField
             value={form.name}
             onChange={(name) => update(isTimedExerciseName(name) ? { name, timed: true } : { name })}
-            suggestions={nameChoices}
+            previous={names[form.category] ?? []}
+            category={form.category}
             placeholder={form.category === STRENGTH ? '예: 스쿼트' : '예: 러닝'}
           />
         </FormSection>

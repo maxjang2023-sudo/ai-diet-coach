@@ -1,5 +1,5 @@
-import { useCallback, useRef, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
 
 import DateNav from '../../components/date-nav';
@@ -10,10 +10,12 @@ import { colors } from '../../constants/theme';
 import { addDays, formatMonthDay, startOfWeek, todayKey } from '../../lib/date';
 import { summarizeExerciseDay, summarizeExerciseWeek } from '../../lib/exercise-stats';
 import { useSelectedDate } from '../../lib/selected-date';
-import { loadExerciseLogs, setExerciseCompleted } from '../../lib/storage';
+import { requestReschedule } from '../../lib/notifications';
+import { deleteExerciseLogs, loadExerciseLogs, setExerciseCompleted } from '../../lib/storage';
 
 // "운동" 탭: 날짜 이동 → (오늘이면) 오늘의 추천 루틴 카드 → 그날 요약 → 그날 운동 목록 → + 운동 추가
 // 탭에 들어올 때마다(추가/수정 창을 닫고 돌아올 때 포함) 새로 불러온다.
+// "선택": 운동을 여러 개 골라 한 번에 삭제. 날짜를 바꾸거나 다른 탭에 가면 선택이 풀린다.
 
 export default function ExerciseScreen() {
   const { dateKey, setDateKey } = useSelectedDate(); // 오늘 기록 · 식사 탭과 같은 날짜
@@ -23,6 +25,28 @@ export default function ExerciseScreen() {
   const [toggleError, setToggleError] = useState('');
   const scrollRef = useRef(null);
   const listY = useRef(0); // 운동 목록 제목의 위치 ("이어서 하기"로 스크롤)
+  const [selecting, setSelecting] = useState(false); // "선택" 중인지
+  const [selectedIds, setSelectedIds] = useState(() => new Set());
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState('');
+
+  function stopSelecting() {
+    setSelecting(false);
+    setSelectedIds(new Set());
+    setDeleteError('');
+  }
+
+  // 날짜를 바꾸면 선택 풀기
+  useEffect(() => {
+    stopSelecting();
+  }, [dateKey]);
+
+  // 다른 탭(또는 창)으로 가면 선택 풀기
+  useFocusEffect(
+    useCallback(() => {
+      return () => stopSelecting();
+    }, [])
+  );
 
   useFocusEffect(
     useCallback(() => {
@@ -68,6 +92,56 @@ export default function ExerciseScreen() {
     }
   }
 
+  // ───── 선택 · 한 번에 삭제 ─────
+  const selectedEntries = dayEntries.filter((e) => selectedIds.has(e.id));
+  const allSelected = dayEntries.length > 0 && selectedEntries.length === dayEntries.length;
+
+  function toggleSelect(entry) {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(entry.id)) next.delete(entry.id);
+      else next.add(entry.id);
+      return next;
+    });
+  }
+
+  function toggleSelectAll() {
+    setSelectedIds(allSelected ? new Set() : new Set(dayEntries.map((e) => e.id)));
+  }
+
+  function confirmDelete() {
+    const targets = selectedEntries;
+    if (!targets.length || deleting) return;
+    const doneSets = targets.reduce((n, e) => n + (e.sets ?? []).filter((s) => s.completed).length, 0);
+    Alert.alert(
+      `운동 ${targets.length}개를 삭제할까요?`,
+      `세트 기록도 함께 지워져요.${doneSets ? `\n완료한 기록 ${doneSets}개 포함` : ''}`,
+      [
+        { text: '취소', style: 'cancel' },
+        { text: '삭제', style: 'destructive', onPress: () => deleteSelected(targets) },
+      ]
+    );
+  }
+
+  // 지금 보이는 날짜(dateKey)에서 고른 운동만 지운다. 실패하면 목록·선택은 그대로 두고 알려 준다
+  async function deleteSelected(targets) {
+    const ids = targets.map((e) => e.id);
+    setDeleting(true);
+    setDeleteError('');
+    try {
+      await deleteExerciseLogs(ids, dateKey);
+      // 화면에서 바로 빼고(요약도 바로 바뀜), 서버에서 다시 불러온다 (추천 루틴 카드 포함)
+      setWeekData((w) => (w ? { ...w, entries: w.entries.filter((e) => !ids.includes(e.id)) } : w));
+      stopSelecting();
+      setReloadKey((k) => k + 1);
+      requestReschedule(); // 저녁 알림 문구(운동 기록) 다시 예약
+    } catch (e) {
+      setDeleteError('삭제하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.');
+    } finally {
+      setDeleting(false);
+    }
+  }
+
   function scrollToList() {
     scrollRef.current?.scrollTo({ y: Math.max(0, listY.current - 8), animated: true });
   }
@@ -90,7 +164,12 @@ export default function ExerciseScreen() {
 
       {/* 오늘의 추천 루틴: 오늘 날짜일 때만. 오늘 운동 기록이 있으면 접혀 있다 */}
       {dateKey === todayKey() && ready ? (
-        <RoutineCard todayHasLogs={dayEntries.length > 0} onOpen={openRoutine} onContinue={scrollToList} />
+        <RoutineCard
+          todayHasLogs={dayEntries.length > 0}
+          onOpen={openRoutine}
+          onContinue={scrollToList}
+          reloadKey={reloadKey}
+        />
       ) : null}
 
       {loadError ? (
@@ -99,25 +178,71 @@ export default function ExerciseScreen() {
         <ExerciseDaySummary day={day} week={week} weekLabel={weekLabel} />
       )}
 
-      <Text style={styles.sectionTitle} onLayout={(e) => (listY.current = e.nativeEvent.layout.y)}>운동 목록{ready ? ` (${dayEntries.length})` : ''}</Text>
+      <View style={styles.listHeader} onLayout={(e) => (listY.current = e.nativeEvent.layout.y)}>
+        <Text style={styles.sectionTitle}>
+          {selecting ? `${selectedEntries.length}개 선택` : `운동 목록${ready ? ` (${dayEntries.length})` : ''}`}
+        </Text>
+        {selecting ? (
+          <View style={styles.headerButtons}>
+            <Pressable onPress={toggleSelectAll} disabled={deleting} hitSlop={8} accessibilityRole="button">
+              <Text style={styles.headerButton}>{allSelected ? '전체 해제' : '전체 선택'}</Text>
+            </Pressable>
+            <Pressable onPress={stopSelecting} disabled={deleting} hitSlop={8} accessibilityRole="button">
+              <Text style={styles.headerButton}>취소</Text>
+            </Pressable>
+          </View>
+        ) : ready && dayEntries.length > 0 ? (
+          <Pressable onPress={() => setSelecting(true)} hitSlop={8} accessibilityRole="button">
+            <Text style={styles.headerButton}>선택</Text>
+          </Pressable>
+        ) : null}
+      </View>
       <View style={styles.list}>
         {ready && dayEntries.length === 0 ? (
           <Text style={styles.empty}>이 날은 운동 기록이 없어요.</Text>
         ) : null}
         {dayEntries.map((entry) => (
-          <ExerciseRow key={String(entry.id)} entry={entry} onPress={openEdit} onToggleCompleted={toggleCompleted} />
+          <ExerciseRow
+            key={String(entry.id)}
+            entry={entry}
+            onPress={selecting ? toggleSelect : openEdit}
+            onToggleCompleted={toggleCompleted}
+            selecting={selecting}
+            selected={selectedIds.has(entry.id)}
+          />
         ))}
       </View>
 
       {toggleError ? <Text style={styles.error}>{toggleError}</Text> : null}
+      {deleteError ? (
+        <Text style={styles.error} accessibilityRole="alert">
+          {deleteError}
+        </Text>
+      ) : null}
 
-      <Pressable
-        onPress={openNew}
-        style={({ pressed }) => [styles.addButton, pressed && styles.addPressed]}
-        accessibilityRole="button"
-      >
-        <Text style={styles.addText}>+ 운동 추가</Text>
-      </Pressable>
+      {selecting ? (
+        <Pressable
+          onPress={confirmDelete}
+          disabled={selectedEntries.length === 0 || deleting}
+          style={({ pressed }) => [
+            styles.deleteButton,
+            pressed && styles.addPressed,
+            (selectedEntries.length === 0 || deleting) && styles.disabled,
+          ]}
+          accessibilityRole="button"
+          accessibilityState={{ disabled: selectedEntries.length === 0 || deleting }}
+        >
+          <Text style={styles.addText}>{deleting ? '삭제 중…' : `${selectedEntries.length}개 삭제`}</Text>
+        </Pressable>
+      ) : (
+        <Pressable
+          onPress={openNew}
+          style={({ pressed }) => [styles.addButton, pressed && styles.addPressed]}
+          accessibilityRole="button"
+        >
+          <Text style={styles.addText}>+ 운동 추가</Text>
+        </Pressable>
+      )}
     </ScrollView>
   );
 }
@@ -126,7 +251,10 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 40 },
   error: { marginBottom: 12, fontSize: 15, fontWeight: '600', color: '#C62828', textAlign: 'center' },
-  sectionTitle: { fontSize: 18, fontWeight: '700', color: colors.text, marginTop: 4, marginBottom: 8 },
+  listHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4, marginBottom: 8 },
+  sectionTitle: { fontSize: 18, fontWeight: '700', color: colors.text },
+  headerButtons: { flexDirection: 'row', gap: 18 },
+  headerButton: { fontSize: 16, fontWeight: '600', color: colors.primary },
   list: { borderRadius: 14, overflow: 'hidden', marginBottom: 16 },
   empty: { backgroundColor: colors.card, padding: 20, textAlign: 'center', fontSize: 16, color: colors.subText },
   addButton: {
@@ -137,5 +265,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   addPressed: { opacity: 0.85 },
+  deleteButton: {
+    height: 56,
+    borderRadius: 14,
+    backgroundColor: '#C62828',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  disabled: { opacity: 0.4 },
   addText: { fontSize: 19, fontWeight: '700', color: '#fff' },
 });
