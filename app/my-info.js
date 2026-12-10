@@ -20,7 +20,7 @@ import { useAutoSave, useSaveBeforeLeave } from '../lib/use-auto-save';
 // "내 정보" 화면: 리포트 탭 오른쪽 위 버튼으로 연다.
 // 프로필 수정 + 모드 변경 + 알림 설정 + 로그아웃.
 // 자동 저장 (19일차): 저장 버튼 없음. lib/use-auto-save.js
-//   선택 버튼(성별·활동량·모드·약·한식 비중·운동 설정·루틴 스타일)은 누르는 순간 저장
+//   선택 버튼(성별·활동량·모드·약·한식 비중·유제품·운동 설정·루틴 스타일)은 누르는 순간 저장
 //   글자·숫자 칸(닉네임·출생연도·키·체중·목표 체중·약 시작일)은 입력 멈추고 1초 뒤 저장
 //   범위를 벗어나거나 빈 칸은 저장하지 않고 칸 아래에 안내 (그 칸만 빼고 나머지는 저장)
 //   알림 설정은 이 기기에 바로 저장하고 알림을 바로 다시 예약 (components/notification-settings)
@@ -36,6 +36,7 @@ const SECTIONS = [
   { key: 'activityLevel', title: '활동량' },
   { key: 'mode', title: '관리 방식 (모드)', hint: '모드를 바꿔도 예전에 저장한 기록은 지워지지 않아요.' },
   { key: 'koreanPref', title: '한식 비중', hint: '식단 추천에서 한식을 얼마나 자주 보여 줄지 정해요. (간식은 상관없음)' },
+  { key: 'dairyPref', title: '유제품', hint: '우유 빼기면 우유 대신 무가당 두유로 추천해요. 유제품 모두 빼기면 요거트·치즈·유청 단백질도 빼요.' },
   { key: 'workoutPlace', title: '운동 장소', hint: '운동 탭의 추천 루틴에 쓰여요.' },
   { key: 'workoutLevel', title: '운동 레벨' },
   { key: 'workoutDays', title: '주 운동 횟수' },
@@ -48,6 +49,7 @@ const TEXT_KEYS = new Set(['nickname', 'birthYear', 'heightCm', 'startWeightKg',
 // 저장 못 한 설정 이름 (DB 에 칸이 아직 없을 때)
 const FIELD_LABELS = {
   koreanPref: '한식 비중',
+  dairyPref: '유제품',
   workoutPlace: '운동 장소',
   workoutLevel: '운동 레벨',
   workoutDays: '주 운동 횟수',

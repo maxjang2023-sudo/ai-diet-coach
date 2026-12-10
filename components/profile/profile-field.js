@@ -4,6 +4,7 @@ import { colors } from '../../constants/theme';
 import { cleanNumber } from '../../lib/number-input';
 import {
   ACTIVITY_OPTIONS,
+  DAIRY_PREF_OPTIONS,
   KOREAN_PREF_OPTIONS,
   MODE_OPTIONS,
   ROUTINE_STYLE_OPTIONS,
@@ -54,6 +55,16 @@ export default function ProfileField({ fieldKey, form, onChange, autoFocus = fal
         options={KOREAN_PREF_OPTIONS}
         value={form.koreanPref ?? '보통'}
         onChange={(v) => onChange({ koreanPref: v })}
+      />
+    );
+  }
+
+  if (fieldKey === 'dairyPref') {
+    return (
+      <ChoiceList
+        options={DAIRY_PREF_OPTIONS}
+        value={form.dairyPref ?? '우유 빼기'}
+        onChange={(v) => onChange({ dairyPref: v })}
       />
     );
   }

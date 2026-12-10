@@ -136,6 +136,18 @@ const LIQUID_RE = /국|찌개|탕|냉면|우유|두유|음료|주스|커피|아�
 const DRINK_RE = /우유|두유|커피|아메리카노|라떼|주스|음료|요구르트\(액상\)/;
 // 달걀 메뉴 (식단에 달걀 메뉴가 있으면 달걀 곁들임을 안 붙인다). 원본에 egg 를 직접 쓰면 그 값을 따른다.
 const EGG_RE = /달걀|계란|구운란|반숙란|메추리알|스크램블|에그/;
+// 유제품 (20일차): milk = 우유 (두유 아님) / other = 요거트·치즈·유청 단백질. 원본에 dairy 를 직접 쓰면 그 값.
+const MILK_RE = /우유/;
+const NOT_MILK_RE = /두유/;
+const OTHER_DAIRY_RE = /요거트|요구르트|치즈|유청|웨이|라떼/;
+function dairyOf(it) {
+  if (it.dairy === 'milk' || it.dairy === 'other') return it.dairy;
+  const q = it.query;
+  if (MILK_RE.test(q) && !NOT_MILK_RE.test(q)) return 'milk';
+  if (OTHER_DAIRY_RE.test(q)) return 'other';
+  return null;
+}
+const SIDE_ROLES = ['protein', 'carb', 'fat', 'veg']; // veg: 점심·저녁 식단에 채소가 없을 때 붙이는 채소 곁들임
 const isLiquid = (it) => (typeof it.liquid === 'boolean' ? it.liquid : LIQUID_RE.test(it.query));
 const isDrink = (it) => (typeof it.drink === 'boolean' ? it.drink : DRINK_RE.test(it.query));
 const isEgg = (it) => (typeof it.egg === 'boolean' ? it.egg : EGG_RE.test(it.query));
@@ -240,6 +252,7 @@ function checkSides(sides) {
     if (!s.name || !s.query || !(s.baseG > 0)) problems.push(`${s.id}: 이름·검색어·기본 양이 비어 있어요`);
     if (!(s.maxCount >= 1)) problems.push(`${s.id}: maxCount 가 이상해요`);
     if (!s.meals?.length || s.meals.some((m) => !MEAL_TYPES.includes(m))) problems.push(`${s.id}: 끼니가 이상해요`);
+    if (!SIDE_ROLES.includes(s.role)) problems.push(`${s.id}: role 은 ${SIDE_ROLES.join(' / ')} 중 하나`);
   }
   return problems;
 }
@@ -347,6 +360,17 @@ async function main() {
   const counts = Object.fromEntries(CATEGORIES.map((c) => [c, templates.filter((t) => t.category === c).length]));
   console.log(`식단 ${templates.length}개 · ` + CATEGORIES.map((c) => `${c} ${counts[c]}`).join(' · '));
 
+  // 우유 대신 쓸 음식 (무가당 두유): 우유가 든 식단 음식마다 swap 으로 붙인다
+  let swapFood = null;
+  if (source.dairySwap) {
+    const found = await findFood(source.dairySwap.query, true, null, true);
+    if (!found) {
+      console.log(`❌ 우유 대신 쓸 음식(${source.dairySwap.query})을 못 찾았어요.`);
+      process.exit(1);
+    }
+    swapFood = { query: source.dairySwap.query, displayName: source.dairySwap.displayName, food: found.food };
+  }
+
   const report = [];
   const tagRows = [];
   const out = [];
@@ -375,6 +399,9 @@ async function main() {
         portion: it.adjustable && it.serving ? { serving: true, g: it.baseG } : it.portion ?? null,
         drink: isDrink(it),
         egg: isEgg(it),
+        dairy: dairyOf(it),
+        // 우유 → 무가당 두유 (유제품 설정 '우유 빼기' 등). 양·양 안내는 우유 그대로
+        swap: dairyOf(it) === 'milk' && swapFood ? swapFood : null,
         ...roleOf(it, food),
         fixed: it.fixed === true,
         food,
@@ -388,7 +415,7 @@ async function main() {
     const korean = t.category === '한식' || (t.tags ?? []).includes('한식');
     const tagInfo = tagsFor(t, items, korean);
     tagRows.push([t.id, t.name, tagInfo.proteinRatio === null ? '—' : `${Math.round(tagInfo.proteinRatio * 100)}%`, tagInfo.carbRatio === null ? '—' : `${Math.round(tagInfo.carbRatio * 100)}%`, tagInfo.tags.join(' · ') || '(없음)', tagInfo.missing ? '⚠ 영양값 빈 음식 있음 → 고단백·저탄수 계산 안 함' : '']);
-    out.push({ id: t.id, name: t.name, category: t.category, mainType: t.mainType ?? null, tags: tagInfo.tags, meals: t.meals, items });
+    out.push({ id: t.id, name: t.name, category: t.category, mainType: t.mainType ?? null, sweet: t.sweet === true, tags: tagInfo.tags, meals: t.meals, items });
   }
 
   // 곁들임: 일반 음식 DB 에 없으면 가공식품도 허용
@@ -410,9 +437,11 @@ async function main() {
       meals: s.meals,
       portion: s.portion ?? null,
       displayName: displayNameOf(s),
-      role: s.role ?? 'other',
+      role: s.role,
+      savory: s.savory === true, // 두부·닭가슴살: 달콤한 식단에는 안 붙임
       drink: isDrink(s),
       egg: isEgg(s),
+      dairy: dairyOf(s),
       food: found.food,
     });
   }
@@ -468,6 +497,16 @@ async function main() {
   console.log(`표시 이름에 밑줄·괄호 남은 것: ${ugly.join(', ') || '없음'}`);
   const eggs = out.filter((t) => t.items.some((it) => it.egg)).map((t) => t.id);
   console.log(`달걀 메뉴가 있는 식단 (삶은달걀 곁들임 제외): ${eggs.join(', ')}`);
+  const dairyRows = out.flatMap((t) =>
+    t.items.filter((it) => it.dairy).map((it) => `${t.id} ${it.displayName}(${it.dairy === 'milk' ? '우유' : '유제품'})`)
+  );
+  console.log(`유제품 음식: ${dairyRows.join(', ')}`);
+  console.log(`곁들임 유제품: ${sides.filter((x) => x.dairy).map((x) => `${x.name}(${x.dairy})`).join(', ')}`);
+  if (swapFood) {
+    const p = swapFood.food.per100;
+    console.log(`우유 대신: ${swapFood.displayName} ← ${swapFood.food.name} (100ml당 ${p.kcal}kcal · 단백질 ${p.proteinG}g)`);
+  }
+  console.log(`달콤한 식단 (두부·닭가슴살 곁들임 제외): ${out.filter((t) => t.sweet).map((t) => t.id).join(', ')}`);
   // 단백질간식: 기본 양 기준 단백질 10g 이상인지
   const PROTEIN_SNACK_MIN = 10;
   const proteinRows = out
@@ -486,7 +525,7 @@ async function main() {
   console.log('태그별 개수: ' + TAG_ORDER.map((tag) => `${tag} ${out.filter((t) => t.tags.includes(tag)).length}`).join(' · '));
   // 음식 역할 표 (아침·점심·저녁 양 맞추기 기준)
   const ROLE_NAME = { protein: '단백질', carb: '탄수', veg: '채소', soup: '국', drink: '음료', dish: '한그릇', other: '기타' };
-  console.log('\n음식 역할 (단백질 = 먼저 늘림, 탄수 = 마지막에 늘림·먼저 줄임, 채소 = 세 번째로 늘림)');
+  console.log('\n음식 역할 (칼로리가 모자라면 탄단지 중 목표보다 가장 모자란 쪽을 늘림, 많으면 탄수부터 줄임)');
   for (const t of out) {
     const desc = t.items.map((it) => `${it.displayName}:${ROLE_NAME[it.role]}${it.carbKind === 'rice' ? '(밥)' : it.carbKind === 'noodle' ? '(면)' : ''}${it.fixed ? '(고정)' : ''}`).join(', ');
     console.log(`  ${t.id} ${t.name}${t.mainType ? ` [${t.mainType}]` : ''}: ${desc}`);

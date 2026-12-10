@@ -6,6 +6,7 @@
    "name": "제육볶음 정식",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -27,6 +28,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -58,6 +61,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -92,6 +97,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -126,6 +133,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -154,6 +163,7 @@
    "name": "김치찌개 정식",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -175,6 +185,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -206,6 +218,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -240,6 +254,8 @@
      "portion": null,
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -268,6 +284,7 @@
    "name": "고등어구이 정식",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -289,6 +306,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -320,6 +339,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -354,6 +375,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -388,6 +411,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -419,6 +444,7 @@
    "name": "소불고기 정식",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -440,6 +466,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -471,6 +499,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -502,6 +532,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -536,6 +568,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -564,6 +598,7 @@
    "name": "순두부찌개 정식",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -585,6 +620,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -616,6 +653,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -650,6 +689,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -681,6 +722,7 @@
    "name": "순대국밥",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -699,6 +741,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -736,6 +780,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -767,6 +813,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -795,6 +843,7 @@
    "name": "비빔밥 + 미역국",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -813,6 +862,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -844,6 +895,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -875,6 +928,7 @@
    "name": "닭볶음탕 정식",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백",
     "한식"
@@ -897,6 +951,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -928,6 +984,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -962,6 +1020,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -990,6 +1050,7 @@
    "name": "오징어볶음 정식",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -1011,6 +1072,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -1042,6 +1105,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -1073,6 +1138,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -1104,6 +1171,7 @@
    "name": "달걀찜 아침 백반",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -1124,6 +1192,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -1155,6 +1225,8 @@
      "portion": null,
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -1186,6 +1258,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -1220,6 +1294,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -1248,6 +1324,7 @@
    "name": "두부조림 잡곡밥 백반",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -1270,6 +1347,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -1304,6 +1383,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -1338,6 +1419,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -1372,6 +1455,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -1403,6 +1488,7 @@
    "name": "소고기무국 아침",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -1423,6 +1509,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -1454,6 +1542,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -1491,6 +1581,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -1525,6 +1617,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -1553,6 +1647,7 @@
    "name": "닭갈비 정식",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -1574,6 +1669,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -1605,6 +1702,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -1639,6 +1738,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -1667,6 +1768,7 @@
    "name": "보리밥 두부부침 정식",
    "category": "한식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식"
    ],
@@ -1688,6 +1790,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -1722,6 +1826,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -1753,6 +1859,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -1787,6 +1895,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -1818,6 +1928,7 @@
    "name": "닭가슴살 샐러드 + 고구마",
    "category": "일반식",
    "mainType": null,
+   "sweet": false,
    "tags": [],
    "meals": [
     "점심",
@@ -1834,6 +1945,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -1868,6 +1981,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -1899,6 +2014,7 @@
    "name": "달걀 토스트 아침",
    "category": "일반식",
    "mainType": null,
+   "sweet": false,
    "tags": [],
    "meals": [
     "아침"
@@ -1917,6 +2033,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -1951,6 +2069,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -1985,6 +2105,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -2016,6 +2138,7 @@
    "name": "닭가슴살 샌드위치",
    "category": "일반식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식"
    ],
@@ -2037,6 +2160,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -2068,6 +2193,7 @@
    "name": "연어구이 현미밥",
    "category": "일반식",
    "mainType": null,
+   "sweet": false,
    "tags": [],
    "meals": [
     "점심",
@@ -2087,6 +2213,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -2121,6 +2249,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -2152,6 +2282,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -2183,6 +2315,7 @@
    "name": "카레라이스",
    "category": "일반식",
    "mainType": null,
+   "sweet": false,
    "tags": [],
    "meals": [
     "점심",
@@ -2199,6 +2332,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -2233,6 +2368,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -2261,6 +2398,7 @@
    "name": "오므라이스",
    "category": "일반식",
    "mainType": null,
+   "sweet": false,
    "tags": [],
    "meals": [
     "점심",
@@ -2277,6 +2415,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -2308,6 +2448,7 @@
    "name": "삶은 달걀 + 고구마",
    "category": "일반식",
    "mainType": null,
+   "sweet": false,
    "tags": [],
    "meals": [
     "아침",
@@ -2324,6 +2465,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -2361,6 +2504,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -2389,6 +2534,7 @@
    "name": "삼각김밥 + 구운란 + 우유",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식"
    ],
@@ -2410,6 +2556,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -2444,6 +2592,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -2481,6 +2631,30 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "milk",
+     "swap": {
+      "query": "연세두유 무가당 두유 오리지널",
+      "displayName": "무가당 두유",
+      "food": {
+       "source": "mfds",
+       "kind": "processed",
+       "id": "P109-500050200-0285",
+       "name": "연세두유 무가당 두유 오리지널",
+       "brand": "연세대학교연세유업",
+       "category": "음료류",
+       "basisUnit": "ml",
+       "per100": {
+        "kcal": 45,
+        "proteinG": 3.68,
+        "carbsG": 2.63,
+        "fatG": 2.58
+       },
+       "serving": {
+        "amount": 190,
+        "unit": "ml"
+       }
+      }
+     },
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -2512,6 +2686,7 @@
    "name": "김밥 한 줄 + 두유",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식",
     "한식"
@@ -2534,6 +2709,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -2571,6 +2748,8 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -2599,6 +2778,7 @@
    "name": "닭가슴살 샐러드 + 삼각김밥",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식"
    ],
@@ -2617,6 +2797,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -2654,6 +2836,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -2688,6 +2872,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -2719,6 +2905,7 @@
    "name": "즉석밥 + 훈제 닭가슴살",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백",
     "간편식"
@@ -2741,6 +2928,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -2778,6 +2967,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -2812,6 +3003,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -2840,6 +3033,7 @@
    "name": "햄달걀 샌드위치 + 저지방우유",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식"
    ],
@@ -2860,6 +3054,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -2897,6 +3093,30 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "milk",
+     "swap": {
+      "query": "연세두유 무가당 두유 오리지널",
+      "displayName": "무가당 두유",
+      "food": {
+       "source": "mfds",
+       "kind": "processed",
+       "id": "P109-500050200-0285",
+       "name": "연세두유 무가당 두유 오리지널",
+       "brand": "연세대학교연세유업",
+       "category": "음료류",
+       "basisUnit": "ml",
+       "per100": {
+        "kcal": 45,
+        "proteinG": 3.68,
+        "carbsG": 2.63,
+        "fatG": 2.58
+       },
+       "serving": {
+        "amount": 190,
+        "unit": "ml"
+       }
+      }
+     },
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -2928,6 +3148,7 @@
    "name": "고구마 + 우유",
    "category": "편의점",
    "mainType": null,
+   "sweet": true,
    "tags": [
     "간편식"
    ],
@@ -2946,6 +3167,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -2983,6 +3206,30 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "milk",
+     "swap": {
+      "query": "연세두유 무가당 두유 오리지널",
+      "displayName": "무가당 두유",
+      "food": {
+       "source": "mfds",
+       "kind": "processed",
+       "id": "P109-500050200-0285",
+       "name": "연세두유 무가당 두유 오리지널",
+       "brand": "연세대학교연세유업",
+       "category": "음료류",
+       "basisUnit": "ml",
+       "per100": {
+        "kcal": 45,
+        "proteinG": 3.68,
+        "carbsG": 2.63,
+        "fatG": 2.58
+       },
+       "serving": {
+        "amount": 190,
+        "unit": "ml"
+       }
+      }
+     },
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -3014,6 +3261,7 @@
    "name": "제육덮밥 도시락",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식",
     "한식"
@@ -3036,6 +3284,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -3073,6 +3323,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -3104,6 +3356,7 @@
    "name": "닭가슴살 볶음밥",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식"
    ],
@@ -3122,6 +3375,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -3159,6 +3414,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -3190,6 +3447,7 @@
    "name": "닭가슴살 도시락",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백",
     "간편식"
@@ -3212,6 +3470,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -3243,6 +3503,7 @@
    "name": "콥샐러드 + 삶은달걀",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식"
    ],
@@ -3264,6 +3525,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -3301,6 +3564,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -3329,6 +3594,7 @@
    "name": "컵밥 + 구운란",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식"
    ],
@@ -3350,6 +3616,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -3387,6 +3655,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -3418,6 +3688,7 @@
    "name": "참치 샌드위치 + 우유",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식"
    ],
@@ -3439,6 +3710,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -3476,6 +3749,30 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "milk",
+     "swap": {
+      "query": "연세두유 무가당 두유 오리지널",
+      "displayName": "무가당 두유",
+      "food": {
+       "source": "mfds",
+       "kind": "processed",
+       "id": "P109-500050200-0285",
+       "name": "연세두유 무가당 두유 오리지널",
+       "brand": "연세대학교연세유업",
+       "category": "음료류",
+       "basisUnit": "ml",
+       "per100": {
+        "kcal": 45,
+        "proteinG": 3.68,
+        "carbsG": 2.63,
+        "fatG": 2.58
+       },
+       "serving": {
+        "amount": 190,
+        "unit": "ml"
+       }
+      }
+     },
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -3507,6 +3804,7 @@
    "name": "프로틴 음료 + 바나나",
    "category": "편의점",
    "mainType": null,
+   "sweet": true,
    "tags": [
     "고단백",
     "간편식"
@@ -3529,6 +3827,8 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -3563,6 +3863,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -3594,6 +3896,7 @@
    "name": "유부초밥 + 구운란",
    "category": "편의점",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식"
    ],
@@ -3615,6 +3918,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -3649,6 +3954,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -3680,6 +3987,7 @@
    "name": "쌀국수",
    "category": "외식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "외식"
    ],
@@ -3701,6 +4009,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "noodle",
      "vegFixed": false,
@@ -3732,6 +4042,7 @@
    "name": "물냉면",
    "category": "외식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식",
     "외식"
@@ -3754,6 +4065,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "noodle",
      "vegFixed": false,
@@ -3785,6 +4098,7 @@
    "name": "칼국수",
    "category": "외식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식",
     "외식"
@@ -3807,6 +4121,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "noodle",
      "vegFixed": false,
@@ -3841,6 +4157,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -3869,6 +4187,7 @@
    "name": "회덮밥",
    "category": "외식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식",
     "외식"
@@ -3888,6 +4207,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -3922,6 +4243,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -3953,6 +4276,7 @@
    "name": "돈가스 정식",
    "category": "외식",
    "mainType": "튀김",
+   "sweet": false,
    "tags": [
     "외식"
    ],
@@ -3971,6 +4295,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -4005,6 +4331,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -4036,6 +4364,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -4064,6 +4394,7 @@
    "name": "설렁탕",
    "category": "외식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백",
     "한식",
@@ -4084,6 +4415,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -4121,6 +4454,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -4152,6 +4487,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -4180,6 +4517,7 @@
    "name": "샤브샤브",
    "category": "외식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백",
     "외식"
@@ -4199,6 +4537,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -4236,6 +4576,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -4264,6 +4606,7 @@
    "name": "모둠초밥",
    "category": "외식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식",
     "외식"
@@ -4286,6 +4629,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -4317,6 +4662,7 @@
    "name": "햄버거 세트",
    "category": "외식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식",
     "외식"
@@ -4339,6 +4685,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "dish",
      "carbKind": null,
      "vegFixed": false,
@@ -4376,6 +4724,8 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -4407,6 +4757,7 @@
    "name": "조기구이 백반",
    "category": "외식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "한식",
     "외식"
@@ -4429,6 +4780,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -4460,6 +4813,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -4494,6 +4849,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -4528,6 +4885,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -4556,6 +4915,7 @@
    "name": "우동",
    "category": "외식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "외식"
    ],
@@ -4577,6 +4937,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "noodle",
      "vegFixed": false,
@@ -4608,6 +4970,7 @@
    "name": "갈비탕",
    "category": "외식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백",
     "한식",
@@ -4628,6 +4991,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "soup",
      "carbKind": null,
      "vegFixed": false,
@@ -4665,6 +5030,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -4696,6 +5063,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": true,
@@ -4720,10 +5089,409 @@
    ]
   },
   {
+   "id": "n01",
+   "name": "바나나",
+   "category": "일반식",
+   "mainType": null,
+   "sweet": true,
+   "tags": [
+    "간편식"
+   ],
+   "meals": [
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "바나나",
+     "displayName": "바나나",
+     "baseG": 100,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 50,
+     "portion": {
+      "name": "개",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "dairy": null,
+     "swap": null,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-701070100-2375",
+      "name": "바나나",
+      "brand": "WEST FOOD HAU GIANG JOINT STOCK COMPANY",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 82,
+       "proteinG": 1.08,
+       "carbsG": 19,
+       "fatG": 0.18
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "n02",
+   "name": "사과",
+   "category": "일반식",
+   "mainType": null,
+   "sweet": true,
+   "tags": [
+    "간편식"
+   ],
+   "meals": [
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "못생겼지만 맛있는 조각 사과(600g)",
+     "displayName": "사과",
+     "baseG": 200,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 50,
+     "portion": {
+      "name": "개",
+      "g": 300
+     },
+     "drink": false,
+     "egg": false,
+     "dairy": null,
+     "swap": null,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P123-305020100-0061",
+      "name": "못생겼지만 맛있는 조각 사과(600g)",
+      "brand": "농업회사법인주식회사푸드팩토리",
+      "category": "즉석식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 50,
+       "proteinG": 0,
+       "carbsG": 14,
+       "fatG": 0
+      },
+      "serving": {
+       "amount": 600,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "n03",
+   "name": "찐고구마",
+   "category": "일반식",
+   "mainType": null,
+   "sweet": true,
+   "tags": [],
+   "meals": [
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "고구마_찐고구마",
+     "displayName": "찐고구마",
+     "baseG": 100,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 50,
+     "portion": null,
+     "drink": false,
+     "egg": false,
+     "dairy": null,
+     "swap": null,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "general",
+      "id": "D107-128180000-0001",
+      "name": "고구마_찐고구마",
+      "brand": null,
+      "category": "찜류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 139,
+       "proteinG": 1.67,
+       "carbsG": 32.47,
+       "fatG": 0.24
+      },
+      "serving": {
+       "amount": 200,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "n04",
+   "name": "바나나 + 무가당 두유",
+   "category": "일반식",
+   "mainType": null,
+   "sweet": true,
+   "tags": [
+    "간편식"
+   ],
+   "meals": [
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "바나나",
+     "displayName": "바나나",
+     "baseG": 100,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 50,
+     "portion": {
+      "name": "개",
+      "g": 100
+     },
+     "drink": false,
+     "egg": false,
+     "dairy": null,
+     "swap": null,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-701070100-2375",
+      "name": "바나나",
+      "brand": "WEST FOOD HAU GIANG JOINT STOCK COMPANY",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 82,
+       "proteinG": 1.08,
+       "carbsG": 19,
+       "fatG": 0.18
+      },
+      "serving": {
+       "amount": 1000,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "연세두유 무가당 두유 오리지널",
+     "displayName": "무가당 두유",
+     "baseG": 190,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "팩",
+      "g": 190
+     },
+     "drink": true,
+     "egg": false,
+     "dairy": null,
+     "swap": null,
+     "role": "drink",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P109-500050200-0285",
+      "name": "연세두유 무가당 두유 오리지널",
+      "brand": "연세대학교연세유업",
+      "category": "음료류",
+      "basisUnit": "ml",
+      "per100": {
+       "kcal": 45,
+       "proteinG": 3.68,
+       "carbsG": 2.63,
+       "fatG": 2.58
+      },
+      "serving": {
+       "amount": 190,
+       "unit": "ml"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "n05",
+   "name": "사과 + 견과류",
+   "category": "일반식",
+   "mainType": null,
+   "sweet": true,
+   "tags": [
+    "간편식"
+   ],
+   "meals": [
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "못생겼지만 맛있는 조각 사과(600g)",
+     "displayName": "사과",
+     "baseG": 150,
+     "adjustable": true,
+     "serving": false,
+     "stepG": 50,
+     "portion": {
+      "name": "개",
+      "g": 300
+     },
+     "drink": false,
+     "egg": false,
+     "dairy": null,
+     "swap": null,
+     "role": "carb",
+     "carbKind": "other",
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P123-305020100-0061",
+      "name": "못생겼지만 맛있는 조각 사과(600g)",
+      "brand": "농업회사법인주식회사푸드팩토리",
+      "category": "즉석식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 50,
+       "proteinG": 0,
+       "carbsG": 14,
+       "fatG": 0
+      },
+      "serving": {
+       "amount": 600,
+       "unit": "g"
+      }
+     }
+    },
+    {
+     "query": "너츠포유 하루견과",
+     "displayName": "견과류",
+     "baseG": 20,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "봉",
+      "g": 20
+     },
+     "drink": false,
+     "egg": false,
+     "dairy": null,
+     "swap": null,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-302030200-2047",
+      "name": "너츠포유 하루견과",
+      "brand": "(주)지웰",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 645,
+       "proteinG": 18.92,
+       "carbsG": 23.29,
+       "fatG": 52.88
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "id": "n06",
+   "name": "견과류 한 봉",
+   "category": "일반식",
+   "mainType": null,
+   "sweet": false,
+   "tags": [
+    "간편식",
+    "저탄수"
+   ],
+   "meals": [
+    "간식"
+   ],
+   "items": [
+    {
+     "query": "너츠포유 하루견과",
+     "displayName": "견과류",
+     "baseG": 20,
+     "adjustable": false,
+     "serving": false,
+     "stepG": null,
+     "portion": {
+      "name": "봉",
+      "g": 20
+     },
+     "drink": false,
+     "egg": false,
+     "dairy": null,
+     "swap": null,
+     "role": "other",
+     "carbKind": null,
+     "vegFixed": false,
+     "fixed": false,
+     "food": {
+      "source": "mfds",
+      "kind": "processed",
+      "id": "P116-302030200-2047",
+      "name": "너츠포유 하루견과",
+      "brand": "(주)지웰",
+      "category": "농산가공식품류",
+      "basisUnit": "g",
+      "per100": {
+       "kcal": 645,
+       "proteinG": 18.92,
+       "carbsG": 23.29,
+       "fatG": 52.88
+      },
+      "serving": {
+       "amount": 100,
+       "unit": "g"
+      }
+     }
+    }
+   ]
+  },
+  {
    "id": "p01",
    "name": "그릭요거트 + 견과류",
    "category": "단백질간식",
    "mainType": null,
+   "sweet": true,
    "tags": [
     "간편식",
     "저탄수"
@@ -4743,6 +5511,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -4777,6 +5547,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -4808,6 +5580,7 @@
    "name": "구운란 2개 + 저지방우유",
    "category": "단백질간식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백",
     "간편식",
@@ -4831,6 +5604,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -4868,6 +5643,30 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "milk",
+     "swap": {
+      "query": "연세두유 무가당 두유 오리지널",
+      "displayName": "무가당 두유",
+      "food": {
+       "source": "mfds",
+       "kind": "processed",
+       "id": "P109-500050200-0285",
+       "name": "연세두유 무가당 두유 오리지널",
+       "brand": "연세대학교연세유업",
+       "category": "음료류",
+       "basisUnit": "ml",
+       "per100": {
+        "kcal": 45,
+        "proteinG": 3.68,
+        "carbsG": 2.63,
+        "fatG": 2.58
+       },
+       "serving": {
+        "amount": 190,
+        "unit": "ml"
+       }
+      }
+     },
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -4899,6 +5698,7 @@
    "name": "닭가슴살 소시지 + 두유",
    "category": "단백질간식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백",
     "간편식"
@@ -4920,6 +5720,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -4957,6 +5759,8 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -4985,6 +5789,7 @@
    "name": "스트링치즈 + 아몬드",
    "category": "단백질간식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식",
     "저탄수"
@@ -5006,6 +5811,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -5037,6 +5844,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -5065,6 +5874,7 @@
    "name": "훈제 닭가슴살 한 팩",
    "category": "단백질간식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백",
     "간편식",
@@ -5087,6 +5897,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -5118,6 +5930,7 @@
    "name": "플레인요거트 + 그래놀라",
    "category": "단백질간식",
    "mainType": null,
+   "sweet": true,
    "tags": [
     "간편식"
    ],
@@ -5136,6 +5949,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -5170,6 +5985,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -5201,6 +6018,7 @@
    "name": "프로틴바",
    "category": "단백질간식",
    "mainType": null,
+   "sweet": true,
    "tags": [
     "간편식",
     "저탄수"
@@ -5222,6 +6040,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -5253,6 +6073,7 @@
    "name": "두유 + 삶은달걀",
    "category": "단백질간식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "간편식"
    ],
@@ -5274,6 +6095,8 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -5308,6 +6131,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -5336,6 +6161,7 @@
    "name": "반숙란 2개",
    "category": "단백질간식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백",
     "간편식",
@@ -5359,6 +6185,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -5390,6 +6218,7 @@
    "name": "닭가슴살 소시지 2개",
    "category": "단백질간식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백",
     "간편식",
@@ -5412,6 +6241,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -5443,6 +6274,7 @@
    "name": "크림오브라이스 + 블루베리 + 프로틴 쉐이크",
    "category": "식단식",
    "mainType": null,
+   "sweet": true,
    "tags": [
     "고단백"
    ],
@@ -5460,6 +6292,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -5494,6 +6328,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -5528,6 +6364,8 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -5559,6 +6397,7 @@
    "name": "오트밀 + 바나나 + 프로틴 쉐이크",
    "category": "식단식",
    "mainType": null,
+   "sweet": true,
    "tags": [
     "고단백"
    ],
@@ -5576,6 +6415,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -5613,6 +6454,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -5650,6 +6493,8 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -5681,6 +6526,7 @@
    "name": "그릭요거트볼",
    "category": "식단식",
    "mainType": null,
+   "sweet": true,
    "tags": [],
    "meals": [
     "아침"
@@ -5696,6 +6542,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -5730,6 +6578,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -5764,6 +6614,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -5795,6 +6647,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -5826,6 +6680,7 @@
    "name": "통밀토스트 + 스크램블에그 + 아보카도",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [],
    "meals": [
     "아침"
@@ -5844,6 +6699,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -5875,6 +6732,8 @@
      "portion": null,
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -5906,6 +6765,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -5934,6 +6795,7 @@
    "name": "베이글 + 훈제연어",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [],
    "meals": [
     "아침",
@@ -5953,6 +6815,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -5987,6 +6851,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -6021,6 +6887,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -6049,6 +6917,7 @@
    "name": "오버나이트 오트",
    "category": "식단식",
    "mainType": null,
+   "sweet": true,
    "tags": [],
    "meals": [
     "아침"
@@ -6064,6 +6933,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -6101,6 +6972,30 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "milk",
+     "swap": {
+      "query": "연세두유 무가당 두유 오리지널",
+      "displayName": "무가당 두유",
+      "food": {
+       "source": "mfds",
+       "kind": "processed",
+       "id": "P109-500050200-0285",
+       "name": "연세두유 무가당 두유 오리지널",
+       "brand": "연세대학교연세유업",
+       "category": "음료류",
+       "basisUnit": "ml",
+       "per100": {
+        "kcal": 45,
+        "proteinG": 3.68,
+        "carbsG": 2.63,
+        "fatG": 2.58
+       },
+       "serving": {
+        "amount": 190,
+        "unit": "ml"
+       }
+      }
+     },
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -6135,6 +7030,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -6169,6 +7066,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -6197,6 +7096,7 @@
    "name": "프로틴 팬케이크 + 블루베리 + 그릭요거트",
    "category": "식단식",
    "mainType": null,
+   "sweet": true,
    "tags": [],
    "meals": [
     "아침"
@@ -6212,6 +7112,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -6246,6 +7148,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -6277,6 +7181,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -6308,6 +7214,7 @@
    "name": "고구마 + 닭가슴살 + 우유",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백"
    ],
@@ -6325,6 +7232,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -6362,6 +7271,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -6399,6 +7310,30 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "milk",
+     "swap": {
+      "query": "연세두유 무가당 두유 오리지널",
+      "displayName": "무가당 두유",
+      "food": {
+       "source": "mfds",
+       "kind": "processed",
+       "id": "P109-500050200-0285",
+       "name": "연세두유 무가당 두유 오리지널",
+       "brand": "연세대학교연세유업",
+       "category": "음료류",
+       "basisUnit": "ml",
+       "per100": {
+        "kcal": 45,
+        "proteinG": 3.68,
+        "carbsG": 2.63,
+        "fatG": 2.58
+       },
+       "serving": {
+        "amount": 190,
+        "unit": "ml"
+       }
+      }
+     },
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -6430,6 +7365,7 @@
    "name": "닭가슴살 + 고구마 + 브로콜리",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백"
    ],
@@ -6451,6 +7387,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -6485,6 +7423,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -6519,6 +7459,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -6550,6 +7492,7 @@
    "name": "닭가슴살 현미밥 + 샐러드",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백"
    ],
@@ -6571,6 +7514,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -6608,6 +7553,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -6642,6 +7589,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -6673,6 +7622,7 @@
    "name": "소고기 우둔살 + 현미밥 + 브로콜리",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백"
    ],
@@ -6691,6 +7641,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -6728,6 +7680,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -6762,6 +7716,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -6793,6 +7749,7 @@
    "name": "연어 포케볼",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [],
    "meals": [
     "점심",
@@ -6812,6 +7769,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -6846,6 +7805,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -6877,6 +7838,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -6908,6 +7871,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -6939,6 +7904,7 @@
    "name": "참치 샐러드 + 통밀빵",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백"
    ],
@@ -6957,6 +7923,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -6991,6 +7959,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -7028,6 +7998,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -7056,6 +8028,7 @@
    "name": "닭가슴살 또띠아 랩",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백"
    ],
@@ -7077,6 +8050,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -7114,6 +8089,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -7148,6 +8125,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -7182,6 +8161,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -7210,6 +8191,7 @@
    "name": "두부구이 + 현미밥 + 브로콜리",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [],
    "meals": [
     "점심",
@@ -7226,6 +8208,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -7263,6 +8247,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -7297,6 +8283,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -7328,6 +8316,7 @@
    "name": "현미 새우볶음밥 + 닭가슴살",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백"
    ],
@@ -7349,6 +8338,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -7386,6 +8377,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -7417,6 +8410,7 @@
    "name": "연어구이 + 귀리밥 + 샐러드",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백"
    ],
@@ -7435,6 +8429,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -7469,6 +8465,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "rice",
      "vegFixed": false,
@@ -7500,6 +8498,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -7531,6 +8531,7 @@
    "name": "통밀 토마토 파스타 + 닭가슴살",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백"
    ],
@@ -7552,6 +8553,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "noodle",
      "vegFixed": false,
@@ -7589,6 +8592,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -7620,6 +8625,7 @@
    "name": "소고기 곤약 볶음밥 + 삶은달걀",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백"
    ],
@@ -7641,6 +8647,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -7678,6 +8686,8 @@
      },
      "drink": false,
      "egg": true,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -7706,6 +8716,7 @@
    "name": "소고기 우둔살 + 고구마 + 샐러드",
    "category": "식단식",
    "mainType": null,
+   "sweet": false,
    "tags": [
     "고단백"
    ],
@@ -7724,6 +8735,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -7758,6 +8771,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -7792,6 +8807,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "veg",
      "carbKind": null,
      "vegFixed": false,
@@ -7823,6 +8840,7 @@
    "name": "프로틴 쉐이크 + 바나나",
    "category": "식단식",
    "mainType": null,
+   "sweet": true,
    "tags": [
     "고단백",
     "간편식"
@@ -7845,6 +8863,8 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -7882,6 +8902,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -7913,6 +8935,7 @@
    "name": "쌀과자 + 땅콩버터",
    "category": "식단식",
    "mainType": null,
+   "sweet": true,
    "tags": [
     "간편식"
    ],
@@ -7930,6 +8953,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "carb",
      "carbKind": "other",
      "vegFixed": false,
@@ -7964,6 +8989,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -7992,6 +9019,7 @@
    "name": "그릭요거트 + 블루베리",
    "category": "식단식",
    "mainType": null,
+   "sweet": true,
    "tags": [
     "간편식",
     "저탄수"
@@ -8010,6 +9038,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": "other",
+     "swap": null,
      "role": "protein",
      "carbKind": null,
      "vegFixed": false,
@@ -8044,6 +9074,8 @@
      "portion": null,
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -8072,6 +9104,7 @@
    "name": "프로틴바 + 우유",
    "category": "식단식",
    "mainType": null,
+   "sweet": true,
    "tags": [
     "간편식",
     "저탄수"
@@ -8093,6 +9126,8 @@
      },
      "drink": false,
      "egg": false,
+     "dairy": null,
+     "swap": null,
      "role": "other",
      "carbKind": null,
      "vegFixed": false,
@@ -8130,6 +9165,30 @@
      },
      "drink": true,
      "egg": false,
+     "dairy": "milk",
+     "swap": {
+      "query": "연세두유 무가당 두유 오리지널",
+      "displayName": "무가당 두유",
+      "food": {
+       "source": "mfds",
+       "kind": "processed",
+       "id": "P109-500050200-0285",
+       "name": "연세두유 무가당 두유 오리지널",
+       "brand": "연세대학교연세유업",
+       "category": "음료류",
+       "basisUnit": "ml",
+       "per100": {
+        "kcal": 45,
+        "proteinG": 3.68,
+        "carbsG": 2.63,
+        "fatG": 2.58
+       },
+       "serving": {
+        "amount": 190,
+        "unit": "ml"
+       }
+      }
+     },
      "role": "drink",
      "carbKind": null,
      "vegFixed": false,
@@ -8176,8 +9235,10 @@
    },
    "displayName": "삶은달걀",
    "role": "protein",
+   "savory": false,
    "drink": false,
    "egg": true,
+   "dairy": null,
    "food": {
     "source": "mfds",
     "kind": "general",
@@ -8212,8 +9273,10 @@
    },
    "displayName": "우유",
    "role": "protein",
+   "savory": false,
    "drink": true,
    "egg": false,
+   "dairy": "milk",
    "food": {
     "source": "mfds",
     "kind": "processed",
@@ -8235,10 +9298,10 @@
    }
   },
   {
-   "id": "s_banana",
-   "name": "바나나",
-   "query": "바나나",
-   "baseG": 100,
+   "id": "s_soymilk",
+   "name": "무가당 두유",
+   "query": "연세두유 무가당 두유 오리지널",
+   "baseG": 190,
    "maxCount": 1,
    "meals": [
     "아침",
@@ -8246,29 +9309,71 @@
     "간식"
    ],
    "portion": {
-    "name": "개",
-    "g": 100
+    "name": "팩",
+    "g": 190
    },
-   "displayName": "바나나",
-   "role": "carb",
-   "drink": false,
+   "displayName": "무가당 두유",
+   "role": "protein",
+   "savory": false,
+   "drink": true,
    "egg": false,
+   "dairy": null,
    "food": {
     "source": "mfds",
     "kind": "processed",
-    "id": "P116-701070100-2375",
-    "name": "바나나",
-    "brand": "WEST FOOD HAU GIANG JOINT STOCK COMPANY",
-    "category": "농산가공식품류",
-    "basisUnit": "g",
+    "id": "P109-500050200-0285",
+    "name": "연세두유 무가당 두유 오리지널",
+    "brand": "연세대학교연세유업",
+    "category": "음료류",
+    "basisUnit": "ml",
     "per100": {
-     "kcal": 82,
-     "proteinG": 1.08,
-     "carbsG": 19,
-     "fatG": 0.18
+     "kcal": 45,
+     "proteinG": 3.68,
+     "carbsG": 2.63,
+     "fatG": 2.58
     },
     "serving": {
-     "amount": 1000,
+     "amount": 190,
+     "unit": "ml"
+    }
+   }
+  },
+  {
+   "id": "s_greek",
+   "name": "그릭요거트",
+   "query": "그릭요거트",
+   "baseG": 100,
+   "maxCount": 1,
+   "meals": [
+    "아침",
+    "간식"
+   ],
+   "portion": {
+    "name": "컵",
+    "g": 100
+   },
+   "displayName": "그릭요거트",
+   "role": "protein",
+   "savory": false,
+   "drink": false,
+   "egg": false,
+   "dairy": "other",
+   "food": {
+    "source": "mfds",
+    "kind": "processed",
+    "id": "P119-202040200-1846",
+    "name": "그릭요거트",
+    "brand": "반뜻",
+    "category": "유가공품류",
+    "basisUnit": "g",
+    "per100": {
+     "kcal": 135,
+     "proteinG": 9,
+     "carbsG": 4,
+     "fatG": 9
+    },
+    "serving": {
+     "amount": 400,
      "unit": "g"
     }
    }
@@ -8290,8 +9395,10 @@
    },
    "displayName": "두부",
    "role": "protein",
+   "savory": true,
    "drink": false,
    "egg": false,
+   "dairy": null,
    "food": {
     "source": "mfds",
     "kind": "processed",
@@ -8330,8 +9437,10 @@
    },
    "displayName": "닭가슴살",
    "role": "protein",
+   "savory": true,
    "drink": false,
    "egg": false,
+   "dairy": null,
    "food": {
     "source": "mfds",
     "kind": "processed",
@@ -8353,10 +9462,51 @@
    }
   },
   {
-   "id": "s_nuts",
-   "name": "견과류",
-   "query": "믹스넛",
-   "baseG": 20,
+   "id": "s_banana",
+   "name": "바나나",
+   "query": "바나나",
+   "baseG": 100,
+   "maxCount": 1,
+   "meals": [
+    "아침",
+    "점심",
+    "간식"
+   ],
+   "portion": {
+    "name": "개",
+    "g": 100
+   },
+   "displayName": "바나나",
+   "role": "carb",
+   "savory": false,
+   "drink": false,
+   "egg": false,
+   "dairy": null,
+   "food": {
+    "source": "mfds",
+    "kind": "processed",
+    "id": "P116-701070100-2375",
+    "name": "바나나",
+    "brand": "WEST FOOD HAU GIANG JOINT STOCK COMPANY",
+    "category": "농산가공식품류",
+    "basisUnit": "g",
+    "per100": {
+     "kcal": 82,
+     "proteinG": 1.08,
+     "carbsG": 19,
+     "fatG": 0.18
+    },
+    "serving": {
+     "amount": 1000,
+     "unit": "g"
+    }
+   }
+  },
+  {
+   "id": "s_apple",
+   "name": "사과",
+   "query": "못생겼지만 맛있는 조각 사과(600g)",
+   "baseG": 150,
    "maxCount": 1,
    "meals": [
     "아침",
@@ -8365,29 +9515,31 @@
     "간식"
    ],
    "portion": {
-    "name": "봉",
-    "g": 20
+    "name": "개",
+    "g": 300
    },
-   "displayName": "견과류",
-   "role": "fat",
+   "displayName": "사과",
+   "role": "carb",
+   "savory": false,
    "drink": false,
    "egg": false,
+   "dairy": null,
    "food": {
     "source": "mfds",
     "kind": "processed",
-    "id": "P116-302030200-2302",
-    "name": "믹스넛",
-    "brand": "아영푸드",
-    "category": "농산가공식품류",
+    "id": "P123-305020100-0061",
+    "name": "못생겼지만 맛있는 조각 사과(600g)",
+    "brand": "농업회사법인주식회사푸드팩토리",
+    "category": "즉석식품류",
     "basisUnit": "g",
     "per100": {
-     "kcal": 485,
-     "proteinG": 10.31,
-     "carbsG": 65.94,
-     "fatG": 19.96
+     "kcal": 50,
+     "proteinG": 0,
+     "carbsG": 14,
+     "fatG": 0
     },
     "serving": {
-     "amount": 200,
+     "amount": 600,
      "unit": "g"
     }
    }
@@ -8407,8 +9559,10 @@
    "portion": null,
    "displayName": "찐고구마",
    "role": "carb",
+   "savory": false,
    "drink": false,
    "egg": false,
+   "dairy": null,
    "food": {
     "source": "mfds",
     "kind": "general",
@@ -8425,6 +9579,273 @@
     },
     "serving": {
      "amount": 200,
+     "unit": "g"
+    }
+   }
+  },
+  {
+   "id": "s_potato",
+   "name": "찐감자",
+   "query": "감자_찐감자",
+   "baseG": 150,
+   "maxCount": 1,
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "portion": {
+    "name": "개",
+    "g": 150
+   },
+   "displayName": "찐감자",
+   "role": "carb",
+   "savory": false,
+   "drink": false,
+   "egg": false,
+   "dairy": null,
+   "food": {
+    "source": "mfds",
+    "kind": "general",
+    "id": "D107-307170000-0001",
+    "name": "감자_찐감자",
+    "brand": null,
+    "category": "찜류",
+    "basisUnit": "g",
+    "per100": {
+     "kcal": 70,
+     "proteinG": 2.16,
+     "carbsG": 15.01,
+     "fatG": 0.16
+    },
+    "serving": {
+     "amount": 200,
+     "unit": "g"
+    }
+   }
+  },
+  {
+   "id": "s_bread",
+   "name": "통밀식빵",
+   "query": "식빵_통밀식빵",
+   "baseG": 35,
+   "maxCount": 1,
+   "meals": [
+    "아침",
+    "점심"
+   ],
+   "portion": {
+    "name": "장",
+    "g": 35
+   },
+   "displayName": "통밀식빵",
+   "role": "carb",
+   "savory": false,
+   "drink": false,
+   "egg": false,
+   "dairy": null,
+   "food": {
+    "source": "mfds",
+    "kind": "general",
+    "id": "D302-100380000-0001",
+    "name": "식빵_통밀식빵",
+    "brand": null,
+    "category": "빵 및 과자류",
+    "basisUnit": "g",
+    "per100": {
+     "kcal": 279,
+     "proteinG": 9.33,
+     "carbsG": 48.64,
+     "fatG": 5.26
+    },
+    "serving": null
+   }
+  },
+  {
+   "id": "s_nuts",
+   "name": "견과류",
+   "query": "너츠포유 하루견과",
+   "baseG": 20,
+   "maxCount": 1,
+   "meals": [
+    "아침",
+    "점심",
+    "저녁",
+    "간식"
+   ],
+   "portion": {
+    "name": "봉",
+    "g": 20
+   },
+   "displayName": "견과류",
+   "role": "fat",
+   "savory": false,
+   "drink": false,
+   "egg": false,
+   "dairy": null,
+   "food": {
+    "source": "mfds",
+    "kind": "processed",
+    "id": "P116-302030200-2047",
+    "name": "너츠포유 하루견과",
+    "brand": "(주)지웰",
+    "category": "농산가공식품류",
+    "basisUnit": "g",
+    "per100": {
+     "kcal": 645,
+     "proteinG": 18.92,
+     "carbsG": 23.29,
+     "fatG": 52.88
+    },
+    "serving": {
+     "amount": 100,
+     "unit": "g"
+    }
+   }
+  },
+  {
+   "id": "s_broccoli",
+   "name": "브로콜리",
+   "query": "브로콜리",
+   "baseG": 70,
+   "maxCount": 1,
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "portion": null,
+   "displayName": "브로콜리",
+   "role": "veg",
+   "savory": false,
+   "drink": false,
+   "egg": false,
+   "dairy": null,
+   "food": {
+    "source": "mfds",
+    "kind": "processed",
+    "id": "P116-702070100-1159",
+    "name": "브로콜리",
+    "brand": "ZHEJIANG HONGYANG FOODS CO., LTD",
+    "category": "농산가공식품류",
+    "basisUnit": "g",
+    "per100": {
+     "kcal": 30,
+     "proteinG": 3,
+     "carbsG": 4,
+     "fatG": 0
+    },
+    "serving": {
+     "amount": 1000,
+     "unit": "g"
+    }
+   }
+  },
+  {
+   "id": "s_spinach",
+   "name": "시금치나물",
+   "query": "시금치나물",
+   "baseG": 50,
+   "maxCount": 1,
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "portion": null,
+   "displayName": "시금치나물",
+   "role": "veg",
+   "savory": true,
+   "drink": false,
+   "egg": false,
+   "dairy": null,
+   "food": {
+    "source": "mfds",
+    "kind": "general",
+    "id": "D113-586000000-0001",
+    "name": "시금치나물",
+    "brand": null,
+    "category": "나물·숙채류",
+    "basisUnit": "g",
+    "per100": {
+     "kcal": 69,
+     "proteinG": 3.74,
+     "carbsG": 3.36,
+     "fatG": 4.46
+    },
+    "serving": {
+     "amount": 50,
+     "unit": "g"
+    }
+   }
+  },
+  {
+   "id": "s_sprouts",
+   "name": "콩나물무침",
+   "query": "콩나물무침",
+   "baseG": 50,
+   "maxCount": 1,
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "portion": null,
+   "displayName": "콩나물무침",
+   "role": "veg",
+   "savory": true,
+   "drink": false,
+   "egg": false,
+   "dairy": null,
+   "food": {
+    "source": "mfds",
+    "kind": "general",
+    "id": "D113-597000000-0001",
+    "name": "콩나물무침",
+    "brand": null,
+    "category": "나물·숙채류",
+    "basisUnit": "g",
+    "per100": {
+     "kcal": 69,
+     "proteinG": 3.86,
+     "carbsG": 3.2,
+     "fatG": 4.54
+    },
+    "serving": {
+     "amount": 50,
+     "unit": "g"
+    }
+   }
+  },
+  {
+   "id": "s_salad",
+   "name": "양상추 샐러드",
+   "query": "샐러드_양상추",
+   "baseG": 50,
+   "maxCount": 1,
+   "meals": [
+    "점심",
+    "저녁"
+   ],
+   "portion": null,
+   "displayName": "양상추 샐러드",
+   "role": "veg",
+   "savory": false,
+   "drink": false,
+   "egg": false,
+   "dairy": null,
+   "food": {
+    "source": "mfds",
+    "kind": "general",
+    "id": "D114-640230000-0001",
+    "name": "샐러드_양상추",
+    "brand": null,
+    "category": "생채·무침류",
+    "basisUnit": "g",
+    "per100": {
+     "kcal": 126,
+     "proteinG": 4.91,
+     "carbsG": 3.42,
+     "fatG": 10.3
+    },
+    "serving": {
+     "amount": 150,
      "unit": "g"
     }
    }

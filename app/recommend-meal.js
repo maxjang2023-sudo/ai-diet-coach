@@ -18,7 +18,7 @@ import { markMealSaved } from '../lib/last-saved-meal';
 import { MEAL_TYPES, mealTotals, planMealTargets } from '../lib/meal-plan';
 import {
   diffText,
-  mealShareOf,
+  mealMacroGoalOf,
   recommendAmountText,
   recommendMeals,
   recommendMemo,
@@ -37,6 +37,7 @@ import {
 } from '../lib/photo-meal';
 import { useProfile } from '../lib/profile';
 import { addMeals, loadMeals } from '../lib/storage';
+import { dailyMacroGoal } from '../lib/nutrition-targets';
 import { useNutritionTargets } from '../lib/use-nutrition-targets';
 
 // 끼니 식단 추천 (아래에서 올라오는 창).
@@ -79,7 +80,8 @@ export default function RecommendMealScreen() {
 
   const ready = recentMeals !== null && !targetsLoading;
 
-  // 이 끼니 남은 권장 칼로리 (식사 탭과 같은 재배분 함수) · 단백질 몫 · 추천
+  // 이 끼니 남은 권장 칼로리 (식사 탭과 같은 재배분 함수) · 탄단지 목표 · 추천
+  //   하루 탄단지 = 단백질 목표 g + 남은 칼로리를 탄수 65 : 지방 35 → 오늘 먹은 양을 빼고 안 먹은 끼니에 나눔
   const info = useMemo(() => {
     if (!ready || !targets) return null;
     const dayMeals = recentMeals.filter((m) => m.date === date);
@@ -88,17 +90,19 @@ export default function RecommendMealScreen() {
     const proteinGoal = targets.protein?.targetG ?? null;
     const eatenProtein = mealTotals(dayMeals).proteinG ?? 0;
     const remainingProteinG = proteinGoal === null ? null : Math.max(0, proteinGoal - eatenProtein);
+    const daily = dailyMacroGoal(targets.targetKcal, proteinGoal);
     const result = recommendMeals({
       mealType,
       mealKcal: mealPlan?.recommendedKcal ?? null,
-      remainingProteinG,
-      proteinShare: mealShareOf(plan, mealType),
+      macroGoal: mealMacroGoalOf(daily, plan, dayMeals, mealType),
       mode: profile?.mode,
       koreanPref: profile?.koreanPref, // 한식 비중 ("내 정보"에서 고름, 없으면 보통)
+      dairyPref: profile?.dairyPref, // 유제품 ("내 정보"에서 고름, 없으면 우유 빼기)
       recentMeals,
+      todayMeals: dayMeals, // 같은 곁들임·우유는 하루 1번
     });
     return { eaten: Boolean(mealPlan?.eaten), remainingProteinG, result };
-  }, [ready, targets, recentMeals, date, mealType, profile?.mode, profile?.koreanPref]);
+  }, [ready, targets, recentMeals, date, mealType, profile?.mode, profile?.koreanPref, profile?.dairyPref]);
 
   function choose(rec) {
     setChosen({

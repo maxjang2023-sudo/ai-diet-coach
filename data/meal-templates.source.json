@@ -22,16 +22,33 @@
     "       maxCount = 같은 곁들임 최대 개수(지금은 모두 1), meals = 어울리는 끼니, foodCategory = foods 식품 분류로 좁히기(선택)",
     "drink: 음료 표시 (검색어에 우유·두유·커피 등이 있으면 자동). 식단에 음료가 있으면 음료 곁들임은 안 붙인다.",
     "liquid: 국·찌개·음료 표시 (자동). 이게 아닌 음식은 foods 에서 g 기준 항목을 먼저 고른다.",
-    "       곁들임은 일반 음식 DB 에 없으면 가공식품도 찾는다."
+    "       곁들임은 일반 음식 DB 에 없으면 가공식품도 찾는다.",
+    "20일차 탄단지·유제품·곁들임:",
+    "  sides role = protein / carb(과일·고구마·감자·통밀빵) / fat(견과류). 칼로리가 모자라면 탄단지 중 목표보다 가장 모자란 쪽 곁들임부터.",
+    "  savory: true = 짭짤한 곁들임(두부·닭가슴살). sweet: true 인 식단(오트밀·요거트 등 달콤한 식단)에는 안 붙인다.",
+    "  dairy: 'milk'(우유) / 'other'(요거트·치즈·유청 단백질). 검색어로 자동(우유·요거트·치즈·유청·웨이), 원본에 적으면 그 값.",
+    "  dairySwap: 유제품 설정이 '우유 빼기'(또는 '모두 먹어요'인데 오늘 이미 우유를 먹음)일 때 식단의 우유를 바꿀 음식 (무가당 두유).",
+    "  같은 곁들임은 하루 1번만 (오늘 이미 기록한 음식과 같은 곁들임은 안 붙인다).",
+    "  sides role = veg(채소 곁들임): 점심·저녁 식단에 채소(role veg)가 없을 때만 1개를 꼭 붙인다. 칼로리와 상관없이 붙이고, 곁들임 최대 개수에는 세지 않는다."
   ],
+  "dairySwap": { "query": "연세두유 무가당 두유 오리지널", "displayName": "무가당 두유" },
   "sides": [
     { "id": "s_egg", "role": "protein", "name": "삶은달걀", "query": "달걀_삶은것", "baseG": 50, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "개", "g": 50 } },
     { "id": "s_milk", "role": "protein", "name": "우유", "query": "서울우유", "baseG": 200, "maxCount": 1, "meals": ["아침", "점심", "간식"], "portion": { "name": "컵", "g": 200 } },
+    { "id": "s_soymilk", "role": "protein", "name": "무가당 두유", "query": "연세두유 무가당 두유 오리지널", "baseG": 190, "maxCount": 1, "meals": ["아침", "점심", "간식"], "portion": { "name": "팩", "g": 190 } },
+    { "id": "s_greek", "role": "protein", "name": "그릭요거트", "query": "그릭요거트", "baseG": 100, "maxCount": 1, "meals": ["아침", "간식"], "portion": { "name": "컵", "g": 100 } },
+    { "id": "s_tofu", "role": "protein", "savory": true, "name": "두부", "query": "부침두부", "baseG": 150, "maxCount": 1, "meals": ["아침", "점심", "저녁"], "portion": { "name": "모", "g": 300 } },
+    { "id": "s_chicken", "role": "protein", "savory": true, "name": "닭가슴살", "query": "닭가슴살", "baseG": 100, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "팩", "g": 100 } },
     { "id": "s_banana", "role": "carb", "name": "바나나", "query": "바나나", "foodCategory": "농산가공식품류", "baseG": 100, "maxCount": 1, "meals": ["아침", "점심", "간식"], "portion": { "name": "개", "g": 100 } },
-    { "id": "s_tofu", "role": "protein", "name": "두부", "query": "부침두부", "baseG": 150, "maxCount": 1, "meals": ["아침", "점심", "저녁"], "portion": { "name": "모", "g": 300 } },
-    { "id": "s_chicken", "role": "protein", "name": "닭가슴살", "query": "닭가슴살", "baseG": 100, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "팩", "g": 100 } },
-    { "id": "s_nuts", "role": "fat", "name": "견과류", "query": "믹스넛", "baseG": 20, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "봉", "g": 20 } },
-    { "id": "s_sweetpotato", "role": "carb", "name": "찐고구마", "query": "고구마_찐고구마", "baseG": 100, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"] }
+    { "id": "s_apple", "role": "carb", "name": "사과", "query": "못생겼지만 맛있는 조각 사과(600g)", "baseG": 150, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "개", "g": 300 } },
+    { "id": "s_sweetpotato", "role": "carb", "name": "찐고구마", "query": "고구마_찐고구마", "baseG": 100, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"] },
+    { "id": "s_potato", "role": "carb", "name": "찐감자", "query": "감자_찐감자", "baseG": 150, "maxCount": 1, "meals": ["점심", "저녁"], "portion": { "name": "개", "g": 150 } },
+    { "id": "s_bread", "role": "carb", "name": "통밀식빵", "query": "식빵_통밀식빵", "baseG": 35, "maxCount": 1, "meals": ["아침", "점심"], "portion": { "name": "장", "g": 35 } },
+    { "id": "s_nuts", "role": "fat", "name": "견과류", "query": "너츠포유 하루견과", "baseG": 20, "maxCount": 1, "meals": ["아침", "점심", "저녁", "간식"], "portion": { "name": "봉", "g": 20 } },
+    { "id": "s_broccoli", "role": "veg", "name": "브로콜리", "query": "브로콜리", "baseG": 70, "maxCount": 1, "meals": ["점심", "저녁"] },
+    { "id": "s_spinach", "role": "veg", "savory": true, "name": "시금치나물", "query": "시금치나물", "baseG": 50, "maxCount": 1, "meals": ["점심", "저녁"] },
+    { "id": "s_sprouts", "role": "veg", "savory": true, "name": "콩나물무침", "query": "콩나물무침", "baseG": 50, "maxCount": 1, "meals": ["점심", "저녁"] },
+    { "id": "s_salad", "role": "veg", "name": "양상추 샐러드", "query": "샐러드_양상추", "baseG": 50, "maxCount": 1, "meals": ["점심", "저녁"] }
   ],
   "templates": [
     {
@@ -242,7 +259,7 @@
       ]
     },
     {
-      "id": "c06", "name": "고구마 + 우유", "category": "편의점", "meals": ["아침", "간식"], "tags": ["간편식"],
+      "id": "c06", "name": "고구마 + 우유", "category": "편의점", "sweet": true, "meals": ["아침", "간식"], "tags": ["간편식"],
       "items": [
         { "query": "고구마_찐고구마", "displayName": "찐고구마", "baseG": 150, "adjustable": true, "stepG": 50 },
         { "query": "서울우유", "displayName": "우유", "baseG": 200, "adjustable": false, "portion": { "name": "팩", "g": 200 } }
@@ -291,9 +308,9 @@
       ]
     },
     {
-      "id": "c13", "name": "프로틴 음료 + 바나나", "category": "편의점", "meals": ["아침", "간식"], "tags": ["간편식"],
+      "id": "c13", "name": "프로틴 음료 + 바나나", "category": "편의점", "sweet": true, "meals": ["아침", "간식"], "tags": ["간편식"],
       "items": [
-        { "query": "프로틴 드링크", "displayName": "프로틴 음료", "baseG": 250, "adjustable": false, "liquid": true, "drink": true, "portion": { "name": "병", "g": 250 } },
+        { "query": "프로틴 드링크", "displayName": "프로틴 음료", "dairy": "other", "baseG": 250, "adjustable": false, "liquid": true, "drink": true, "portion": { "name": "병", "g": 250 } },
         { "query": "바나나", "foodCategory": "농산가공식품류", "baseG": 100, "adjustable": false, "portion": { "name": "개", "g": 100 } }
       ]
     },
@@ -391,7 +408,46 @@
     },
 
     {
-      "id": "p01", "name": "그릭요거트 + 견과류", "category": "단백질간식", "meals": ["간식", "아침"], "tags": ["간편식"],
+      "id": "n01", "name": "바나나", "category": "일반식", "sweet": true, "meals": ["간식"], "tags": ["간편식"],
+      "items": [
+        { "query": "바나나", "foodCategory": "농산가공식품류", "processed": true, "baseG": 100, "adjustable": true, "stepG": 50, "portion": { "name": "개", "g": 100 } }
+      ]
+    },
+    {
+      "id": "n02", "name": "사과", "category": "일반식", "sweet": true, "meals": ["간식"], "tags": ["간편식"],
+      "items": [
+        { "query": "못생겼지만 맛있는 조각 사과(600g)", "displayName": "사과", "processed": true, "baseG": 200, "adjustable": true, "stepG": 50, "portion": { "name": "개", "g": 300 } }
+      ]
+    },
+    {
+      "id": "n03", "name": "찐고구마", "category": "일반식", "sweet": true, "meals": ["간식"], "tags": [],
+      "items": [
+        { "query": "고구마_찐고구마", "displayName": "찐고구마", "baseG": 100, "adjustable": true, "stepG": 50 }
+      ]
+    },
+    {
+      "id": "n04", "name": "바나나 + 무가당 두유", "category": "일반식", "sweet": true, "meals": ["간식"], "tags": ["간편식"],
+      "items": [
+        { "query": "바나나", "foodCategory": "농산가공식품류", "processed": true, "baseG": 100, "adjustable": true, "stepG": 50, "portion": { "name": "개", "g": 100 } },
+        { "query": "연세두유 무가당 두유 오리지널", "displayName": "무가당 두유", "processed": true, "baseG": 190, "adjustable": false, "portion": { "name": "팩", "g": 190 } }
+      ]
+    },
+    {
+      "id": "n05", "name": "사과 + 견과류", "category": "일반식", "sweet": true, "meals": ["간식"], "tags": ["간편식"],
+      "items": [
+        { "query": "못생겼지만 맛있는 조각 사과(600g)", "displayName": "사과", "processed": true, "baseG": 150, "adjustable": true, "stepG": 50, "portion": { "name": "개", "g": 300 } },
+        { "query": "너츠포유 하루견과", "displayName": "견과류", "processed": true, "baseG": 20, "adjustable": false, "portion": { "name": "봉", "g": 20 } }
+      ]
+    },
+    {
+      "id": "n06", "name": "견과류 한 봉", "category": "일반식", "meals": ["간식"], "tags": ["간편식"],
+      "items": [
+        { "query": "너츠포유 하루견과", "displayName": "견과류", "processed": true, "baseG": 20, "adjustable": false, "portion": { "name": "봉", "g": 20 } }
+      ]
+    },
+
+    {
+      "id": "p01", "name": "그릭요거트 + 견과류", "category": "단백질간식", "sweet": true, "meals": ["간식", "아침"], "tags": ["간편식"],
       "items": [
         { "query": "그릭요거트", "baseG": 100, "adjustable": false },
         { "query": "믹스넛", "displayName": "견과류", "baseG": 10, "adjustable": false }
@@ -425,14 +481,14 @@
       ]
     },
     {
-      "id": "p06", "name": "플레인요거트 + 그래놀라", "category": "단백질간식", "meals": ["간식", "아침"], "tags": ["간편식"],
+      "id": "p06", "name": "플레인요거트 + 그래놀라", "category": "단백질간식", "sweet": true, "meals": ["간식", "아침"], "tags": ["간편식"],
       "items": [
         { "query": "플레인요거트", "baseG": 150, "adjustable": false },
         { "query": "그래놀라", "baseG": 20, "adjustable": false }
       ]
     },
     {
-      "id": "p07", "name": "프로틴바", "category": "단백질간식", "meals": ["간식"], "tags": ["간편식"],
+      "id": "p07", "name": "프로틴바", "category": "단백질간식", "sweet": true, "meals": ["간식"], "tags": ["간편식"],
       "items": [
         { "query": "프로틴바", "baseG": 40, "adjustable": false, "portion": { "name": "개", "g": 40 } }
       ]
@@ -457,7 +513,7 @@
       ]
     },
     {
-      "id": "d01", "name": "크림오브라이스 + 블루베리 + 프로틴 쉐이크", "category": "식단식", "meals": ["아침"], "tags": [],
+      "id": "d01", "name": "크림오브라이스 + 블루베리 + 프로틴 쉐이크", "category": "식단식", "sweet": true, "meals": ["아침"], "tags": [],
       "items": [
         { "query": "크림오브라이스", "baseG": 60, "adjustable": true, "stepG": 15 },
         { "query": "냉동 블루베리", "displayName": "블루베리", "baseG": 80, "adjustable": false },
@@ -465,7 +521,7 @@
       ]
     },
     {
-      "id": "d02", "name": "오트밀 + 바나나 + 프로틴 쉐이크", "category": "식단식", "meals": ["아침"], "tags": [],
+      "id": "d02", "name": "오트밀 + 바나나 + 프로틴 쉐이크", "category": "식단식", "sweet": true, "meals": ["아침"], "tags": [],
       "items": [
         { "query": "오트밀", "displayName": "오트밀", "baseG": 60, "adjustable": true, "stepG": 15 },
         { "query": "바나나", "foodCategory": "농산가공식품류", "baseG": 100, "adjustable": true, "stepG": 50, "portion": { "name": "개", "g": 100 } },
@@ -473,7 +529,7 @@
       ]
     },
     {
-      "id": "d03", "name": "그릭요거트볼", "category": "식단식", "meals": ["아침"], "tags": [],
+      "id": "d03", "name": "그릭요거트볼", "category": "식단식", "sweet": true, "meals": ["아침"], "tags": [],
       "items": [
         { "query": "그릭요거트", "baseG": 200, "adjustable": false },
         { "query": "그래놀라", "baseG": 40, "adjustable": true, "stepG": 20 },
@@ -498,7 +554,7 @@
       ]
     },
     {
-      "id": "d06", "name": "오버나이트 오트", "category": "식단식", "meals": ["아침"], "tags": [],
+      "id": "d06", "name": "오버나이트 오트", "category": "식단식", "sweet": true, "meals": ["아침"], "tags": [],
       "items": [
         { "query": "오트밀", "displayName": "오트밀", "baseG": 50, "adjustable": true, "stepG": 25 },
         { "query": "서울우유", "displayName": "우유", "baseG": 200, "adjustable": false, "portion": { "name": "팩", "g": 200 } },
@@ -507,7 +563,7 @@
       ]
     },
     {
-      "id": "d07", "name": "프로틴 팬케이크 + 블루베리 + 그릭요거트", "category": "식단식", "meals": ["아침"], "tags": [],
+      "id": "d07", "name": "프로틴 팬케이크 + 블루베리 + 그릭요거트", "category": "식단식", "sweet": true, "meals": ["아침"], "tags": [],
       "items": [
         { "query": "프로틴 팬케이크 바닐라크림 필링", "displayName": "프로틴 팬케이크", "baseG": 120, "adjustable": true, "stepG": 40 },
         { "query": "냉동 블루베리", "displayName": "블루베리", "baseG": 80, "adjustable": false },
@@ -618,28 +674,28 @@
       ]
     },
     {
-      "id": "d21", "name": "프로틴 쉐이크 + 바나나", "category": "식단식", "meals": ["간식", "아침"], "tags": ["간편식"],
+      "id": "d21", "name": "프로틴 쉐이크 + 바나나", "category": "식단식", "sweet": true, "meals": ["간식", "아침"], "tags": ["간편식"],
       "items": [
         { "query": "분리유청단백질 파워쉐이크 웨이 무맛", "displayName": "프로틴 쉐이크", "baseG": 30, "adjustable": false, "liquid": false, "drink": true, "portion": { "name": "스쿱", "g": 30 } },
         { "query": "바나나", "foodCategory": "농산가공식품류", "baseG": 100, "adjustable": true, "stepG": 50, "portion": { "name": "개", "g": 100 } }
       ]
     },
     {
-      "id": "d22", "name": "쌀과자 + 땅콩버터", "category": "식단식", "meals": ["간식"], "tags": ["간편식"],
+      "id": "d22", "name": "쌀과자 + 땅콩버터", "category": "식단식", "sweet": true, "meals": ["간식"], "tags": ["간편식"],
       "items": [
         { "query": "쌀과자", "baseG": 20, "adjustable": true, "stepG": 10 },
         { "query": "땅콩버터", "baseG": 15, "adjustable": false }
       ]
     },
     {
-      "id": "d23", "name": "그릭요거트 + 블루베리", "category": "식단식", "meals": ["간식"], "tags": ["간편식"],
+      "id": "d23", "name": "그릭요거트 + 블루베리", "category": "식단식", "sweet": true, "meals": ["간식"], "tags": ["간편식"],
       "items": [
         { "query": "그릭요거트", "baseG": 150, "adjustable": false },
         { "query": "냉동 블루베리", "displayName": "블루베리", "baseG": 50, "adjustable": false }
       ]
     },
     {
-      "id": "d24", "name": "프로틴바 + 우유", "category": "식단식", "meals": ["간식"], "tags": ["간편식"],
+      "id": "d24", "name": "프로틴바 + 우유", "category": "식단식", "sweet": true, "meals": ["간식"], "tags": ["간편식"],
       "items": [
         { "query": "프로틴바", "baseG": 40, "adjustable": false, "portion": { "name": "개", "g": 40 } },
         { "query": "서울우유", "displayName": "우유", "baseG": 200, "adjustable": false, "portion": { "name": "팩", "g": 200 } }
