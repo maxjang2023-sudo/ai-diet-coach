@@ -15,7 +15,7 @@ import WeightChart from '../../components/weight-chart';
 import WeightSummary from '../../components/weight-summary';
 import { colors } from '../../constants/theme';
 import { addDays, todayKey } from '../../lib/date';
-import { injectionDatesBetween, showInjectionOn } from '../../lib/injection-schedule';
+import { firstInjectionStart, injectionDatesBetween, showInjectionOn } from '../../lib/injection-schedule';
 import { useProfile } from '../../lib/profile';
 import { mealTotals } from '../../lib/meal-plan';
 import { loadDailyRecords, loadMeals } from '../../lib/storage';
@@ -98,7 +98,8 @@ export default function ReportScreen() {
   const listData = useMemo(() => {
     if (!records) return [];
     const rows = [...records];
-    const base = profile?.injectionBaseDate;
+    // 마지막 맞은 날 + 지난 주기 시작일 중 가장 이른 날 (지난 주기의 💉 날짜도 목록에 남게)
+    const base = firstInjectionStart(profile) ?? profile?.injectionBaseDate;
     if (isGlp1) {
       const starts = [records[0]?.date, base].filter(Boolean).sort();
       if (starts.length) {

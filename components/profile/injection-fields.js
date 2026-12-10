@@ -1,34 +1,37 @@
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { colors } from '../../constants/theme';
+import MonthCalendar from '../month-calendar';
 import { formatKoreanDate, isDateKey, todayKey } from '../../lib/date';
-import { nextInjectionDate } from '../../lib/injection-schedule';
+import { isInjectionDay, nextInjectionDate, showInjectionOn } from '../../lib/injection-schedule';
 import { cleanNumber, toNumber } from '../../lib/number-input';
-import { formatDateInput } from '../../lib/profile-form';
 
-// "내 정보"의 주사 주기 (GLP-1 모드만): 마지막 맞은 날 + 주기(일) + 다음 예정일.
+// "내 정보"의 주사 주기 (GLP-1 모드만): 마지막 맞은 날(달력) + 주기(일) + 다음 예정일.
 // 주기·용량은 추천하지 않는다. 사용자가 의료진과 정한 값을 입력한다.
-// baseDate·intervalDays: 입력 중인 글자, onChange(바뀐 값들)
-export default function InjectionFields({ baseDate, intervalDays, onChange }) {
+// baseDate·intervalDays: 지금 입력 값, periods: 지난 주기, onChange(바뀐 값들)
+// onIntervalDone(): 주기 칸 입력을 마쳤을 때 (칸을 벗어남). 입력 도중의 숫자는 여기서 처리하지 않는다
+// 달력 (22일차): 💉 맞은 날 · 초록 테두리 앞으로의 예정일 · 초록 배경 선택된 마지막 맞은 날
+//   💉는 리포트와 같은 showInjectionOn 으로 계산. 날짜를 누르면 마지막 맞은 날로 (오늘 이후는 못 누름)
+export default function InjectionFields({ baseDate, intervalDays, periods, onChange, onIntervalDone }) {
   const today = todayKey();
   const date = baseDate.trim();
   const dateOk = isDateKey(date) && date <= today; // 오늘까지만
-  const next = dateOk ? nextInjectionDate(date, toNumber(intervalDays), today) : null;
+  const interval = toNumber(intervalDays);
+  const next = dateOk ? nextInjectionDate(date, interval, today) : null;
+  const schedule = {
+    injectionBaseDate: dateOk ? date : null,
+    injectionIntervalDays: interval,
+    injectionPeriods: periods ?? [],
+  };
+  const marksOf = (key) => ({
+    injection: showInjectionOn(key, false, schedule, today),
+    upcoming: key > today && dateOk && isInjectionDay(date, interval, key),
+  });
 
   return (
     <View>
-      <Text style={styles.label}>마지막 맞은 날</Text>
-      <View style={styles.row}>
-        <TextInput
-          style={[styles.input, styles.flex]}
-          value={baseDate}
-          onChangeText={(t) => onChange({ injectionBaseDate: formatDateInput(t) })}
-          keyboardType="number-pad"
-          placeholder="예: 2026-12-07"
-          placeholderTextColor={colors.subText}
-          maxLength={10}
-          accessibilityLabel="마지막 맞은 날"
-        />
+      <View style={[styles.row, styles.labelRow]}>
+        <Text style={[styles.label, styles.flex, styles.noGap]}>마지막 맞은 날</Text>
         <Pressable
           onPress={() => onChange({ injectionBaseDate: today })}
           style={({ pressed }) => [styles.todayButton, pressed && styles.pressed]}
@@ -38,7 +41,12 @@ export default function InjectionFields({ baseDate, intervalDays, onChange }) {
           <Text style={styles.todayText}>오늘</Text>
         </Pressable>
       </View>
-      <Text style={styles.hint}>숫자 8개만 입력하면 돼요. 오늘까지만 입력할 수 있어요.</Text>
+      <MonthCalendar
+        selected={dateOk ? date : null}
+        onSelect={(key) => onChange({ injectionBaseDate: key })}
+        maxDate={today}
+        marksOf={marksOf}
+      />
 
       <Text style={[styles.label, styles.gap]}>주기(일)</Text>
       <View style={styles.row}>
@@ -46,6 +54,7 @@ export default function InjectionFields({ baseDate, intervalDays, onChange }) {
           style={[styles.input, styles.flex]}
           value={intervalDays}
           onChangeText={(t) => onChange({ injectionIntervalDays: cleanNumber(t, 0) })}
+          onEndEditing={onIntervalDone}
           keyboardType="number-pad"
           placeholder="예: 7"
           placeholderTextColor={colors.subText}
@@ -71,6 +80,8 @@ const styles = StyleSheet.create({
   label: { fontSize: 16, fontWeight: '700', color: colors.text, marginBottom: 8 },
   gap: { marginTop: 16 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  labelRow: { marginBottom: 8 },
+  noGap: { marginBottom: 0 },
   input: {
     borderWidth: 1.5,
     borderColor: colors.border,

@@ -10,7 +10,10 @@ import TargetsSummary from '../components/profile/targets-summary';
 import SaveStatus from '../components/save-status';
 import { colors } from '../constants/theme';
 import { useAuth } from '../lib/auth';
+import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
+import { isValidInterval, lastPassedInjectionDate, withPastPeriod } from '../lib/injection-schedule';
 import { targetsForProfile } from '../lib/nutrition-targets';
+import { toNumber } from '../lib/number-input';
 import {
   rescheduleInjectionReminders,
   rescheduleNotifications,
@@ -33,8 +36,16 @@ import { useAutoSave, useSaveBeforeLeave } from '../lib/use-auto-save';
 // 프로필 수정 + 모드 변경 + 알림 설정 + 로그아웃.
 // 자동 저장 (19일차): 저장 버튼 없음. lib/use-auto-save.js
 //   선택 버튼(성별·활동량·모드·약·한식 비중·유제품·운동 설정·루틴 스타일)은 누르는 순간 저장
-//   글자·숫자 칸(닉네임·출생연도·키·체중·목표 체중·마지막 맞은 날·주기)은 입력 멈추고 1초 뒤 저장
+//   글자·숫자 칸(닉네임·출생연도·키·체중·목표 체중·주기)은 입력 멈추고 1초 뒤 저장
+//   마지막 맞은 날은 달력에서 누르는 순간 저장 (더 나중 날짜면 먼저 물어봄)
 //   주사 주기 (21일차): GLP-1 모드일 때만 보임. 저장되면 주사 알림만 다시 예약
+//   지난 주기 (22일차): 마지막 맞은 날을 바꿔도 지난 💉 날짜가 리포트에 남게
+//     - 마지막 맞은 날을 더 나중 날짜로 (달력에서 누르거나 "오늘") → 새로 맞았어요 / 날짜를 잘못 적었어요 / 취소
+//       새로 맞았어요: 지금 주기를 지난 주기에 넣고 새 날짜로. 잘못 적었어요: 날짜만. 취소: 원래 날짜로
+//       더 이전 날짜 · 처음 입력: 묻지 않고 날짜만. 고를 때까지는 원래 날짜로 저장해 둔다
+//     - 주기는 칸 입력을 마쳤을 때 한 번만 처리 (입력 도중에는 원래 주기로 저장해 둔다)
+//       어제까지 지나간 예정일이 있으면 예전 주기를 지난 주기에 넣고, 가장 최근 예정일을 새 마지막 맞은 날로
+//     - 마지막 맞은 날·주기·지난 주기는 한 번에 저장 (lib/storage 의 saveProfile). 지난 주기는 지우지 않는다
 //   물 섭취량 안내: 켜기/끄기 누르는 순간 저장. 저장되면 물 알림만 다시 예약 (끄면 취소)
 //   범위를 벗어나거나 빈 칸은 저장하지 않고 칸 아래에 안내 (그 칸만 빼고 나머지는 저장)
 //   알림 설정은 이 기기에 바로 저장하고 알림을 바로 다시 예약 (components/notification-settings)
@@ -71,10 +82,10 @@ const TEXT_KEYS = new Set([
   'startWeightKg',
   'goalWeightKg',
   'glp1StartDate',
-  'injectionBaseDate',
-  'injectionIntervalDays',
+  'injectionIntervalDays', // 마지막 맞은 날은 달력으로 고름 (22일차) → 누르는 순간 저장
+
 ]);
-const INJECTION_KEYS = ['injectionBaseDate', 'injectionIntervalDays'];
+const INJECTION_KEYS = ['injectionBaseDate', 'injectionIntervalDays', 'injectionPeriods'];
 
 // 저장 못 한 설정 이름 (DB 에 칸이 아직 없을 때)
 const FIELD_LABELS = {
@@ -86,6 +97,7 @@ const FIELD_LABELS = {
   routineStyle: '루틴 스타일',
   injectionBaseDate: '마지막 맞은 날',
   injectionIntervalDays: '주사 주기',
+  injectionPeriods: '지난 주사 기록',
   waterGuide: '물 섭취량 안내',
 };
 
@@ -185,7 +197,89 @@ export default function MyInfoScreen() {
   const autoSave = useAutoSave(persist, { delay: 1000 });
   useSaveBeforeLeave(autoSave); // 나갈 때 남은 변경 저장
 
+  // 주사 주기의 확정된 값: 마지막 맞은 날은 날짜를 끝까지 입력했을 때, 주기는 칸 입력을 마쳤을 때 바뀐다
+  const injRef = useRef({ base: form.injectionBaseDate, interval: form.injectionIntervalDays });
+  const intervalTypingRef = useRef(false); // 주기 칸 입력 중 (아직 처리 안 함)
+
   function update(changes) {
+    if ('injectionIntervalDays' in changes) intervalTypingRef.current = true;
+    if ('injectionBaseDate' in changes) {
+      const date = changes.injectionBaseDate.trim();
+      const prev = injRef.current.base;
+      if (isDateKey(date) && date <= todayKey()) {
+        // 더 나중 날짜 → 물어봄. 더 이전 날짜 · 처음 입력 → 날짜만
+        if (isDateKey(prev) && date > prev) {
+          askLaterBaseDate(changes, date, prev);
+          return;
+        }
+        injRef.current = { ...injRef.current, base: date };
+      }
+    }
+    apply(changes);
+  }
+
+  // 마지막 맞은 날을 더 나중 날짜로: 입력한 날짜는 보이게 하고, 고를 때까지 저장은 원래 날짜로
+  function askLaterBaseDate(changes, date, prev) {
+    apply(changes, { holdBase: true });
+    const choose = (next) => {
+      injRef.current = { ...injRef.current, base: next.injectionBaseDate };
+      apply(next, { immediate: true });
+    };
+    Alert.alert(
+      '마지막 맞은 날을 바꿀까요?',
+      `${formatKoreanDate(prev)} → ${formatKoreanDate(date)}`,
+      [
+        {
+          text: '새로 맞았어요',
+          // 지금까지의 시작일·주기를 지난 주기에 넣고 새 날짜로 (같이 저장)
+          onPress: () =>
+            choose({
+              injectionBaseDate: date,
+              injectionPeriods: withPastPeriod(
+                formRef.current.injectionPeriods,
+                prev,
+                toNumber(injRef.current.interval)
+              ),
+            }),
+        },
+        { text: '날짜를 잘못 적었어요', onPress: () => choose({ injectionBaseDate: date }) },
+        { text: '취소', style: 'cancel', onPress: () => choose({ injectionBaseDate: prev }) },
+      ],
+      { cancelable: false }
+    );
+  }
+
+  // 주기 칸 입력을 마쳤을 때 한 번만: 어제까지 지나간 예정일이 있으면 예전 주기를 지난 주기에 넣고
+  // 가장 최근에 지나간 예정일을 새 마지막 맞은 날로. 없으면 주기만
+  function finishInterval() {
+    if (!intervalTypingRef.current) return;
+    intervalTypingRef.current = false;
+    const f = formRef.current;
+    const typed = toNumber(f.injectionIntervalDays);
+    const prevInterval = toNumber(injRef.current.interval);
+    // 틀린 숫자는 그대로 저장 시도 → 칸 아래 안내 (저장 안 됨). 같은 숫자면 바뀐 것 없음
+    if (!isValidInterval(typed) || typed === prevInterval) {
+      apply({}, { immediate: true });
+      return;
+    }
+    const base = injRef.current.base;
+    const passed = lastPassedInjectionDate(base, prevInterval, todayKey());
+    const changes = { injectionIntervalDays: f.injectionIntervalDays };
+    if (passed) {
+      changes.injectionPeriods = withPastPeriod(f.injectionPeriods, base, prevInterval);
+      changes.injectionBaseDate = passed;
+    }
+    injRef.current = { base: passed ?? base, interval: f.injectionIntervalDays };
+    apply(changes, { immediate: true });
+  }
+  // 주기 칸을 입력하던 중에 화면이 닫혀도 한 번 처리
+  const finishIntervalRef = useRef(finishInterval);
+  finishIntervalRef.current = finishInterval;
+  useEffect(() => () => finishIntervalRef.current(), []);
+
+  // 입력 반영 + 자동 저장 예약
+  //   주기 입력 중이면 확정된 주기로, holdBase 면 확정된 마지막 맞은 날로 저장 (입력 도중 값으로 저장하지 않게)
+  function apply(changes, { immediate, holdBase = false } = {}) {
     const next = { ...formRef.current, ...changes };
     formRef.current = next;
     setForm(next);
@@ -200,8 +294,12 @@ export default function MyInfoScreen() {
       for (const k of keys) delete copy[k];
       return copy;
     });
-    const immediate = !Object.keys(changes).some((k) => TEXT_KEYS.has(k));
-    autoSave.schedule(next, { immediate });
+    let toSave = next;
+    if (intervalTypingRef.current) toSave = { ...toSave, injectionIntervalDays: injRef.current.interval };
+    if (holdBase) toSave = { ...toSave, injectionBaseDate: injRef.current.base };
+    autoSave.schedule(toSave, {
+      immediate: immediate ?? !Object.keys(changes).some((k) => TEXT_KEYS.has(k)),
+    });
   }
 
   function handleNotifStatus(s) {
@@ -216,6 +314,7 @@ export default function MyInfoScreen() {
   // 로그아웃하면 app/_layout.js 가 알아서 로그인 화면으로 넘긴다. (남은 변경은 먼저 저장)
   async function handleLogout() {
     setLoggingOut(true);
+    finishInterval(); // 주기 칸 입력 중이었으면 먼저 처리
     await autoSave.flush();
     const { error } = await supabase.auth.signOut();
     if (error) {
@@ -247,7 +346,9 @@ export default function MyInfoScreen() {
               <InjectionFields
                 baseDate={form.injectionBaseDate}
                 intervalDays={form.injectionIntervalDays}
+                periods={form.injectionPeriods}
                 onChange={update}
+                onIntervalDone={finishInterval}
               />
             ) : s.key === 'waterGuide' ? (
               <View style={styles.switchRow}>
