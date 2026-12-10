@@ -13,6 +13,7 @@ import { takeMealSaved } from '../../lib/last-saved-meal';
 import { buildMealFeedback } from '../../lib/meal-feedback';
 import { groupByMealType, mealTotals, planMealTargets } from '../../lib/meal-plan';
 import { loadMeals } from '../../lib/storage';
+import { useSelectedDate } from '../../lib/selected-date';
 import { useNutritionTargets } from '../../lib/use-nutrition-targets';
 
 // "식사" 탭: (방금 기록한 끼니 카드) → 날짜 이동 → 합계 카드 → 끼니 카드 4개 (아침·점심·저녁·간식)
@@ -22,7 +23,7 @@ import { useNutritionTargets } from '../../lib/use-nutrition-targets';
 // 끼니 카드의 "추천 보기" (기록 없는 끼니만) → app/recommend-meal.js (추천 → 확인·수정 → 저장)
 
 export default function MealScreen() {
-  const [dateKey, setDateKey] = useState(todayKey());
+  const { dateKey, setDateKey } = useSelectedDate(); // 오늘 기록 · 운동 탭과 같은 날짜
   const [data, setData] = useState(null); // { date, meals }
   const [loadError, setLoadError] = useState(false);
   const { targets, loading: targetsLoading } = useNutritionTargets();

@@ -3,6 +3,7 @@ import { Pressable } from 'react-native';
 import { router, Tabs } from 'expo-router';
 import { colors } from '../../constants/theme';
 import { useNotificationScheduler, useNotificationTapNavigation } from '../../lib/notifications';
+import { SelectedDateProvider } from '../../lib/selected-date';
 
 // 화면 아래 탭 4개를 정의한다. name은 같은 폴더의 파일 이름과 같아야 한다.
 // 순서: 오늘 기록 / 식사 / 운동 / 리포트
@@ -11,7 +12,9 @@ export default function TabLayout() {
   useNotificationScheduler();
   useNotificationTapNavigation();
 
+  // 오늘 기록 · 식사 · 운동 탭이 선택한 날짜 하나를 같이 쓴다 (lib/selected-date.js)
   return (
+    <SelectedDateProvider>
     <Tabs screenOptions={{ tabBarActiveTintColor: colors.primary }}>
       <Tabs.Screen
         name="index"
@@ -62,5 +65,6 @@ export default function TabLayout() {
         }}
       />
     </Tabs>
+    </SelectedDateProvider>
   );
 }

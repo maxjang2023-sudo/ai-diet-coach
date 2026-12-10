@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   KeyboardAvoidingView,
   Pressable,
@@ -13,15 +13,17 @@ import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
 import CoachCard from '../../components/coach-card';
+import DateNav from '../../components/date-nav';
 import FormSection from '../../components/form-section';
 import ScoreButtons from '../../components/score-buttons';
 import TodayTargetCard from '../../components/today-target-card';
 import { colors } from '../../constants/theme';
-import { addDays, formatDayWithWeekday, formatKoreanDate, isDateKey, todayKey } from '../../lib/date';
+import { formatDayWithWeekday, isDateKey, todayKey } from '../../lib/date';
 import { mealTotals } from '../../lib/meal-plan';
 import { requestReschedule } from '../../lib/notifications';
 import { formatNumber } from '../../lib/number-input';
 import { useProfile } from '../../lib/profile';
+import { useSelectedDate } from '../../lib/selected-date';
 import { loadDailyRecord, loadMeals, saveDailyRecord } from '../../lib/storage';
 import { useNutritionTargets } from '../../lib/use-nutrition-targets';
 
@@ -116,10 +118,21 @@ export default function TodayScreen() {
   const headerHeight = useHeaderHeight();
   const today = todayKey();
 
-  const [dateKey, setDateKey] = useState(today);
+  const { dateKey, setDateKey } = useSelectedDate(); // 식사 · 운동 탭과 같은 날짜
   const [form, setForm] = useState(EMPTY_FORM);
   // 상태: loading(불러오는 중) / idle(평소) / loaded(저장된 기록 불러옴) / saving / saved / save-error / load-error
   const [status, setStatus] = useState('loading');
+  // 날짜가 바뀌어서 저장 안 한 입력을 원래 날짜에 저장했을 때 등의 안내 문구
+  const [notice, setNotice] = useState(null); // { text, error }
+
+  // 날짜를 바꿔도 저장 안 한 입력이 사라지거나 다른 날짜에 저장되지 않게 하기 위한 값들
+  const formRef = useRef(form); // 지금 입력칸 내용 (날짜가 바뀐 직후에도 예전 내용을 꺼내기 위함)
+  formRef.current = form;
+  const formDateRef = useRef(null); // 지금 입력칸이 어느 날짜의 기록인지
+  const dirtyRef = useRef(false); // 저장 안 한 입력이 있는지
+  const editCountRef = useRef(0); // 입력할 때마다 +1
+  const draftsRef = useRef({}); // 저장하지 못한 입력 { 날짜: 입력칸 }. 그 날짜로 돌아오면 다시 보여 준다
+  const loadedRef = useRef(false); // 지금 날짜의 저장된 기록을 제대로 불러왔는지
 
   // 부작용·주사한 날은 GLP-1 모드일 때만 보인다. (숨겨도 불러온 값은 그대로 들고 있다가 다시 저장 → 지워지지 않음)
   const { profile } = useProfile();
@@ -156,14 +169,67 @@ export default function TodayScreen() {
     }
   }, [requestedDate, requestNonce]);
 
+  // 날짜가 바뀌기 전 날짜에 입력하던 내용을 그 날짜에 저장한다. (다른 날짜에 저장되지 않게)
+  function saveUnsaved(date, unsavedForm) {
+    draftsRef.current[date] = unsavedForm; // 저장에 실패해도 그 날짜로 돌아오면 다시 보이게
+    const label = formatDayWithWeekday(date);
+    saveDailyRecord(date, formToRecord(unsavedForm))
+      .then(() => {
+        if (draftsRef.current[date] === unsavedForm) delete draftsRef.current[date];
+        setNotice({ text: `${label}에 입력하던 내용을 그 날짜에 저장했어요`, error: false });
+        refreshTargets();
+        requestReschedule();
+      })
+      .catch(() => {
+        setNotice({
+          text: `${label}에 입력하던 내용을 저장하지 못했어요. 그 날짜로 가면 입력이 남아 있으니 다시 저장해 주세요.`,
+          error: true,
+        });
+      });
+  }
+
   // 날짜가 바뀔 때마다 그날 기록을 불러온다.
   useEffect(() => {
+    // 저장 안 한 입력이 있으면 원래 날짜에 저장한다
+    const prevDate = formDateRef.current;
+    if (prevDate && prevDate !== dateKey && dirtyRef.current) {
+      if (loadedRef.current) {
+        saveUnsaved(prevDate, formRef.current);
+      } else {
+        // 기록을 못 불러온 날짜는 자동 저장하면 원래 기록을 덮어쓸 수 있어서, 입력만 남겨 둔다
+        draftsRef.current[prevDate] = formRef.current;
+        setNotice({
+          text: `${formatDayWithWeekday(prevDate)}에 입력하던 내용은 그 날짜로 가면 남아 있어요. 다시 저장해 주세요.`,
+          error: true,
+        });
+      }
+    } else {
+      setNotice(null);
+    }
+    formDateRef.current = dateKey;
+    dirtyRef.current = false;
+    loadedRef.current = false;
+
+    // 저장하지 못했던 입력이 있는 날짜면 그 입력을 다시 보여 준다
+    const draft = draftsRef.current[dateKey];
+    if (draft) {
+      delete draftsRef.current[dateKey];
+      setForm(draft);
+      dirtyRef.current = true;
+      // loadedRef 는 false 그대로: 또 다른 날짜로 가면 자동 저장하지 않고 다시 남겨 둔다
+      setStatus('idle');
+      setNotice({ text: '저장하지 못했던 입력이 남아 있어요. 저장을 눌러 주세요.', error: true });
+      return undefined;
+    }
+
     let active = true; // 빠르게 날짜를 넘길 때, 늦게 도착한 예전 날짜 결과는 무시하기 위함
     setForm(EMPTY_FORM);
     setStatus('loading');
     loadDailyRecord(dateKey)
       .then((record) => {
         if (!active) return;
+        loadedRef.current = true;
+        dirtyRef.current = false; // 불러온 기록으로 입력칸을 새로 채움
         setForm(record ? recordToForm(record) : EMPTY_FORM);
         setStatus(record ? 'loaded' : 'idle');
       })
@@ -177,11 +243,15 @@ export default function TodayScreen() {
 
   // 입력칸 하나를 바꾼다. 무언가 바뀌면 "저장됨" 표시는 지운다.
   function update(changes) {
+    dirtyRef.current = true;
+    editCountRef.current += 1;
     setForm((prev) => ({ ...prev, ...changes }));
     setStatus((prev) => (prev === 'loading' || prev === 'saving' ? prev : 'idle'));
   }
 
   function updateSideEffect(key, value) {
+    dirtyRef.current = true;
+    editCountRef.current += 1;
     setForm((prev) => ({ ...prev, sideEffects: { ...prev.sideEffects, [key]: value } }));
     setStatus((prev) => (prev === 'loading' || prev === 'saving' ? prev : 'idle'));
   }
@@ -193,14 +263,32 @@ export default function TodayScreen() {
   }
 
   async function handleSave() {
+    // 저장 중에 날짜가 바뀌어도 누른 때의 날짜·내용으로 저장한다
+    const saveDate = dateKey;
+    const saveForm = form;
+    const editCount = editCountRef.current;
+    dirtyRef.current = false;
     setStatus('saving');
     try {
-      await saveDailyRecord(dateKey, formToRecord(form));
-      setStatus('saved');
+      await saveDailyRecord(saveDate, formToRecord(saveForm));
+      if (formDateRef.current === saveDate) {
+        // 저장하는 동안 또 입력했으면 "저장됨" 대신 평소 상태
+        setStatus(editCountRef.current === editCount ? 'saved' : 'idle');
+      }
       refreshTargets(); // 체중이 바뀌었을 수 있으니 목표 다시 계산
       requestReschedule(); // 알림 문구도 최신 기록으로 다시 예약
     } catch (e) {
-      setStatus('save-error');
+      if (formDateRef.current === saveDate) {
+        dirtyRef.current = true;
+        setStatus('save-error');
+      } else if (editCountRef.current === editCount) {
+        // 이미 다른 날짜로 넘어갔으면: 입력을 남겨 두었다가 그 날짜로 돌아오면 다시 보여 준다
+        draftsRef.current[saveDate] = saveForm;
+        setNotice({
+          text: `${formatDayWithWeekday(saveDate)} 기록을 저장하지 못했어요. 그 날짜로 가면 입력이 남아 있으니 다시 저장해 주세요.`,
+          error: true,
+        });
+      }
     }
   }
 
@@ -237,36 +325,11 @@ export default function TodayScreen() {
           proteinSource={proteinSource}
         />
 
-        {/* 1. 날짜 */}
-        <View style={styles.dateRow}>
-          <Pressable
-            onPress={() => setDateKey(addDays(dateKey, -1))}
-            style={styles.arrow}
-            accessibilityLabel="전날"
-            hitSlop={8}
-          >
-            <Text style={styles.arrowText}>◀</Text>
-          </Pressable>
-          <View style={styles.dateCenter}>
-            <Text style={styles.dateText}>{formatKoreanDate(dateKey)}</Text>
-            {isToday ? (
-              <Text style={styles.todayBadge}>오늘</Text>
-            ) : (
-              <Pressable onPress={() => setDateKey(today)} hitSlop={8}>
-                <Text style={styles.goToday}>오늘로 이동</Text>
-              </Pressable>
-            )}
-          </View>
-          <Pressable
-            onPress={() => setDateKey(addDays(dateKey, 1))}
-            style={[styles.arrow, isToday && styles.arrowDisabled]}
-            disabled={isToday}
-            accessibilityLabel="다음날"
-            hitSlop={8}
-          >
-            <Text style={styles.arrowText}>▶</Text>
-          </Pressable>
-        </View>
+        {/* 1. 날짜 (식사 · 운동 탭과 같이 움직임) */}
+        <DateNav dateKey={dateKey} onChange={setDateKey} />
+        {notice ? (
+          <Text style={[styles.notice, notice.error && styles.statusError]}>{notice.text}</Text>
+        ) : null}
 
         {/* 2. 체중 */}
         <FormSection title="체중 (kg)">
@@ -353,8 +416,8 @@ export default function TodayScreen() {
         {/* 6. 단백질 (입력칸 없음: 식사 기록에서 자동 합산) */}
         <FormSection title="단백질">
           <Text style={styles.proteinValue}>
-            단백질 {proteinG === null ? '—' : formatNumber(proteinG, 1)} / 목표{' '}
-            {proteinGoal === null ? '—' : formatNumber(proteinGoal, 0)} g
+            {proteinG === null ? '—' : formatNumber(proteinG, 1)} / 목표{' '}
+            {proteinGoal === null ? '—' : `${formatNumber(proteinGoal, 0)}g`}
           </Text>
           <Text style={styles.mealHint}>
             {hasMeals
@@ -452,28 +515,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   content: { padding: 16, paddingBottom: 40, backgroundColor: colors.background, flexGrow: 1 },
 
-  dateRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.card,
-    borderRadius: 14,
-    padding: 12,
-    marginBottom: 12,
-  },
-  arrow: {
-    width: 48,
-    height: 48,
-    borderRadius: 24,
-    backgroundColor: colors.primaryLight,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  arrowDisabled: { opacity: 0.3 },
-  arrowText: { fontSize: 18, color: colors.primary },
-  dateCenter: { flex: 1, alignItems: 'center' },
-  dateText: { fontSize: 19, fontWeight: '700', color: colors.text },
-  todayBadge: { marginTop: 4, fontSize: 14, fontWeight: '600', color: colors.primary },
-  goToday: { marginTop: 4, fontSize: 14, color: colors.primary, textDecorationLine: 'underline' },
+  notice: { marginTop: -4, marginBottom: 12, fontSize: 15, color: colors.primary, textAlign: 'center' },
 
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   input: {

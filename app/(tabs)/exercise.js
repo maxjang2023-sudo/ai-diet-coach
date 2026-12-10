@@ -9,13 +9,14 @@ import RoutineCard from '../../components/exercise/routine-card';
 import { colors } from '../../constants/theme';
 import { addDays, formatMonthDay, startOfWeek, todayKey } from '../../lib/date';
 import { summarizeExerciseDay, summarizeExerciseWeek } from '../../lib/exercise-stats';
+import { useSelectedDate } from '../../lib/selected-date';
 import { loadExerciseLogs, setExerciseCompleted } from '../../lib/storage';
 
 // "운동" 탭: 날짜 이동 → (오늘이면) 오늘의 추천 루틴 카드 → 그날 요약 → 그날 운동 목록 → + 운동 추가
 // 탭에 들어올 때마다(추가/수정 창을 닫고 돌아올 때 포함) 새로 불러온다.
 
 export default function ExerciseScreen() {
-  const [dateKey, setDateKey] = useState(todayKey());
+  const { dateKey, setDateKey } = useSelectedDate(); // 오늘 기록 · 식사 탭과 같은 날짜
   const [weekData, setWeekData] = useState(null); // { from, entries }: 고른 날짜가 속한 주(월~일)의 운동들
   const [loadError, setLoadError] = useState(false);
   const [reloadKey, setReloadKey] = useState(0); // 완료 체크를 바꾸면 다시 불러오기
