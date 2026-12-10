@@ -11,9 +11,11 @@ import {
 import {
   ensurePermission,
   getPermissionStatus,
+  rescheduleInjectionReminders,
   rescheduleNotifications,
   sendTestNotification,
 } from '../lib/notifications';
+import { useProfile } from '../lib/profile';
 
 // 내 정보 화면의 "알림 설정" 칸: 알림마다 켜기/끄기 + 시간 바꾸기 + 테스트 알림.
 // 바꾸면 바로 이 기기에 저장하고 알림 예약을 바로 다시 건다.
@@ -23,6 +25,8 @@ const ITEMS = [
   { key: 'morning', title: '아침 미션', desc: '오늘 목표 칼로리·단백질과 오늘의 미션 1가지' },
   { key: 'evening', title: '저녁 체크인', desc: '아직 안 적은 기록(체중·끼니·운동) 안내' },
   { key: 'weekly', title: '주간 리포트', desc: '매주 월요일, 지난주 체중 평균 변화', dayLabel: '매주 월요일' },
+  // GLP-1 모드일 때만 보임. 예정일은 위 "주사 주기"(마지막 맞은 날 + 주기)로 계산
+  { key: 'injection', title: '주사 예정일', desc: '예정일에 "오늘은 주사 맞는 날이에요"', dayLabel: '예정일', glp1Only: true },
 ];
 
 const MINUTE_STEP = 10;
@@ -39,6 +43,8 @@ export default function NotificationSettings({ onSaveStatus }) {
   const [notice, setNotice] = useState(''); // 안내 문구
   const [noticeIsError, setNoticeIsError] = useState(false);
   const [testing, setTesting] = useState(null); // 예약 중인 테스트: 'morning' | 'weekly' | null
+  const { profile } = useProfile();
+  const isGlp1 = profile?.mode === 'GLP-1';
 
   useEffect(() => {
     let active = true;
@@ -61,12 +67,15 @@ export default function NotificationSettings({ onSaveStatus }) {
     setNoticeIsError(isError);
   }
 
-  async function apply(next) {
+  // key: 바뀐 알림. 주사 알림이 바뀌면 주사 알림만, 나머지는 코치 알림만 다시 예약
+  async function apply(next, key) {
     setSettings(next);
     onSaveStatus?.('saving');
     try {
       await saveNotificationSettings(next);
-      rescheduleNotifications().catch(() => {}); // 바뀐 켜기/끄기·시간으로 바로 다시 예약
+      // 바뀐 켜기/끄기·시간으로 바로 다시 예약
+      if (key === 'injection') rescheduleInjectionReminders().catch(() => {});
+      else rescheduleNotifications().catch(() => {});
       onSaveStatus?.('saved');
     } catch {
       onSaveStatus?.(null);
@@ -84,12 +93,12 @@ export default function NotificationSettings({ onSaveStatus }) {
       }
     }
     showNotice(value ? `${ITEMS.find((i) => i.key === key).title} 알림을 켰어요.` : '');
-    apply({ ...settings, [key]: { ...settings[key], enabled: value } });
+    apply({ ...settings, [key]: { ...settings[key], enabled: value } }, key);
   }
 
   function changeTime(key, part, direction) {
     const time = shiftTime(settings[key], part, direction);
-    apply({ ...settings, [key]: { ...settings[key], ...time } });
+    apply({ ...settings, [key]: { ...settings[key], ...time } }, key);
   }
 
   async function handleTest(kind) {
@@ -109,7 +118,7 @@ export default function NotificationSettings({ onSaveStatus }) {
 
   return (
     <View>
-      {ITEMS.map((item) => {
+      {ITEMS.filter((item) => !item.glp1Only || isGlp1).map((item) => {
         const s = current[item.key];
         return (
           <View key={item.key} style={styles.item}>

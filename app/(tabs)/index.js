@@ -4,7 +4,6 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
-  Switch,
   Text,
   TextInput,
   View,
@@ -19,6 +18,7 @@ import ScoreButtons from '../../components/score-buttons';
 import TodayTargetCard from '../../components/today-target-card';
 import { colors } from '../../constants/theme';
 import { formatDayWithWeekday, isDateKey, todayKey } from '../../lib/date';
+import { isInjectionDay } from '../../lib/injection-schedule';
 import { mealTotals } from '../../lib/meal-plan';
 import { requestReschedule } from '../../lib/notifications';
 import { formatNumber } from '../../lib/number-input';
@@ -53,7 +53,6 @@ const EMPTY_FORM = {
   water: '',
   protein: '', // 예전에 직접 입력한 단백질 (보여주기만, 저장 안 함)
   sleep: '',
-  injection: false,
   memo: '',
 };
 
@@ -91,7 +90,6 @@ function recordToForm(record) {
     water: toText(record.waterL),
     protein: toText(record.proteinG),
     sleep: toText(record.sleepHours),
-    injection: Boolean(record.injection),
     memo: record.memo ?? '',
   };
 }
@@ -107,7 +105,7 @@ function formToRecord(form) {
     // 단백질(proteinG)은 보내지 않는다 → DB 의 예전 protein_g 값이 그대로 남는다 (lib/storage.js)
     sleepHours: toNumber(form.sleep),
     // 컨디션(condition)은 이제 입력받지 않아 보내지 않는다 → DB 의 예전 condition_score 값이 그대로 남는다 (lib/storage.js)
-    injection: form.injection,
+    // 주사한 날(injection)은 이제 입력받지 않아 보내지 않는다 → DB 의 예전 injection_day 값이 그대로 남는다 (lib/storage.js)
     memo: form.memo.trim(),
   };
 }
@@ -132,7 +130,8 @@ export default function TodayScreen() {
   const draftsRef = useRef({}); // 저장하지 못한 입력 { 날짜: 입력칸 }. 그 날짜로 돌아오면 다시 보여 준다
   const loadedRef = useRef(false); // 지금 날짜의 저장된 기록을 제대로 불러왔는지
 
-  // 부작용·주사한 날은 GLP-1 모드일 때만 보인다. (숨겨도 불러온 값은 그대로 들고 있다가 다시 저장 → 지워지지 않음)
+  // 부작용은 GLP-1 모드일 때만 보인다. (숨겨도 불러온 값은 그대로 들고 있다가 다시 저장 → 지워지지 않음)
+  // 주사: 체크 대신, 오늘이 예정일(내 정보의 마지막 맞은 날 + 주기)일 때만 안내 한 줄. 다른 날은 아무것도 안 보임
   const { profile } = useProfile();
   const isGlp1 = profile?.mode === 'GLP-1';
   // 불편한 증상 칸: 처음엔 한 줄로 접혀 있고, 누르면 펼친다 (접어도 값은 그대로)
@@ -293,6 +292,8 @@ export default function TodayScreen() {
   }
 
   const isToday = dateKey === today;
+  const showInjectionDay =
+    isGlp1 && isToday && isInjectionDay(profile?.injectionBaseDate, profile?.injectionIntervalDays, today);
   const isBusy = status === 'loading' || status === 'saving';
   const showSafety = isGlp1 && SIDE_EFFECTS.some((s) => form.sideEffects[s.key] === 3);
   // 접힌 줄에 보여 줄 이미 입력한 증상 (0 보다 큰 것만): "피로 2 · 메스꺼움 1"
@@ -333,6 +334,13 @@ export default function TodayScreen() {
         <DateNav dateKey={dateKey} onChange={setDateKey} />
         {notice ? (
           <Text style={[styles.notice, notice.error && styles.statusError]}>{notice.text}</Text>
+        ) : null}
+
+        {/* 주사 예정일 안내 (GLP-1 모드 + 오늘이 예정일일 때만) */}
+        {showInjectionDay ? (
+          <View style={styles.injectionBox}>
+            <Text style={styles.injectionText}>💉 오늘은 주사 맞는 날이에요</Text>
+          </View>
         ) : null}
 
         {/* 2. 체중 */}
@@ -464,23 +472,7 @@ export default function TodayScreen() {
           </View>
         </FormSection>
 
-        {/* 8. 주사한 날 (GLP-1 모드만) */}
-        {isGlp1 ? (
-        <FormSection title="주사한 날">
-          <View style={styles.switchRow}>
-            <Text style={styles.switchLabel}>{form.injection ? '주사했어요' : '주사 안 했어요'}</Text>
-            <Switch
-              value={form.injection}
-              onValueChange={(v) => update({ injection: v })}
-              trackColor={{ false: colors.border, true: colors.primary }}
-              thumbColor="#fff"
-              accessibilityLabel="주사한 날"
-            />
-          </View>
-        </FormSection>
-        ) : null}
-
-        {/* 9. 메모 */}
+        {/* 8. 메모 */}
         <FormSection title="메모">
           <TextInput
             style={[styles.input, styles.memo]}
@@ -574,8 +566,8 @@ const styles = StyleSheet.create({
   },
   safetyText: { fontSize: 16, lineHeight: 24, color: colors.warningText },
 
-  switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  switchLabel: { fontSize: 18, color: colors.text },
+  injectionBox: { marginBottom: 12, padding: 14, borderRadius: 12, backgroundColor: colors.primaryLight },
+  injectionText: { fontSize: 17, fontWeight: '700', color: colors.primary, textAlign: 'center' },
 
   memo: { minHeight: 120, textAlignVertical: 'top', fontSize: 18 },
 

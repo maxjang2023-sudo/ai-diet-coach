@@ -80,8 +80,9 @@ export default function WeeklyReportScreen() {
 
   const ready = data !== null && data.weekStart === weekStart;
   const report = useMemo(
-    () => (ready ? buildWeeklyReport({ weekStart, today: seoulTodayKey(), ...data }) : null),
-    [ready, weekStart, data]
+    // profile: 주사 날짜(💉)를 내 정보의 주사 주기로 → 내 정보에서 바꾸면 바로 다시 계산
+    () => (ready ? buildWeeklyReport({ weekStart, today: seoulTodayKey(), ...data, profile }) : null),
+    [ready, weekStart, data, profile]
   );
 
   const canGoNext = weekStart < thisWeekStart;

@@ -4,15 +4,23 @@ import { useHeaderHeight } from 'expo-router/react-navigation';
 
 import FormSection from '../components/form-section';
 import NotificationSettings from '../components/notification-settings';
+import InjectionFields from '../components/profile/injection-fields';
 import ProfileField from '../components/profile/profile-field';
 import TargetsSummary from '../components/profile/targets-summary';
 import SaveStatus from '../components/save-status';
 import { colors } from '../constants/theme';
 import { useAuth } from '../lib/auth';
 import { targetsForProfile } from '../lib/nutrition-targets';
-import { rescheduleNotifications } from '../lib/notifications';
+import { rescheduleInjectionReminders, rescheduleNotifications } from '../lib/notifications';
 import { useProfile } from '../lib/profile';
-import { formToProfile, PROFILE_FIELD_ORDER, profileToForm, validateProfile, validateProfileField } from '../lib/profile-form';
+import {
+  formToProfile,
+  PROFILE_FIELD_ORDER,
+  profileToForm,
+  validateInjectionFields,
+  validateProfile,
+  validateProfileField,
+} from '../lib/profile-form';
 import { loadLatestWeight } from '../lib/storage';
 import { supabase } from '../lib/supabase';
 import { useAutoSave, useSaveBeforeLeave } from '../lib/use-auto-save';
@@ -21,7 +29,8 @@ import { useAutoSave, useSaveBeforeLeave } from '../lib/use-auto-save';
 // 프로필 수정 + 모드 변경 + 알림 설정 + 로그아웃.
 // 자동 저장 (19일차): 저장 버튼 없음. lib/use-auto-save.js
 //   선택 버튼(성별·활동량·모드·약·한식 비중·유제품·운동 설정·루틴 스타일)은 누르는 순간 저장
-//   글자·숫자 칸(닉네임·출생연도·키·체중·목표 체중·약 시작일)은 입력 멈추고 1초 뒤 저장
+//   글자·숫자 칸(닉네임·출생연도·키·체중·목표 체중·마지막 맞은 날·주기)은 입력 멈추고 1초 뒤 저장
+//   주사 주기 (21일차): GLP-1 모드일 때만 보임. 저장되면 주사 알림만 다시 예약
 //   범위를 벗어나거나 빈 칸은 저장하지 않고 칸 아래에 안내 (그 칸만 빼고 나머지는 저장)
 //   알림 설정은 이 기기에 바로 저장하고 알림을 바로 다시 예약 (components/notification-settings)
 // 처음 가입 때 온보딩 화면은 지금처럼 "완료" 버튼 (이 화면과 상관없음)
@@ -35,6 +44,7 @@ const SECTIONS = [
   { key: 'goalWeightKg', title: '목표 체중' },
   { key: 'activityLevel', title: '활동량' },
   { key: 'mode', title: '관리 방식 (모드)', hint: '모드를 바꿔도 예전에 저장한 기록은 지워지지 않아요.' },
+  { key: 'injection', title: '주사 주기', hint: '의료진과 정한 주기를 입력하세요', glp1Only: true },
   { key: 'koreanPref', title: '한식 비중', hint: '식단 추천에서 한식을 얼마나 자주 보여 줄지 정해요. (간식은 상관없음)' },
   { key: 'dairyPref', title: '유제품', hint: '우유 빼기면 우유 대신 무가당 두유로 추천해요. 유제품 모두 빼기면 요거트·치즈·유청 단백질도 빼요.' },
   { key: 'workoutPlace', title: '운동 장소', hint: '운동 탭의 추천 루틴에 쓰여요.' },
@@ -44,7 +54,17 @@ const SECTIONS = [
 ];
 
 // 입력 멈추고 1초 뒤 저장하는 글자·숫자 칸 (그 밖은 누르는 순간 저장)
-const TEXT_KEYS = new Set(['nickname', 'birthYear', 'heightCm', 'startWeightKg', 'goalWeightKg', 'glp1StartDate']);
+const TEXT_KEYS = new Set([
+  'nickname',
+  'birthYear',
+  'heightCm',
+  'startWeightKg',
+  'goalWeightKg',
+  'glp1StartDate',
+  'injectionBaseDate',
+  'injectionIntervalDays',
+]);
+const INJECTION_KEYS = ['injectionBaseDate', 'injectionIntervalDays'];
 
 // 저장 못 한 설정 이름 (DB 에 칸이 아직 없을 때)
 const FIELD_LABELS = {
@@ -54,6 +74,8 @@ const FIELD_LABELS = {
   workoutLevel: '운동 레벨',
   workoutDays: '주 운동 횟수',
   routineStyle: '루틴 스타일',
+  injectionBaseDate: '마지막 맞은 날',
+  injectionIntervalDays: '주사 주기',
 };
 
 // 칸마다 문제 확인 → { 칸 key: 안내 문구 } (약 이름·시작일 문제는 'mode' 칸 아래에)
@@ -62,6 +84,11 @@ function fieldErrorsOf(form) {
   for (const key of PROFILE_FIELD_ORDER) {
     const message = validateProfileField(key, form);
     if (message) errors[key] = message;
+  }
+  // 주사 주기는 GLP-1 모드일 때만 확인 (다른 모드에서는 안 보이고 저장도 안 함)
+  if (form.mode === 'GLP-1') {
+    const message = validateInjectionFields(form);
+    if (message) errors.injection = message;
   }
   return errors;
 }
@@ -74,9 +101,15 @@ function withSavedValues(form, savedForm, errors) {
       merged.mode = savedForm.mode;
       merged.glp1Drug = savedForm.glp1Drug;
       merged.glp1StartDate = savedForm.glp1StartDate;
+    } else if (key === 'injection') {
+      for (const k of INJECTION_KEYS) merged[k] = savedForm[k];
     } else {
       merged[key] = savedForm[key];
     }
+  }
+  // GLP-1 모드가 아니면 주사 주기는 저장된 값 그대로 (화면에 안 보이는 칸이 바뀌지 않게)
+  if (merged.mode !== 'GLP-1') {
+    for (const k of INJECTION_KEYS) merged[k] = savedForm[k];
   }
   return merged;
 }
@@ -131,6 +164,9 @@ export default function MyInfoScreen() {
       setMessage('');
     }
     rescheduleNotifications().catch(() => {}); // 목표 숫자가 바뀌었을 수 있으니 알림 문구 바로 다시 예약
+    // 모드·주사 주기가 바뀌었을 수 있으니 주사 알림만 방금 저장한 값으로 다시 예약
+    // (화면을 나가는 중에 저장이 끝나도 여기까지 실행됨: lib/use-auto-save 가 나가기 전·닫힐 때 남은 변경을 보냄)
+    rescheduleInjectionReminders(saved).catch(() => {});
     return Object.keys(errors).length ? { skipped: '안내가 있는 칸은 저장되지 않았어요' } : null;
   }
   const autoSave = useAutoSave(persist, { delay: 1000 });
@@ -143,7 +179,9 @@ export default function MyInfoScreen() {
     setLastSource('profile');
     // 고친 칸의 안내는 입력하는 동안 지움 (입력 멈추고 저장할 때 다시 확인)
     setFieldErrors((prev) => {
-      const keys = Object.keys(changes).map((k) => (k === 'glp1Drug' || k === 'glp1StartDate' ? 'mode' : k));
+      const keys = Object.keys(changes).map((k) =>
+        k === 'glp1Drug' || k === 'glp1StartDate' ? 'mode' : INJECTION_KEYS.includes(k) ? 'injection' : k
+      );
       if (!keys.some((k) => prev[k])) return prev;
       const copy = { ...prev };
       for (const k of keys) delete copy[k];
@@ -190,9 +228,17 @@ export default function MyInfoScreen() {
           </Text>
         ) : null}
 
-        {SECTIONS.map((s) => (
+        {SECTIONS.filter((s) => !s.glp1Only || form.mode === 'GLP-1').map((s) => (
           <FormSection key={s.key} title={s.title} hint={s.hint}>
-            <ProfileField fieldKey={s.key} form={form} onChange={update} />
+            {s.key === 'injection' ? (
+              <InjectionFields
+                baseDate={form.injectionBaseDate}
+                intervalDays={form.injectionIntervalDays}
+                onChange={update}
+              />
+            ) : (
+              <ProfileField fieldKey={s.key} form={form} onChange={update} />
+            )}
             {fieldErrors[s.key] ? (
               <Text style={styles.fieldError} accessibilityRole="alert">
                 {fieldErrors[s.key]}

@@ -17,8 +17,9 @@ function withUnit(n, unit) {
 }
 
 // showGlp1: GLP-1 모드일 때만 💉·부작용 표시
+// injection: 💉를 보여줄지 (리포트 탭이 lib/injection-schedule 의 showInjectionOn 으로 정해서 넘김)
 // proteinG: 보여줄 단백질 (식사 기록 합계 또는 예전 입력값, 리포트 탭이 정해서 넘김)
-export default function RecordRow({ record, proteinG, onPress, showGlp1 = false }) {
+export default function RecordRow({ record, proteinG, onPress, showGlp1 = false, injection = false }) {
   const weight = record.weightKg == null ? DASH : `${record.weightKg.toFixed(1)} kg`;
   const strongSideEffect = showGlp1 && hasStrongSideEffect(record);
 
@@ -32,7 +33,7 @@ export default function RecordRow({ record, proteinG, onPress, showGlp1 = false 
       <View style={styles.top}>
         <View style={styles.dateBox}>
           <Text style={styles.date}>{formatDayWithWeekday(record.date)}</Text>
-          {showGlp1 && record.injection ? (
+          {showGlp1 && injection ? (
             <Text style={styles.injection} accessibilityLabel="주사한 날">
               💉
             </Text>

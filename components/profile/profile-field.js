@@ -102,7 +102,7 @@ export default function ProfileField({ fieldKey, form, onChange, autoFocus = fal
       <View>
         <ChoiceList options={MODE_OPTIONS} value={form.mode} onChange={(v) => onChange({ mode: v })} />
         {form.mode === 'GLP-1' ? (
-          <Glp1Fields drug={form.glp1Drug} startDate={form.glp1StartDate} onChange={onChange} />
+          <Glp1Fields drug={form.glp1Drug} onChange={onChange} />
         ) : null}
       </View>
     );
