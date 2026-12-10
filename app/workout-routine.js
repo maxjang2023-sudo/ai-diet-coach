@@ -3,6 +3,7 @@ import { ActivityIndicator, Alert, Pressable, ScrollView, StyleSheet, Text, View
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 
 import { ROUTINE_HISTORY_DAYS } from '../components/exercise/routine-card';
+import MuscleMap, { musclesFor } from '../components/muscle-map';
 import { colors } from '../constants/theme';
 import { addDays, formatMonthDay, isDateKey, todayKey } from '../lib/date';
 import { formatNumber } from '../lib/number-input';
@@ -204,6 +205,7 @@ export default function WorkoutRoutineScreen() {
                 exercise={exercise}
                 suggestion={suggestion}
                 warmupSet={warmupSet}
+                sex={profile?.sex}
               />
             ))}
 
@@ -254,7 +256,10 @@ function setText(s) {
   return `${formatNumber(s.weightKg, 1)}kg×${value.replace('회', '')}`;
 }
 
-function ExerciseCard({ no, exercise, suggestion, warmupSet }) {
+function ExerciseCard({ no, exercise, suggestion, warmupSet, sex }) {
+  // 종목 이름 줄을 누르면 근육 지도를 펼치고, 다시 누르면 접는다 (처음엔 접힘)
+  const [showMuscles, setShowMuscles] = useState(false);
+  const hasMuscles = Boolean(musclesFor(exercise.name)); // 유산소·사전에 없는 종목은 누를 수 없음
   const last = suggestion.last; // 본 세트만 (워밍업 빼고)
   const doneSets = last ? last.sets.filter((s) => s.completed) : [];
   const step =
@@ -267,11 +272,22 @@ function ExerciseCard({ no, exercise, suggestion, warmupSet }) {
           : '';
   return (
     <View style={styles.card}>
-      <View style={styles.cardHead}>
+      <Pressable
+        onPress={() => setShowMuscles((v) => !v)}
+        disabled={!hasMuscles}
+        style={({ pressed }) => [styles.cardHead, pressed && styles.pressed]}
+        accessibilityRole={hasMuscles ? 'button' : undefined}
+        accessibilityState={hasMuscles ? { expanded: showMuscles } : undefined}
+        accessibilityHint={hasMuscles ? '쓰는 근육 그림을 펼치거나 접어요' : undefined}
+      >
         <Text style={styles.cardNo}>{no}</Text>
-        <Text style={styles.cardName}>{exercise.name}</Text>
+        <Text style={styles.cardName}>
+          {exercise.name}
+          {hasMuscles ? <Text style={styles.cardChevron}>{showMuscles ? '  ▴' : '  ▾'}</Text> : null}
+        </Text>
         <Text style={[styles.kindTag, exercise.kind === '코어' && styles.kindCore]}>{KIND_LABEL[exercise.kind] ?? exercise.kind}</Text>
-      </View>
+      </Pressable>
+      {showMuscles ? <MuscleMap name={exercise.name} sex={sex} /> : null}
       <Text style={styles.cardPlan}>
         {exercise.sets}세트 × {repsText(exercise)} · 휴식 {restText(exercise)}
       </Text>
@@ -317,6 +333,7 @@ const styles = StyleSheet.create({
   cardHead: { flexDirection: 'row', alignItems: 'center' },
   cardNo: { width: 26, fontSize: 16, fontWeight: '700', color: colors.subText },
   cardName: { flex: 1, fontSize: 18, fontWeight: '700', color: colors.text },
+  cardChevron: { fontSize: 15, color: colors.primary },
   kindTag: {
     fontSize: 13,
     fontWeight: '600',

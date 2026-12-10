@@ -20,6 +20,7 @@ import PreviousHint from '../components/exercise/previous-hint';
 import { BAR_HEIGHT, NextExerciseBar, RestTimerBar } from '../components/exercise/rest-timer-bar';
 import SetTable, { newSetKey, setsFromForm } from '../components/exercise/set-table';
 import FormSection from '../components/form-section';
+import MuscleMap from '../components/muscle-map';
 import SaveStatus from '../components/save-status';
 import { colors } from '../constants/theme';
 import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
@@ -393,6 +394,8 @@ export default function ExerciseFormScreen() {
             category={form.category}
             placeholder={form.category === STRENGTH ? '예: 스쿼트' : '예: 러닝'}
           />
+          {/* 근육 지도: 종목이 바뀌면 바로 바뀜. 유산소·사전에 없는 종목은 안 보임 */}
+          <MuscleMap name={form.name} sex={profile?.sex} />
         </FormSection>
 
         {showSets ? (
