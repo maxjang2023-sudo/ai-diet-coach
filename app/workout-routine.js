@@ -20,7 +20,6 @@ import {
   repsText,
   settingsOf,
   restText,
-  rpeText,
   showLightOption,
   suggestionText,
   warmupText,
@@ -50,7 +49,7 @@ export default function WorkoutRoutineScreen() {
       setLoadError(false);
       Promise.all([
         loadExerciseLogs({ from: addDays(date, -ROUTINE_HISTORY_DAYS), to: date }),
-        loadDailyRecord(date).catch(() => null), // 컨디션 기록은 없어도 루틴은 보여 준다
+        loadDailyRecord(date).catch(() => null), // 그날 기록(메스꺼움·피로)은 없어도 루틴은 보여 준다
       ])
         .then(([logs, todayRecord]) => active && setData({ logs, todayRecord }))
         .catch(() => active && setLoadError(true));
@@ -158,7 +157,7 @@ export default function WorkoutRoutineScreen() {
               </Text>
             </View>
 
-            {/* 안내 줄: RPE 뜻 + (지난 기록 없는 운동이 있을 때만) 처음 무게 고르는 법 */}
+            {/* 안내 줄: 몇 회 남기고 멈출지 + (지난 기록 없는 운동이 있을 때만) 처음 무게 고르는 법 */}
             <View style={styles.guide}>
               {guideLines(plan, { place: program.place }).map((line) => (
                 <Text key={line} style={styles.guideText}>
@@ -275,7 +274,6 @@ function ExerciseCard({ no, exercise, suggestion, warmupSet }) {
       </View>
       <Text style={styles.cardPlan}>
         {exercise.sets}세트 × {repsText(exercise)} · 휴식 {restText(exercise)}
-        {exercise.rpe ? ` · ${rpeText(exercise)}` : ''}
       </Text>
       {warmupSet ? <Text style={styles.cardWarmup}>{warmupText(warmupSet, exercise)}</Text> : null}
       <Text style={styles.cardLast}>

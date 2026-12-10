@@ -199,7 +199,6 @@ function ReportBody({ report, targets, isGlp1 }) {
       <Section title="생활">
         <Row label="물 평균" value={avgText(c.water, 'L', 1)} />
         <Row label="수면 평균" value={avgText(c.sleep, '시간', 1)} />
-        <Row label="컨디션 평균" value={avgText(c.condition, '점', 1)} />
       </Section>
 
       {isGlp1 ? (

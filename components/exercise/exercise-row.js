@@ -36,9 +36,6 @@ export default function ExerciseRow({ entry, onPress, onToggleCompleted }) {
         <Text style={styles.name} numberOfLines={1}>
           {entry.name}
         </Text>
-        {entry.rpe !== null && entry.rpe !== undefined ? (
-          <Text style={styles.rpe}>힘든 정도 {entry.rpe}</Text>
-        ) : null}
         {allDone ? (
           <View style={[styles.check, styles.checkOn]} accessibilityLabel={`${entry.name} 모든 세트 완료`}>
             <Text style={[styles.checkText, styles.checkTextOn]}>✓</Text>
@@ -80,7 +77,6 @@ const styles = StyleSheet.create({
   badge: { backgroundColor: colors.primaryLight, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 },
   badgeText: { fontSize: 12, fontWeight: '700', color: colors.primary },
   name: { flex: 1, fontSize: 17, fontWeight: '700', color: colors.text },
-  rpe: { fontSize: 12, color: colors.subText },
   check: {
     width: 36,
     height: 36,

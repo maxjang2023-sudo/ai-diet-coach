@@ -21,7 +21,6 @@ import { BAR_HEIGHT, NextExerciseBar, RestTimerBar } from '../components/exercis
 import SetTable, { newSetKey, setsFromForm } from '../components/exercise/set-table';
 import FormSection from '../components/form-section';
 import SaveStatus from '../components/save-status';
-import ScoreButtons from '../components/score-buttons';
 import { colors } from '../constants/theme';
 import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { CATEGORIES, STRENGTH } from '../lib/exercise-stats';
@@ -43,11 +42,10 @@ import {
 //   새로 추가: /exercise-form?date=2026-12-02
 //   수정:      /exercise-form?id=123
 // 자동 저장 (19일차): 저장 버튼 없음. lib/use-auto-save.js
-//   바로 저장: 세트 ✓·추가·삭제, 구분, 횟수/시간 고르기, 완료 체크, 힘든 정도, 지난번 불러오기
+//   바로 저장: 세트 ✓·추가·삭제, 구분, 횟수/시간 고르기, 완료 체크, 지난번 불러오기
 //   입력 멈추고 1초 뒤 저장: 종목 이름, 무게·횟수·초, 시간·거리, 메모
 //   새 운동은 첫 저장 때 만들고 그 뒤로는 수정. 화면을 나갈 때(닫기·뒤로가기·다음 운동) 남은 변경을 저장하고 나간다.
 
-const ONE_TO_TEN = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 const CARDIO = ['유산소', '하이록스'];
 
 // 구분마다 보이는 입력 묶음
@@ -62,7 +60,6 @@ const EMPTY_FORM = {
   sets: [emptySet()],
   duration: '',
   distance: '',
-  rpe: null,
   memo: '',
   timed: false, // 시간으로 하는 운동(플랭크 등): 세트에 횟수 대신 초
   completed: true, // 유산소·하이록스·기타의 완료 표시 (직접 추가는 완료. 루틴으로 미리 만든 기록은 꺼져 있음)
@@ -93,7 +90,6 @@ function entryToForm(e) {
     sets: sets.length || !usesSets(category) ? sets : [emptySet()],
     duration: toText(e.durationMin),
     distance: toText(e.distanceKm),
-    rpe: e.rpe ?? null,
     memo: e.memo ?? '',
     timed: isTimedEntry(e.name, e.sets),
     completed: e.completed !== false,
@@ -213,7 +209,7 @@ export default function ExerciseFormScreen() {
       sets: usesSets(f.category) ? filledSets(f.sets, f.timed) : [],
       durationMin: cardio ? toNumber(f.duration) : null,
       distanceKm: cardio ? toNumber(f.distance) : null,
-      rpe: f.rpe,
+      // 힘든 정도(rpe)는 보내지 않는다 → 예전 값이 DB 에 그대로 남는다 (lib/storage.js)
       memo: f.memo.trim(),
       // 근력은 세트 완료(✓)로 세므로 기록 자체는 완료. 그 밖은 화면의 완료 체크
       completed: f.category === STRENGTH ? true : f.completed,
@@ -464,15 +460,6 @@ export default function ExerciseFormScreen() {
             </Pressable>
           </FormSection>
         ) : null}
-
-        <FormSection title="힘든 정도 (1~10)" hint="1 아주 쉬움 ~ 10 최대로 힘듦 · 다시 누르면 선택 해제">
-          <ScoreButtons
-            values={ONE_TO_TEN}
-            columns={5}
-            selected={form.rpe}
-            onSelect={(v) => update({ rpe: v }, { immediate: true })}
-          />
-        </FormSection>
 
         <FormSection title="메모">
           <TextInput

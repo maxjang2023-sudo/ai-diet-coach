@@ -53,7 +53,6 @@ const EMPTY_FORM = {
   water: '',
   protein: '', // 예전에 직접 입력한 단백질 (보여주기만, 저장 안 함)
   sleep: '',
-  condition: null,
   injection: false,
   memo: '',
 };
@@ -92,7 +91,6 @@ function recordToForm(record) {
     water: toText(record.waterL),
     protein: toText(record.proteinG),
     sleep: toText(record.sleepHours),
-    condition: record.condition ?? null,
     injection: Boolean(record.injection),
     memo: record.memo ?? '',
   };
@@ -108,7 +106,7 @@ function formToRecord(form) {
     waterL: toNumber(form.water),
     // 단백질(proteinG)은 보내지 않는다 → DB 의 예전 protein_g 값이 그대로 남는다 (lib/storage.js)
     sleepHours: toNumber(form.sleep),
-    condition: form.condition,
+    // 컨디션(condition)은 이제 입력받지 않아 보내지 않는다 → DB 의 예전 condition_score 값이 그대로 남는다 (lib/storage.js)
     injection: form.injection,
     memo: form.memo.trim(),
   };
@@ -137,6 +135,8 @@ export default function TodayScreen() {
   // 부작용·주사한 날은 GLP-1 모드일 때만 보인다. (숨겨도 불러온 값은 그대로 들고 있다가 다시 저장 → 지워지지 않음)
   const { profile } = useProfile();
   const isGlp1 = profile?.mode === 'GLP-1';
+  // 불편한 증상 칸: 처음엔 한 줄로 접혀 있고, 누르면 펼친다 (접어도 값은 그대로)
+  const [symptomsOpen, setSymptomsOpen] = useState(false);
   const { targets, loading: targetsLoading, refresh: refreshTargets } = useNutritionTargets();
 
   // 그날 식사 기록 합계 (식사 탭에서 바뀔 수 있으니 이 탭에 들어올 때마다 다시 불러옴)
@@ -295,6 +295,10 @@ export default function TodayScreen() {
   const isToday = dateKey === today;
   const isBusy = status === 'loading' || status === 'saving';
   const showSafety = isGlp1 && SIDE_EFFECTS.some((s) => form.sideEffects[s.key] === 3);
+  // 접힌 줄에 보여 줄 이미 입력한 증상 (0 보다 큰 것만): "피로 2 · 메스꺼움 1"
+  const symptomSummary = SIDE_EFFECTS.filter((s) => form.sideEffects[s.key] > 0)
+    .map((s) => `${s.label} ${form.sideEffects[s.key]}`)
+    .join(' · ');
 
   const statusText = {
     loading: '불러오는 중…',
@@ -360,9 +364,24 @@ export default function TodayScreen() {
           />
         </FormSection>
 
-        {/* 4. 부작용 (GLP-1 모드만) */}
+        {/* 4. 불편한 증상 (GLP-1 모드만). 평소에는 한 줄로 접혀 있고 누르면 펼쳐짐 */}
         {isGlp1 ? (
-        <FormSection title="부작용" hint="0 없음 · 1 약간 · 2 불편함 · 3 일상에 지장">
+        <View style={styles.symptomCard}>
+          <Pressable
+            onPress={() => setSymptomsOpen((v) => !v)}
+            style={styles.symptomToggle}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: symptomsOpen }}
+          >
+            <View style={styles.flex}>
+              <Text style={styles.symptomTitle}>불편한 증상이 있나요?</Text>
+              {symptomSummary ? <Text style={styles.symptomSummary}>{symptomSummary}</Text> : null}
+            </View>
+            <Text style={styles.symptomArrow}>{symptomsOpen ? '접기 ▲' : '열기 ▼'}</Text>
+          </Pressable>
+          {symptomsOpen ? (
+            <>
+          <Text style={styles.symptomHint}>0 없음 · 1 약간 · 2 불편함 · 3 일상에 지장</Text>
           {SIDE_EFFECTS.map((s) => (
             <View key={s.key} style={styles.sideRow}>
               <Text style={styles.sideLabel}>{s.label}</Text>
@@ -376,12 +395,14 @@ export default function TodayScreen() {
               </View>
             </View>
           ))}
+            </>
+          ) : null}
           {showSafety ? (
             <View style={styles.safetyBox} accessibilityRole="alert">
               <Text style={styles.safetyText}>{SAFETY_MESSAGE}</Text>
             </View>
           ) : null}
-        </FormSection>
+        </View>
         ) : null}
 
         {/* 5. 물 */}
@@ -443,17 +464,7 @@ export default function TodayScreen() {
           </View>
         </FormSection>
 
-        {/* 8. 컨디션 */}
-        <FormSection title="컨디션 (1~10)">
-          <ScoreButtons
-            values={ONE_TO_TEN}
-            columns={5}
-            selected={form.condition}
-            onSelect={(v) => update({ condition: v })}
-          />
-        </FormSection>
-
-        {/* 9. 주사한 날 (GLP-1 모드만) */}
+        {/* 8. 주사한 날 (GLP-1 모드만) */}
         {isGlp1 ? (
         <FormSection title="주사한 날">
           <View style={styles.switchRow}>
@@ -469,7 +480,7 @@ export default function TodayScreen() {
         </FormSection>
         ) : null}
 
-        {/* 10. 메모 */}
+        {/* 9. 메모 */}
         <FormSection title="메모">
           <TextInput
             style={[styles.input, styles.memo]}
@@ -545,6 +556,13 @@ const styles = StyleSheet.create({
 
   sideRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
   sideLabel: { width: 76, fontSize: 17, fontWeight: '600', color: colors.text },
+
+  symptomCard: { backgroundColor: colors.card, borderRadius: 14, padding: 16, marginBottom: 12 },
+  symptomToggle: { flexDirection: 'row', alignItems: 'center', minHeight: 44, gap: 8 },
+  symptomTitle: { fontSize: 18, fontWeight: '700', color: colors.text },
+  symptomSummary: { marginTop: 4, fontSize: 16, color: colors.primary, fontWeight: '600' },
+  symptomArrow: { fontSize: 15, color: colors.subText },
+  symptomHint: { marginTop: 12, marginBottom: 8, fontSize: 14, color: colors.subText },
 
   safetyBox: {
     marginTop: 10,
