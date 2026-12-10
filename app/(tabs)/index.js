@@ -49,7 +49,7 @@ const EMPTY_FORM = {
   appetite: null,
   sideEffects: Object.fromEntries(SIDE_EFFECTS.map((s) => [s.key, null])),
   water: '',
-  protein: '',
+  protein: '', // 예전에 직접 입력한 단백질 (보여주기만, 저장 안 함)
   sleep: '',
   condition: null,
   injection: false,
@@ -104,7 +104,7 @@ function formToRecord(form) {
     appetite: form.appetite,
     sideEffects: form.sideEffects,
     waterL: toNumber(form.water),
-    proteinG: toNumber(form.protein),
+    // 단백질(proteinG)은 보내지 않는다 → DB 의 예전 protein_g 값이 그대로 남는다 (lib/storage.js)
     sleepHours: toNumber(form.sleep),
     condition: form.condition,
     injection: form.injection,
@@ -141,6 +141,11 @@ export default function TodayScreen() {
   );
   const dayMeals = mealSum && mealSum.date === dateKey ? mealSum.totals : null;
   const hasMeals = Boolean(dayMeals && dayMeals.count > 0);
+  // 단백질: 식사 기록이 있으면 식사 합계, 없는 날만 예전에 직접 입력한 값
+  const oldProtein = toNumber(form.protein);
+  const proteinG = hasMeals ? dayMeals.proteinG : oldProtein;
+  const proteinSource = hasMeals ? '식사 기록 합계' : oldProtein !== null ? '예전에 직접 입력한 값' : null;
+  const proteinGoal = targets?.protein?.targetG ?? null;
 
   // 리포트 탭에서 기록 줄을 누르면 { date, t } 를 받아 그 날짜를 연다.
   // (t는 누를 때마다 바뀌는 값 → 같은 날짜를 다시 눌러도 다시 열림)
@@ -223,13 +228,13 @@ export default function TodayScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       >
-        {/* 오늘 목표: 단백질은 그날 식사 기록이 있으면 식사 합계, 없으면 아래 입력칸 값 */}
+        {/* 오늘 목표: 단백질은 그날 식사 기록이 있으면 식사 합계, 없으면 예전에 직접 입력한 값 */}
         <TodayTargetCard
           title={isToday ? '오늘 목표' : `목표 · ${formatDayWithWeekday(dateKey)} 기준`}
           targets={targets}
           loading={targetsLoading}
-          protein={hasMeals ? dayMeals.proteinG : toNumber(form.protein)}
-          proteinSource={hasMeals ? '식사 기록 합계' : '직접 입력'}
+          protein={proteinG}
+          proteinSource={proteinSource}
         />
 
         {/* 1. 날짜 */}
@@ -345,24 +350,19 @@ export default function TodayScreen() {
           </View>
         </FormSection>
 
-        {/* 6. 단백질 */}
-        <FormSection title="단백질 (g)">
-          <View style={styles.inputRow}>
-            <TextInput
-              style={[styles.input, styles.flex]}
-              value={form.protein}
-              onChangeText={(t) => update({ protein: cleanNumber(t, 0) })}
-              keyboardType="number-pad"
-              placeholder="예: 80"
-              placeholderTextColor={colors.subText}
-            />
-            <Text style={styles.unit}>g</Text>
-          </View>
-          {hasMeals ? (
-            <Text style={styles.mealHint}>
-              식사 기록 합계: {dayMeals.proteinG === null ? '—' : formatNumber(dayMeals.proteinG, 1)}g
-            </Text>
-          ) : null}
+        {/* 6. 단백질 (입력칸 없음: 식사 기록에서 자동 합산) */}
+        <FormSection title="단백질">
+          <Text style={styles.proteinValue}>
+            단백질 {proteinG === null ? '—' : formatNumber(proteinG, 1)} / 목표{' '}
+            {proteinGoal === null ? '—' : formatNumber(proteinGoal, 0)} g
+          </Text>
+          <Text style={styles.mealHint}>
+            {hasMeals
+              ? '식사 기록에서 자동으로 더해요'
+              : proteinSource
+                ? '식사 기록이 없어 예전에 직접 입력한 값을 보여줘요'
+                : '식사 탭에 기록하면 자동으로 더해져요'}
+          </Text>
         </FormSection>
 
         {/* 7. 수면 */}
@@ -489,6 +489,7 @@ const styles = StyleSheet.create({
   centerText: { textAlign: 'center' },
   unit: { fontSize: 18, color: colors.subText, minWidth: 28 },
   mealHint: { marginTop: 8, fontSize: 14, color: colors.subText },
+  proteinValue: { fontSize: 20, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
 
   stepButton: {
     width: 52,

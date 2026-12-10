@@ -16,7 +16,8 @@ import WeightSummary from '../../components/weight-summary';
 import { colors } from '../../constants/theme';
 import { addDays, todayKey } from '../../lib/date';
 import { useProfile } from '../../lib/profile';
-import { loadDailyRecords } from '../../lib/storage';
+import { mealTotals } from '../../lib/meal-plan';
+import { loadDailyRecords, loadMeals } from '../../lib/storage';
 import { movingAverage, summarizeWeight, weightEntries } from '../../lib/weight-stats';
 
 // "리포트" 탭: 주간 리포트 버튼 → 요약 카드 → 체중 그래프 → 기록 목록
@@ -31,6 +32,7 @@ const PERIODS = [
 
 export default function ReportScreen() {
   const [records, setRecords] = useState(null); // null = 아직 한 번도 못 불러옴
+  const [mealProtein, setMealProtein] = useState(null); // 날짜 → 그날 식사 기록 단백질 합계 (Map)
   const [loadError, setLoadError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [period, setPeriod] = useState('4w');
@@ -40,8 +42,18 @@ export default function ReportScreen() {
 
   const load = useCallback(async () => {
     try {
-      setRecords(await loadDailyRecords()); // 전체 (시작 체중 계산에 필요)
+      const all = await loadDailyRecords(); // 전체 (시작 체중 계산에 필요)
+      setRecords(all);
       setLoadError(false);
+      // 단백질은 식사 기록 합계를 쓴다 (못 불러오면 예전에 직접 입력한 값만 보여줌)
+      try {
+        const meals = all.length ? await loadMeals({ from: all[0].date }) : [];
+        const byDate = new Map();
+        for (const m of meals) byDate.set(m.date, [...(byDate.get(m.date) ?? []), m]);
+        setMealProtein(new Map([...byDate].map(([date, list]) => [date, mealTotals(list).proteinG])));
+      } catch (e) {
+        setMealProtein(null);
+      }
     } catch (e) {
       setLoadError(true);
     }
@@ -140,7 +152,15 @@ export default function ReportScreen() {
       contentContainerStyle={styles.content}
       data={listData}
       keyExtractor={(r) => r.date}
-      renderItem={({ item }) => <RecordRow record={item} onPress={openRecord} showGlp1={isGlp1} />}
+      renderItem={({ item }) => (
+        <RecordRow
+          record={item}
+          // 식사 기록이 있는 날은 식사 합계, 없는 날만 예전에 직접 입력한 값
+          proteinG={mealProtein?.has(item.date) ? mealProtein.get(item.date) : item.proteinG}
+          onPress={openRecord}
+          showGlp1={isGlp1}
+        />
+      )}
       ListHeaderComponent={header}
       ListEmptyComponent={
         isFirstLoading ? (

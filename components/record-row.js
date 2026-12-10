@@ -17,7 +17,8 @@ function withUnit(n, unit) {
 }
 
 // showGlp1: GLP-1 모드일 때만 💉·부작용 표시
-export default function RecordRow({ record, onPress, showGlp1 = false }) {
+// proteinG: 보여줄 단백질 (식사 기록 합계 또는 예전 입력값, 리포트 탭이 정해서 넘김)
+export default function RecordRow({ record, proteinG, onPress, showGlp1 = false }) {
   const weight = record.weightKg == null ? DASH : `${record.weightKg.toFixed(1)} kg`;
   const strongSideEffect = showGlp1 && hasStrongSideEffect(record);
 
@@ -46,7 +47,7 @@ export default function RecordRow({ record, onPress, showGlp1 = false }) {
       </View>
       <Text style={styles.details}>
         식욕 {withUnit(record.appetite, '')}
-        {'  ·  '}단백질 {withUnit(record.proteinG, 'g')}
+        {'  ·  '}단백질 {withUnit(proteinG, 'g')}
         {'  ·  '}물 {withUnit(record.waterL, 'L')}
       </Text>
     </Pressable>
