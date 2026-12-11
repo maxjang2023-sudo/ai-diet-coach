@@ -39,7 +39,7 @@ export default function ProfileField({ fieldKey, form, onChange, autoFocus = fal
         value={form.nickname}
         onChangeText={(t) => onChange({ nickname: t })}
         placeholder="예: 다이어터"
-        placeholderTextColor={colors.subText}
+        placeholderTextColor="#B8BEC7"
         maxLength={20}
         autoFocus={autoFocus}
         autoCorrect={false}
@@ -157,7 +157,7 @@ export default function ProfileField({ fieldKey, form, onChange, autoFocus = fal
         onChangeText={(t) => onChange({ [fieldKey]: cleanNumber(t, info.decimals) })}
         keyboardType={info.decimals === 0 ? 'number-pad' : 'decimal-pad'}
         placeholder={info.placeholder}
-        placeholderTextColor={colors.subText}
+        placeholderTextColor="#B8BEC7"
         maxLength={info.maxLength}
         autoFocus={autoFocus}
       />
@@ -169,15 +169,15 @@ export default function ProfileField({ fieldKey, form, onChange, autoFocus = fal
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  // 디자인 (33일차): 테두리 없는 회색 칸
   input: {
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    borderRadius: 10,
+    height: 48,
+    borderRadius: 12,
     paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 20,
+    fontSize: 17,
+    fontWeight: '700',
     color: colors.text,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
-  unit: { fontSize: 18, color: colors.subText, minWidth: 30 },
+  unit: { fontSize: 15, color: colors.subText, minWidth: 30 },
 });

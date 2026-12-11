@@ -11,6 +11,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { APP_NAME } from '../constants/app-info';
 import { colors } from '../constants/theme';
 import { supabase } from '../lib/supabase';
 
@@ -126,7 +127,7 @@ export default function LoginScreen() {
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
         >
-          <Text style={styles.title}>AI 다이어트 코치</Text>
+          <Text style={styles.title}>{APP_NAME}</Text>
           <Text style={styles.subtitle}>{isSignup ? '처음 오셨군요! 회원가입' : '로그인'}</Text>
 
           <View style={styles.card}>
@@ -136,7 +137,7 @@ export default function LoginScreen() {
               value={email}
               onChangeText={setEmail}
               placeholder="example@email.com"
-              placeholderTextColor={colors.subText}
+              placeholderTextColor="#B8BEC7"
               keyboardType="email-address"
               autoCapitalize="none"
               autoCorrect={false}
@@ -151,7 +152,7 @@ export default function LoginScreen() {
               value={password}
               onChangeText={setPassword}
               placeholder={isSignup ? `${MIN_PASSWORD}자 이상` : '비밀번호'}
-              placeholderTextColor={colors.subText}
+              placeholderTextColor="#B8BEC7"
               secureTextEntry
               autoCapitalize="none"
               autoCorrect={false}
@@ -202,33 +203,32 @@ const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
   content: { flexGrow: 1, justifyContent: 'center', padding: 24 },
   title: { fontSize: 28, fontWeight: '800', color: colors.primary, textAlign: 'center' },
-  subtitle: { marginTop: 8, marginBottom: 24, fontSize: 18, color: colors.text, textAlign: 'center' },
-  card: { backgroundColor: colors.card, borderRadius: 16, padding: 20 },
-  label: { fontSize: 16, fontWeight: '600', color: colors.text, marginBottom: 8 },
-  labelGap: { marginTop: 16 },
+  subtitle: { marginTop: 6, marginBottom: 24, fontSize: 15, color: colors.subText, textAlign: 'center' },
+  // 디자인 (33일차): 둥근 카드 · 테두리 없는 회색 칸 · 둥근 버튼
+  card: { backgroundColor: colors.card, borderRadius: 20, padding: 20 },
+  label: { fontSize: 13, fontWeight: '700', color: colors.subText, marginBottom: 6 },
+  labelGap: { marginTop: 14 },
   input: {
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    borderRadius: 10,
+    height: 48,
+    borderRadius: 12,
     paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 18,
+    fontSize: 16,
     color: colors.text,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   error: { marginTop: 14, fontSize: 16, lineHeight: 22, color: '#C62828', fontWeight: '600' },
   notice: { marginTop: 14, fontSize: 16, lineHeight: 22, color: colors.primary, fontWeight: '600' },
   button: {
     marginTop: 20,
-    height: 56,
-    borderRadius: 14,
+    height: 52,
+    borderRadius: 26,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   buttonPressed: { opacity: 0.85 },
   buttonDisabled: { opacity: 0.6 },
-  buttonText: { fontSize: 19, fontWeight: '700', color: '#fff' },
-  switch: { marginTop: 20, alignSelf: 'center', padding: 8 },
-  switchText: { fontSize: 16, color: colors.primary, textDecorationLine: 'underline' },
+  buttonText: { fontSize: 17, fontWeight: '700', color: '#fff' },
+  switch: { marginTop: 16, alignSelf: 'center', padding: 8 },
+  switchText: { fontSize: 14, fontWeight: '600', color: colors.primary },
 });
