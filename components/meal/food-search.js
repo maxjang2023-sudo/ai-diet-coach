@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { colors } from '../../constants/theme';
 import { describeServing, displayBrand } from '../../lib/food-nutrition';
 import { searchFoods } from '../../lib/storage';
@@ -51,13 +52,13 @@ export default function FoodSearch({ onPick, onTypeName }) {
   return (
     <View>
       <View style={styles.searchBox}>
-        <Text style={styles.searchIcon}>🔍</Text>
+        <MaterialCommunityIcons name="magnify" size={20} color={colors.subText} />
         <TextInput
           style={styles.searchInput}
           value={query}
           onChangeText={setQuery}
           placeholder="음식 검색 (예: 김치찌개)"
-          placeholderTextColor={colors.subText}
+          placeholderTextColor="#B8BEC7"
           autoCorrect={false}
           returnKeyType="search"
           clearButtonMode="while-editing"
@@ -114,43 +115,36 @@ export default function FoodSearch({ onPick, onTypeName }) {
   );
 }
 
+// 디자인 (33일차): 테두리 없는 연한 회색 칸 · 둥근 알약 버튼
 const styles = StyleSheet.create({
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    borderRadius: 12,
-    paddingHorizontal: 12,
-    backgroundColor: '#fff',
+    height: 48,
+    borderRadius: 24,
+    paddingHorizontal: 14,
+    backgroundColor: colors.background,
   },
   searchIcon: { fontSize: 16 },
-  searchInput: { flex: 1, paddingVertical: 12, fontSize: 18, color: colors.text },
-  emptyBox: { marginTop: 10, padding: 12, borderRadius: 10, backgroundColor: colors.background },
-  emptyText: { fontSize: 15, color: colors.text },
-  typeName: { marginTop: 6, fontSize: 15, fontWeight: '700', color: colors.primary, textDecorationLine: 'underline' },
-  errorText: { marginTop: 10, fontSize: 14, color: '#C62828' },
-  results: {
-    marginTop: 8,
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 10,
-    overflow: 'hidden',
-  },
+  searchInput: { flex: 1, paddingVertical: 10, fontSize: 16, color: colors.text },
+  emptyBox: { marginTop: 10, padding: 12, borderRadius: 12, backgroundColor: colors.background },
+  emptyText: { fontSize: 14, color: colors.text },
+  typeName: { marginTop: 6, fontSize: 14, fontWeight: '700', color: colors.primary, textDecorationLine: 'underline' },
+  errorText: { marginTop: 10, fontSize: 13, color: '#C62828' },
+  results: { marginTop: 8, borderRadius: 14, overflow: 'hidden', backgroundColor: colors.background },
   resultRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: colors.border,
-    backgroundColor: '#fff',
   },
   pressed: { backgroundColor: colors.primaryLight },
   resultLeft: { flex: 1, marginRight: 8 },
-  resultName: { fontSize: 16, fontWeight: '600', color: colors.text },
+  resultName: { fontSize: 15, fontWeight: '700', color: colors.text },
   resultBrand: { marginTop: 2, fontSize: 12, color: colors.subText },
   resultServing: { fontSize: 13, color: colors.subText, fontVariant: ['tabular-nums'] },
-  source: { marginTop: 8, fontSize: 11, color: colors.subText },
+  source: { marginTop: 6, fontSize: 10, color: '#B8BEC7' },
 });

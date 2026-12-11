@@ -89,7 +89,7 @@ function NumberInput({ label, unit, value, decimals, onChangeText }) {
           onChangeText={(t) => onChangeText(cleanNumber(t, decimals))}
           keyboardType={decimals === 0 ? 'number-pad' : 'decimal-pad'}
           placeholder="—"
-          placeholderTextColor={colors.subText}
+          placeholderTextColor="#B8BEC7"
         />
         <Text style={styles.unit}>{unit}</Text>
       </View>
@@ -150,7 +150,7 @@ export default function FoodEntryFields({ value, onChange, recentFoods }) {
         value={value.foodName}
         onChangeText={set('foodName')}
         placeholder="예: 현미밥"
-        placeholderTextColor={colors.subText}
+        placeholderTextColor="#B8BEC7"
         autoCorrect={false}
       />
 
@@ -160,7 +160,7 @@ export default function FoodEntryFields({ value, onChange, recentFoods }) {
         value={value.amountText}
         onChangeText={set('amountText')}
         placeholder="예: 1공기, 200g, 반 개"
-        placeholderTextColor={colors.subText}
+        placeholderTextColor="#B8BEC7"
         autoCorrect={false}
       />
 
@@ -183,26 +183,25 @@ export default function FoodEntryFields({ value, onChange, recentFoods }) {
   );
 }
 
+// 디자인 (33일차): 테두리 없는 연한 회색 칸 · 둥근 알약 버튼
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   recent: { marginTop: 14 },
   divider: { height: StyleSheet.hairlineWidth, backgroundColor: colors.border, marginVertical: 16 },
-  label: { fontSize: 15, fontWeight: '600', color: colors.text, marginBottom: 6 },
-  gap: { marginTop: 14 },
+  label: { fontSize: 13, fontWeight: '700', color: colors.subText, marginBottom: 6 },
+  gap: { marginTop: 12 },
   row: { flexDirection: 'row', gap: 12 },
   numberField: { flex: 1 },
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   input: {
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    borderRadius: 10,
+    height: 46,
+    borderRadius: 12,
     paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 18,
+    fontSize: 16,
     color: colors.text,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
-  unit: { fontSize: 15, color: colors.subText, minWidth: 30 },
-  more: { marginTop: 14, alignSelf: 'flex-start', paddingVertical: 4 },
-  moreText: { fontSize: 15, fontWeight: '600', color: colors.primary },
+  unit: { fontSize: 14, color: colors.subText, minWidth: 28 },
+  more: { marginTop: 12, alignSelf: 'flex-start', paddingVertical: 4 },
+  moreText: { fontSize: 14, fontWeight: '700', color: colors.primary },
 });

@@ -25,19 +25,11 @@ export default function MealTypePicker({ value, onChange }) {
   );
 }
 
+// 디자인 (33일차): 테두리 없는 연한 회색 칸 · 둥근 알약 버튼
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', gap: 6 },
-  button: {
-    flex: 1,
-    height: 46,
-    borderRadius: 10,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  selected: { backgroundColor: colors.primary, borderColor: colors.primary },
-  text: { fontSize: 16, fontWeight: '600', color: colors.text },
+  row: { flexDirection: 'row', backgroundColor: colors.background, borderRadius: 14, padding: 3 },
+  button: { flex: 1, height: 38, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  selected: { backgroundColor: colors.primary },
+  text: { fontSize: 15, fontWeight: '700', color: colors.subText },
   textSelected: { color: '#fff' },
 });

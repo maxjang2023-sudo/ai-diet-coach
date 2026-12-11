@@ -249,7 +249,7 @@ export default function MealFormScreen() {
             }}
             multiline
             placeholder="자유롭게 적어 주세요"
-            placeholderTextColor={colors.subText}
+            placeholderTextColor="#B8BEC7"
           />
         </FormSection>
 
@@ -288,19 +288,17 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 48, backgroundColor: colors.background, flexGrow: 1 },
   headerButton: { fontSize: 17, color: colors.primary },
-  date: { fontSize: 17, fontWeight: '700', color: colors.text, textAlign: 'center', marginBottom: 12 },
+  date: { fontSize: 14, fontWeight: '700', color: colors.subText, textAlign: 'center', marginBottom: 12 },
   copy: { marginTop: 12 },
   memo: {
-    minHeight: 80,
+    minHeight: 64,
     textAlignVertical: 'top',
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    borderRadius: 10,
+    borderRadius: 12,
     paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 17,
+    paddingVertical: 10,
+    fontSize: 15,
     color: colors.text,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   errorText: {
     marginBottom: 12,
@@ -311,23 +309,15 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   saveButton: {
-    height: 58,
-    borderRadius: 14,
+    height: 52,
+    borderRadius: 26,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  saveText: { fontSize: 20, fontWeight: '700', color: '#fff' },
-  deleteButton: {
-    marginTop: 12,
-    height: 52,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#E57373',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  deleteText: { fontSize: 18, fontWeight: '700', color: '#C62828' },
+  saveText: { fontSize: 17, fontWeight: '700', color: '#fff' },
+  deleteButton: { marginTop: 6, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  deleteText: { fontSize: 14, fontWeight: '600', color: '#C62828', textDecorationLine: 'underline' },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 });

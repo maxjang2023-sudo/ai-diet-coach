@@ -31,19 +31,18 @@ export default function CopyYesterdayButton({ mealType, foods, busy, onPress }) 
   );
 }
 
+// 디자인 (33일차): 테두리 없는 연한 회색 칸 · 둥근 알약 버튼
 const styles = StyleSheet.create({
   button: {
-    height: 48,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    borderStyle: 'dashed',
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 12,
+    paddingHorizontal: 14,
   },
   pressed: { opacity: 0.7 },
-  disabled: { borderColor: colors.border },
-  text: { fontSize: 15, fontWeight: '700', color: colors.primary },
-  textOff: { fontSize: 15, color: colors.subText },
+  disabled: { backgroundColor: colors.background },
+  text: { fontSize: 14, fontWeight: '700', color: colors.primary },
+  textOff: { fontSize: 14, color: colors.subText },
 });

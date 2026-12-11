@@ -31,17 +31,18 @@ export default function RecentFoodChips({ foods, onPick }) {
   );
 }
 
+// 디자인 (33일차): 테두리 없는 연한 회색 칸 · 둥근 알약 버튼
 const styles = StyleSheet.create({
-  title: { fontSize: 15, fontWeight: '600', color: colors.text, marginBottom: 8 },
-  row: { gap: 8, paddingRight: 8 },
+  title: { fontSize: 13, fontWeight: '700', color: colors.subText, marginBottom: 8 },
+  row: { gap: 6, paddingRight: 8 },
   chip: {
     maxWidth: 200,
     paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderRadius: 12,
-    backgroundColor: colors.primaryLight,
+    paddingVertical: 7,
+    borderRadius: 14,
+    backgroundColor: colors.background,
   },
   pressed: { opacity: 0.6 },
-  name: { fontSize: 15, fontWeight: '600', color: colors.primary },
-  kcal: { marginTop: 2, fontSize: 12, color: colors.subText },
+  name: { fontSize: 14, fontWeight: '700', color: colors.text },
+  kcal: { marginTop: 1, fontSize: 12, color: colors.subText },
 });
