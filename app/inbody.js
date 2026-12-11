@@ -111,7 +111,13 @@ export default function InbodyScreen() {
       {records === null ? (
         <ActivityIndicator style={styles.loading} color={colors.primary} />
       ) : records.length === 0 ? (
-        <Text style={styles.empty}>아직 인바디 기록이 없어요.</Text>
+        <View style={styles.emptyCard}>
+          <View style={styles.emptyIcon}>
+            <MaterialCommunityIcons name="scale-bathroom" size={30} color={colors.primary} />
+          </View>
+          <Text style={styles.emptyTitle}>첫 인바디를 기록해 보세요</Text>
+          <Text style={styles.empty}>결과지를 찍으면 골격근량·체지방 등 8가지 숫자를 읽어 와요.{'\n'}기록이 2번 이상 쌓이면 변화 그래프가 나와요.</Text>
+        </View>
       ) : (
         <>
           <View style={styles.card}>
@@ -180,8 +186,10 @@ function AddButton({ icon, label, onPress, disabled, primary }) {
       style={({ pressed }) => [styles.addButton, primary && styles.addPrimary, (pressed || disabled) && styles.pressed]}
       accessibilityRole="button"
     >
-      <MaterialCommunityIcons name={icon} size={24} color={primary ? '#fff' : colors.primary} />
-      <Text style={[styles.addText, primary && styles.addTextPrimary]}>{label}</Text>
+      <View style={[styles.addIcon, primary && styles.addIconPrimary]}>
+        <MaterialCommunityIcons name={icon} size={22} color={primary ? '#fff' : colors.primary} />
+      </View>
+      <Text style={styles.addText}>{label}</Text>
     </Pressable>
   );
 }
@@ -191,38 +199,48 @@ const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 48 },
   pressed: { opacity: 0.7 },
   addRow: { flexDirection: 'row', gap: 8 },
-  addButton: {
-    flex: 1,
-    minHeight: 72,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    backgroundColor: colors.card,
+  // 디자인 (33일차): 리포트 탭 타일처럼 흰 카드 + 동그란 아이콘 (결과지 찍기만 채운 아이콘)
+  addButton: { flex: 1, borderRadius: 18, backgroundColor: colors.card, paddingVertical: 14, alignItems: 'center', gap: 6 },
+  addPrimary: {},
+  addIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 4,
   },
-  addPrimary: { backgroundColor: colors.primary },
-  addText: { fontSize: 15, fontWeight: '700', color: colors.primary },
-  addTextPrimary: { color: '#fff' },
+  addIconPrimary: { backgroundColor: colors.primary },
+  addText: { fontSize: 14, fontWeight: '700', color: colors.text },
   reading: { flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center', marginTop: 12 },
   readingText: { fontSize: 16, color: colors.text },
-  note: { marginTop: 10, marginBottom: 12, fontSize: 14, lineHeight: 20, color: colors.subText, textAlign: 'center' },
+  note: { marginTop: 8, marginBottom: 12, fontSize: 12, lineHeight: 17, color: colors.subText, textAlign: 'center' },
   error: { marginBottom: 12, fontSize: 15, fontWeight: '600', color: '#C62828', textAlign: 'center' },
   loading: { marginTop: 32 },
-  empty: { marginVertical: 24, fontSize: 16, color: colors.subText, textAlign: 'center' },
-  card: { backgroundColor: colors.card, borderRadius: 14, padding: 16, marginBottom: 12 },
-  cardTitle: { fontSize: 18, fontWeight: '700', color: colors.text },
+  emptyCard: { backgroundColor: colors.card, borderRadius: 20, paddingVertical: 28, paddingHorizontal: 20, alignItems: 'center' },
+  emptyIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  emptyTitle: { fontSize: 17, fontWeight: '800', color: colors.text, marginBottom: 6 },
+  empty: { fontSize: 13, lineHeight: 19, color: colors.subText, textAlign: 'center' },
+  card: { backgroundColor: colors.card, borderRadius: 20, padding: 18, marginBottom: 12 },
+  cardTitle: { fontSize: 17, fontWeight: '800', color: colors.text },
   segment: { flexDirection: 'row', backgroundColor: colors.background, borderRadius: 10, padding: 3, marginVertical: 12 },
   segItem: { flex: 1, minHeight: 40, borderRadius: 8, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 2 },
-  segItemOn: { backgroundColor: colors.card },
+  segItemOn: { backgroundColor: colors.card, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
   segText: { fontSize: 14, color: colors.subText, fontWeight: '600' },
   segTextOn: { color: colors.text },
   change: { fontSize: 20, fontWeight: '700', color: colors.text, marginBottom: 8 },
   changeSub: { fontSize: 13, fontWeight: '400', color: colors.subText },
   recordHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 10 },
-  cell: { width: '50%' },
-  cellLabel: { fontSize: 13, color: colors.subText },
-  cellValue: { fontSize: 18, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
+  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  cell: { width: '48.5%', backgroundColor: colors.background, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 12 },
+  cellLabel: { fontSize: 12, color: colors.subText },
+  cellValue: { marginTop: 2, fontSize: 17, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },
 });

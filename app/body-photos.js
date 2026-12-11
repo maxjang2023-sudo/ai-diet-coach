@@ -99,14 +99,32 @@ export default function BodyPhotosScreen() {
         <MaterialCommunityIcons name="camera-outline" size={24} color="#fff" />
         <Text style={styles.shootText}>오늘 몸 사진 찍기</Text>
       </Pressable>
-      <Text style={styles.note}>사진은 본인만 볼 수 있어요. 같은 시간·같은 옷·같은 장소에서 찍으면 비교하기 좋아요.</Text>
+      {days?.length ? <Text style={styles.note}>사진은 본인만 볼 수 있어요. 같은 시간·같은 옷·같은 장소에서 찍으면 비교하기 좋아요.</Text> : <View style={styles.gap} />}
 
       {error ? <Text style={styles.error}>{error}</Text> : null}
 
       {days === null ? (
         <ActivityIndicator style={styles.loading} color={colors.primary} />
       ) : days.length === 0 ? (
-        <Text style={styles.empty}>아직 몸 사진이 없어요.</Text>
+        <View style={styles.emptyCard}>
+          <View style={styles.emptyIcon}>
+            <MaterialCommunityIcons name="human" size={32} color={colors.primary} />
+          </View>
+          <Text style={styles.emptyTitle}>첫 몸 사진을 남겨 보세요</Text>
+          <View style={styles.tips}>
+            {[
+              ['account-multiple-outline', '앞 · 옆 · 뒤 3장을 한 번에'],
+              ['timer-outline', '혼자 찍어도 타이머·음성 안내'],
+              ['tshirt-crew-outline', '같은 시간·옷·장소에서 찍으면 비교가 쉬워요'],
+              ['lock-outline', '사진은 본인만 볼 수 있어요'],
+            ].map(([icon, text]) => (
+              <View key={text} style={styles.tip}>
+                <MaterialCommunityIcons name={icon} size={18} color={colors.subText} />
+                <Text style={styles.tipText}>{text}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
       ) : (
         <>
           {/* 비교 */}
@@ -216,42 +234,58 @@ const styles = StyleSheet.create({
   flex: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 48 },
   pressed: { opacity: 0.8 },
+  // 디자인 (33일차): 둥근 버튼 · 흰 카드 둥글기 20 · 빈 화면 안내 카드
   shootButton: {
-    height: 56,
-    borderRadius: 14,
+    height: 52,
+    borderRadius: 26,
     backgroundColor: colors.primary,
     flexDirection: 'row',
     gap: 8,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  shootText: { fontSize: 18, fontWeight: '700', color: '#fff' },
-  note: { marginTop: 8, marginBottom: 12, fontSize: 14, lineHeight: 20, color: colors.subText, textAlign: 'center' },
+  shootText: { fontSize: 16, fontWeight: '700', color: '#fff' },
+  note: { marginTop: 8, marginBottom: 12, fontSize: 12, lineHeight: 17, color: colors.subText, textAlign: 'center' },
+  gap: { height: 12 },
+  emptyCard: { backgroundColor: colors.card, borderRadius: 20, paddingVertical: 28, paddingHorizontal: 20, alignItems: 'center' },
+  emptyIcon: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  emptyTitle: { fontSize: 17, fontWeight: '800', color: colors.text, marginBottom: 14 },
+  tips: { alignSelf: 'stretch', gap: 10 },
+  tip: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.background, borderRadius: 12, paddingVertical: 10, paddingHorizontal: 12 },
+  tipText: { flex: 1, fontSize: 14, color: colors.text },
   error: { marginBottom: 12, fontSize: 15, fontWeight: '600', color: '#C62828', textAlign: 'center' },
   loading: { marginTop: 32 },
-  empty: { marginVertical: 16, fontSize: 16, color: colors.subText, textAlign: 'center' },
-  card: { backgroundColor: colors.card, borderRadius: 14, padding: 16, marginBottom: 12 },
-  cardTitle: { fontSize: 18, fontWeight: '700', color: colors.text, marginBottom: 12 },
+  empty: { marginVertical: 16, fontSize: 14, color: colors.subText, textAlign: 'center' },
+  card: { backgroundColor: colors.card, borderRadius: 20, padding: 18, marginBottom: 12 },
+  cardTitle: { fontSize: 17, fontWeight: '800', color: colors.text, marginBottom: 12 },
   segment: { flexDirection: 'row', backgroundColor: colors.background, borderRadius: 10, padding: 3, marginBottom: 12 },
   segItem: { flex: 1, minHeight: 40, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
-  segItemOn: { backgroundColor: colors.card },
-  segText: { fontSize: 16, color: colors.subText, fontWeight: '600' },
-  segTextOn: { color: colors.text },
+  segItemOn: { backgroundColor: colors.card, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
+  segText: { fontSize: 14, color: colors.subText, fontWeight: '600' },
+  segTextOn: { color: colors.text, fontWeight: '800' },
   compareRow: { flexDirection: 'row', gap: 10 },
   compareCol: { flex: 1 },
   compareLabel: { fontSize: 14, fontWeight: '700', color: colors.subText, marginBottom: 6 },
-  compareImage: { width: '100%', aspectRatio: 3 / 4, borderRadius: 10, backgroundColor: colors.background },
+  compareImage: { width: '100%', aspectRatio: 3 / 4, borderRadius: 14, backgroundColor: colors.background },
   compareDate: { marginTop: 6, fontSize: 14, color: colors.text, textAlign: 'center' },
   placeholder: { backgroundColor: colors.background },
   chipHint: { marginTop: 12, fontSize: 13, color: colors.subText },
   chips: { gap: 8, paddingVertical: 8 },
-  chip: { minHeight: 36, paddingHorizontal: 12, borderRadius: 18, borderWidth: 1, borderColor: colors.border, justifyContent: 'center' },
-  chipOn: { backgroundColor: colors.primaryLight, borderColor: colors.primary },
+  chip: { minHeight: 34, paddingHorizontal: 12, borderRadius: 17, backgroundColor: colors.background, justifyContent: 'center' },
+  chipOn: { backgroundColor: colors.primaryLight },
   chipText: { fontSize: 14, color: colors.text },
   chipTextOn: { fontWeight: '700', color: colors.primary },
   thumbRow: { flexDirection: 'row', gap: 8 },
   thumbCol: { flex: 1, alignItems: 'center' },
-  thumb: { width: '100%', aspectRatio: 3 / 4, borderRadius: 8 },
+  thumb: { width: '100%', aspectRatio: 3 / 4, borderRadius: 12 },
   thumbPress: { width: '100%' },
   thumbLabel: { marginTop: 4, fontSize: 14, color: colors.subText },
 });

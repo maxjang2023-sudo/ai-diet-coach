@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import { colors } from '../constants/theme';
 import { addDays, formatDayWithWeekday, formatMonthDay, formatWeekRange, isDateKey, seoulTodayKey, startOfWeek } from '../lib/date';
@@ -95,7 +96,7 @@ export default function WeeklyReportScreen() {
       contentInsetAdjustmentBehavior="never"
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={colors.primary} />}
     >
-      {/* 주 이동: < 이전 주 | 2026.11.30 ~ 12.06 | 다음 주 > */}
+      {/* 주 이동 (33일차): 날짜 바처럼 카드 없이 ‹ 기간 › */}
       <View style={styles.nav}>
         <Pressable
           onPress={() => setWeekStart(addDays(weekStart, -7))}
@@ -104,7 +105,7 @@ export default function WeeklyReportScreen() {
           accessibilityLabel="이전 주"
           hitSlop={6}
         >
-          <Text style={styles.navText}>‹ 이전 주</Text>
+          <MaterialCommunityIcons name="chevron-left" size={24} color={colors.text} />
         </Pressable>
         <View style={styles.navCenter}>
           <Text style={styles.range}>{formatWeekRange(weekStart, weekEnd)}</Text>
@@ -119,7 +120,7 @@ export default function WeeklyReportScreen() {
           accessibilityState={{ disabled: !canGoNext }}
           hitSlop={6}
         >
-          <Text style={styles.navText}>다음 주 ›</Text>
+          <MaterialCommunityIcons name="chevron-right" size={24} color={colors.text} />
         </Pressable>
       </View>
 
@@ -137,22 +138,48 @@ export default function WeeklyReportScreen() {
 function ReportBody({ report, targets, isGlp1 }) {
   const { current: c, previous: p } = report;
   const w = c.weight;
+  const weekDiff = w.days && p.weight.average !== null ? w.average - p.weight.average : null;
+  const cardio = [
+    c.exercise.cardioMin === null ? null : `${n(c.exercise.cardioMin, 0)}분`,
+    c.exercise.cardioKm === null ? null : `${n(c.exercise.cardioKm, 1)}km`,
+  ].filter(Boolean);
 
   return (
     <>
-      <Section title="체중" days={w.days}>
+      {/* 지난주 대비 한 줄 요약 (맨 위로) */}
+      <View style={styles.changes}>
+        <Text style={styles.changesTitle}>지난주 대비</Text>
+        {report.changes.length ? (
+          <View style={styles.changeChips}>
+            {report.changes.map((x) => (
+              <View key={x.key} style={styles.changeChip}>
+                <Text style={styles.changeChipText}>{x.text}</Text>
+              </View>
+            ))}
+          </View>
+        ) : (
+          <Text style={styles.changesText}>비교할 기록이 없어요</Text>
+        )}
+      </View>
+
+      <Section title="체중" icon="scale-bathroom" days={w.days}>
         {w.days ? (
           <>
-            <Row label="이번 주 평균" value={`${n(w.average)}kg`} />
+            <View style={styles.heroRow}>
+              <View>
+                <Text style={styles.heroLabel}>이번 주 평균</Text>
+                <Text style={styles.hero}>
+                  {n(w.average)}
+                  <Text style={styles.heroUnit}> kg</Text>
+                </Text>
+              </View>
+              <View style={styles.chip}>
+                <Text style={styles.chipText}>{weekDiff === null ? '지난주 기록 없음' : `${formatSigned(weekDiff, 1)}kg`}</Text>
+              </View>
+            </View>
             <Row label="지난주 평균" value={p.weight.average === null ? NO_RECORD : `${n(p.weight.average)}kg`} />
             <Row
-              label="변화"
-              value={
-                p.weight.average === null ? '—' : `${formatSigned(w.average - p.weight.average, 1)}kg`
-              }
-            />
-            <Row
-              label="첫 기록 → 마지막 기록"
+              label="첫 기록 → 마지막"
               value={`${formatMonthDay(w.first.date)} ${n(w.first.weight)} → ${formatMonthDay(w.last.date)} ${n(w.last.weight)}kg`}
             />
           </>
@@ -161,81 +188,108 @@ function ReportBody({ report, targets, isGlp1 }) {
         )}
       </Section>
 
-      <Section title="칼로리" days={c.kcal.days}>
-        <Row label="하루 평균 섭취" value={c.kcal.average === null ? NO_RECORD : `${n(c.kcal.average, 0)}kcal`} />
-        <Row label="목표 칼로리" value={targets ? `${n(targets.targetKcal, 0)}kcal` : '—'} />
-        <Text style={styles.note}>식사를 기록한 날만으로 평균 · 목표는 지금 기준</Text>
+      {/* 칼로리 · 단백질: 두 칸 (평균 / 목표 + 막대) */}
+      <View style={styles.pair}>
+        <GoalTile
+          title="칼로리"
+          days={c.kcal.days}
+          value={c.kcal.average}
+          target={targets?.targetKcal}
+          unit="kcal"
+        />
+        <GoalTile
+          title="단백질"
+          days={c.protein.days}
+          value={c.protein.average}
+          target={targets?.protein?.targetG}
+          unit="g"
+        />
+      </View>
+      <Text style={styles.pairNote}>식사를 기록한 날만으로 평균 · 목표는 지금 기준</Text>
+
+      <Section title="운동" icon="dumbbell" days={c.exercise.days} daysLabel="운동한 날">
+        <View style={styles.tiles}>
+          <Tile label="근력" value={`${c.exercise.strengthDays ?? 0}`} unit="일" />
+          <Tile label="유산소" value={cardio.length ? cardio.join(' · ') : '0'} unit={cardio.length ? '' : '분'} />
+          <Tile label="전체" value={`${c.exercise.count ?? 0}`} unit="회" />
+        </View>
       </Section>
 
-      <Section title="단백질" days={c.protein.days}>
-        <Row label="하루 평균" value={c.protein.average === null ? NO_RECORD : `${n(c.protein.average, 0)}g`} />
-        <Row label="목표 단백질" value={targets ? `${n(targets.protein.targetG, 0)}g` : '—'} />
-        <Text style={styles.note}>식사 기록 합계 (식사 기록이 없는 날은 오늘 기록 탭에 적은 값)</Text>
-      </Section>
-
-      <Section title="운동" days={c.exercise.days} daysLabel="운동한 날">
-        {c.exercise.count ? (
-          <>
-            <Row label="근력운동 한 날" value={`${c.exercise.strengthDays}일`} />
-            <Row
-              label="유산소·하이록스"
-              value={
-                c.exercise.cardioMin === null && c.exercise.cardioKm === null
-                  ? NO_RECORD
-                  : [
-                      c.exercise.cardioMin === null ? null : `${n(c.exercise.cardioMin, 0)}분`,
-                      c.exercise.cardioKm === null ? null : `${n(c.exercise.cardioKm, 1)}km`,
-                    ]
-                      .filter(Boolean)
-                      .join(' · ')
-              }
-            />
-            <Row label="전체 운동" value={`${c.exercise.count}회`} />
-          </>
-        ) : (
-          <Empty />
-        )}
-      </Section>
-
-      <Section title="생활">
-        <Row label="물 평균" value={avgText(c.water, 'L', 1)} />
-        <Row label="수면 평균" value={avgText(c.sleep, '시간', 1)} />
+      <Section title="생활" icon="weather-night">
+        <View style={styles.tiles}>
+          <Tile label="물 평균" value={c.water.average === null ? '—' : n(c.water.average, 1)} unit="L" sub={`${c.water.days}/${WEEK_DAYS}일`} />
+          <Tile label="수면 평균" value={c.sleep.average === null ? '—' : n(c.sleep.average, 1)} unit="시간" sub={`${c.sleep.days}/${WEEK_DAYS}일`} />
+        </View>
       </Section>
 
       {isGlp1 ? (
-        <Section title="GLP-1">
-          <Text style={styles.subTitle}>부작용 항목별 평균 (0~3)</Text>
+        <Section title="GLP-1" icon="needle">
+          <Text style={styles.subTitle}>부작용 평균 (0~3)</Text>
           {c.sideEffects.map((s) => (
-            <Row key={s.key} label={s.label} value={avgText(s, '', 1)} />
+            <View key={s.key} style={styles.seRow}>
+              <Text style={styles.seLabel}>{s.label}</Text>
+              <View style={styles.seTrack}>
+                {s.average !== null ? <View style={[styles.seFill, { width: `${Math.min(100, (s.average / 3) * 100)}%` }]} /> : null}
+              </View>
+              <Text style={styles.seValue}>{s.average === null ? '—' : n(s.average, 1)}</Text>
+            </View>
           ))}
           <Text style={[styles.subTitle, styles.gapTop]}>주사한 날</Text>
-          <Text style={styles.value}>
+          <Text style={styles.injText}>
             {c.injectionDates.length ? c.injectionDates.map(formatDayWithWeekday).join(', ') : NO_RECORD}
           </Text>
         </Section>
       ) : null}
-
-      <View style={styles.changes}>
-        <Text style={styles.changesTitle}>지난주 대비</Text>
-        <Text style={styles.changesText}>
-          {report.changes.length ? report.changes.map((x) => x.text).join(' · ') : '비교할 기록이 없어요'}
-        </Text>
-      </View>
     </>
   );
 }
 
-// "1.8L (5/7일)" 또는 "기록 없음"
-function avgText(stat, unit, decimals) {
-  if (stat.average === null) return NO_RECORD;
-  return `${n(stat.average, decimals)}${unit} (${stat.days}/${WEEK_DAYS}일)`;
+// 평균 / 목표 칸 (막대는 목표 대비 비율, 판정 문구 없음)
+function GoalTile({ title, days, value, target, unit }) {
+  const ratio = value !== null && value !== undefined && target ? Math.min(1, value / target) : 0;
+  return (
+    <View style={styles.goal}>
+      <View style={styles.goalHead}>
+        <Text style={styles.goalTitle}>{title}</Text>
+        <Text style={styles.days}>{days}/{WEEK_DAYS}일</Text>
+      </View>
+      <Text style={styles.goalValue}>
+        {value === null || value === undefined ? '—' : n(value, 0)}
+        <Text style={styles.goalUnit}> {unit}</Text>
+      </Text>
+      <View style={styles.track}>
+        <View style={[styles.fill, { width: `${Math.round(ratio * 100)}%` }]} />
+      </View>
+      <Text style={styles.goalTarget}>목표 {target ? `${n(target, 0)}${unit}` : '—'}</Text>
+    </View>
+  );
 }
 
-function Section({ title, days, daysLabel = '기록한 날', children }) {
+function Tile({ label, value, unit, sub }) {
+  return (
+    <View style={styles.tile}>
+      <Text style={styles.tileLabel}>{label}</Text>
+      <Text style={styles.tileValue} numberOfLines={1} adjustsFontSizeToFit>
+        {value}
+        {unit && value !== '—' ? <Text style={styles.tileUnit}> {unit}</Text> : null}
+      </Text>
+      {sub ? <Text style={styles.tileSub}>{sub}</Text> : null}
+    </View>
+  );
+}
+
+function Section({ title, icon, days, daysLabel = '기록한 날', children }) {
   return (
     <View style={styles.card}>
       <View style={styles.cardHeader}>
-        <Text style={styles.cardTitle}>{title}</Text>
+        <View style={styles.cardTitleRow}>
+          {icon ? (
+            <View style={styles.cardIcon}>
+              <MaterialCommunityIcons name={icon} size={16} color={colors.primary} />
+            </View>
+          ) : null}
+          <Text style={styles.cardTitle}>{title}</Text>
+        </View>
         {days === undefined ? null : (
           <Text style={styles.days}>{daysLabel === '기록한 날' ? daysText(days) : `${daysLabel} ${days}/${WEEK_DAYS}일`}</Text>
         )}
@@ -258,49 +312,104 @@ function Empty() {
   return <Text style={styles.empty}>{NO_RECORD}</Text>;
 }
 
+// 디자인 (33일차): 다른 탭과 같은 흰 카드(둥글기 20) · 아이콘 제목 · 숫자 칸
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  content: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 40 },
+  content: { paddingHorizontal: 16, paddingTop: 8, paddingBottom: 40 },
 
-  nav: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: colors.card,
-    borderRadius: 14,
-    padding: 10,
-    marginBottom: 12,
-  },
+  nav: { flexDirection: 'row', alignItems: 'center', marginBottom: 12 },
   navButton: {
-    paddingHorizontal: 10,
-    height: 44,
-    borderRadius: 10,
-    backgroundColor: colors.primaryLight,
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  navText: { fontSize: 15, fontWeight: '600', color: colors.primary },
   navCenter: { flex: 1, alignItems: 'center' },
-  range: { fontSize: 16, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
-  badge: { marginTop: 3, fontSize: 13, fontWeight: '700', color: colors.primary },
+  range: { fontSize: 17, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },
+  badge: {
+    marginTop: 4,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    borderRadius: 10,
+    overflow: 'hidden',
+    backgroundColor: colors.primaryLight,
+    fontSize: 12,
+    fontWeight: '700',
+    color: colors.primary,
+  },
   disabled: { opacity: 0.3 },
   pressed: { opacity: 0.6 },
 
   error: { marginBottom: 12, fontSize: 15, fontWeight: '600', color: '#C62828', textAlign: 'center' },
   loading: { marginTop: 60 },
 
-  card: { backgroundColor: colors.card, borderRadius: 14, padding: 16, marginBottom: 12 },
-  cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
-  cardTitle: { fontSize: 18, fontWeight: '700', color: colors.text },
-  days: { fontSize: 13, color: colors.subText },
-  subTitle: { fontSize: 14, color: colors.subText, marginTop: 4, marginBottom: 2 },
-  gapTop: { marginTop: 10 },
-  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', paddingVertical: 5, gap: 12 },
-  label: { fontSize: 16, color: colors.subText },
-  value: { flexShrink: 1, textAlign: 'right', fontSize: 16, fontWeight: '600', color: colors.text, fontVariant: ['tabular-nums'] },
-  note: { marginTop: 4, fontSize: 12, color: colors.subText },
-  empty: { fontSize: 16, color: colors.subText, paddingVertical: 4 },
+  changes: { backgroundColor: colors.primaryLight, borderRadius: 20, padding: 16, marginBottom: 12 },
+  changesTitle: { fontSize: 13, fontWeight: '800', color: colors.primary, marginBottom: 4 },
+  changesText: { fontSize: 15, lineHeight: 22, color: colors.text },
+  changeChips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 },
+  changeChip: { paddingHorizontal: 10, height: 30, borderRadius: 15, backgroundColor: colors.card, justifyContent: 'center' },
+  changeChipText: { fontSize: 13, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
 
-  changes: { backgroundColor: colors.primaryLight, borderRadius: 14, padding: 16, marginBottom: 12 },
-  changesTitle: { fontSize: 16, fontWeight: '700', color: colors.primary, marginBottom: 6 },
-  changesText: { fontSize: 16, lineHeight: 24, color: colors.text },
+  card: { backgroundColor: colors.card, borderRadius: 20, padding: 18, marginBottom: 12 },
+  cardHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 },
+  cardTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  cardIcon: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  cardTitle: { fontSize: 17, fontWeight: '800', color: colors.text },
+  days: { fontSize: 12, color: colors.subText },
+
+  heroRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: 8 },
+  heroLabel: { fontSize: 13, color: colors.subText },
+  hero: { fontSize: 30, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },
+  heroUnit: { fontSize: 15, fontWeight: '700', color: colors.subText },
+  chip: { paddingHorizontal: 12, height: 32, borderRadius: 16, backgroundColor: colors.background, justifyContent: 'center' },
+  chipText: { fontSize: 14, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },
+
+  row: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
+    paddingVertical: 8,
+    gap: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: colors.border,
+  },
+  label: { fontSize: 14, color: colors.subText },
+  value: { flexShrink: 1, textAlign: 'right', fontSize: 14, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
+  empty: { fontSize: 15, color: colors.subText, paddingVertical: 4 },
+
+  pair: { flexDirection: 'row', gap: 10 },
+  goal: { flex: 1, backgroundColor: colors.card, borderRadius: 20, padding: 16 },
+  goalHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  goalTitle: { fontSize: 15, fontWeight: '800', color: colors.text },
+  goalValue: { marginTop: 8, fontSize: 24, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },
+  goalUnit: { fontSize: 13, fontWeight: '600', color: colors.subText },
+  track: { marginTop: 8, height: 6, borderRadius: 3, backgroundColor: colors.background, overflow: 'hidden' },
+  fill: { height: 6, borderRadius: 3, backgroundColor: colors.primary },
+  goalTarget: { marginTop: 6, fontSize: 12, color: colors.subText },
+  pairNote: { marginTop: 6, marginBottom: 12, marginLeft: 4, fontSize: 12, color: colors.subText },
+
+  tiles: { flexDirection: 'row', gap: 8 },
+  tile: { flex: 1, backgroundColor: colors.background, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 10, alignItems: 'center' },
+  tileLabel: { fontSize: 12, color: colors.subText },
+  tileValue: { marginTop: 4, fontSize: 20, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },
+  tileUnit: { fontSize: 12, fontWeight: '600', color: colors.subText },
+  tileSub: { marginTop: 2, fontSize: 11, color: colors.subText },
+
+  subTitle: { fontSize: 13, color: colors.subText, marginBottom: 6 },
+  gapTop: { marginTop: 12 },
+  seRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
+  seLabel: { width: 64, fontSize: 14, color: colors.text },
+  seTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: colors.background, overflow: 'hidden' },
+  seFill: { height: 6, borderRadius: 3, backgroundColor: colors.warningText ?? colors.primary },
+  seValue: { width: 30, textAlign: 'right', fontSize: 14, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
+  injText: { fontSize: 14, lineHeight: 20, fontWeight: '600', color: colors.text },
 });
