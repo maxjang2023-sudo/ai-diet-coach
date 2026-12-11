@@ -62,7 +62,7 @@ export default function SetRow({ label, set, timed = false, onChange, onDelete }
           onChangeText={(t) => onChange({ weight: cleanNumber(t, 2) })}
           keyboardType="decimal-pad"
           placeholder="—"
-          placeholderTextColor={colors.subText}
+          placeholderTextColor="#B8BEC7"
           accessibilityLabel={`${number}세트 무게`}
         />
         {timed ? (
@@ -72,7 +72,7 @@ export default function SetRow({ label, set, timed = false, onChange, onDelete }
             onChangeText={(t) => onChange({ sec: cleanNumber(t, 0) })}
             keyboardType="number-pad"
             placeholder="—"
-            placeholderTextColor={colors.subText}
+            placeholderTextColor="#B8BEC7"
             accessibilityLabel={`${number}세트 시간 초`}
           />
         ) : (
@@ -82,7 +82,7 @@ export default function SetRow({ label, set, timed = false, onChange, onDelete }
             onChangeText={(t) => onChange({ reps: cleanNumber(t, 0) })}
             keyboardType="number-pad"
             placeholder="—"
-            placeholderTextColor={colors.subText}
+            placeholderTextColor="#B8BEC7"
             accessibilityLabel={`${number}세트 횟수`}
           />
         )}
@@ -111,10 +111,11 @@ export default function SetRow({ label, set, timed = false, onChange, onDelete }
 }
 
 // 세트 표 머리줄과 칸 너비를 맞추기 위해 내보낸다
-export const COLUMN = { number: 34, check: 44, remove: 30, gap: 8 };
+export const COLUMN = { number: 28, check: 38, remove: 26, gap: 8 };
 
+// 디자인 7단계 (33일차): 테두리 없는 연한 회색 칸, 둥근 완료 체크, 완료한 줄은 연한 포인트 색
 const styles = StyleSheet.create({
-  wrap: { marginBottom: 8, borderRadius: 10, overflow: 'hidden' },
+  wrap: { marginBottom: 6, borderRadius: 12, overflow: 'hidden' },
   swipeAction: {
     position: 'absolute',
     right: 0,
@@ -125,7 +126,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  swipeActionText: { color: '#fff', fontSize: 16, fontWeight: '700' },
+  swipeActionText: { color: '#fff', fontSize: 15, fontWeight: '700' },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -133,24 +134,23 @@ const styles = StyleSheet.create({
     backgroundColor: colors.card,
     paddingVertical: 2,
   },
-  number: { width: COLUMN.number, textAlign: 'center', fontSize: 17, fontWeight: '700', color: colors.text },
-  warmup: { color: colors.subText, fontSize: 15 },
+  number: { width: COLUMN.number, textAlign: 'center', fontSize: 15, fontWeight: '800', color: colors.text },
+  warmup: { color: colors.subText, fontSize: 13 },
   input: {
     flex: 1,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    borderRadius: 10,
-    paddingVertical: 10,
-    fontSize: 18,
+    height: 42,
+    borderRadius: 12,
+    fontSize: 17,
+    fontWeight: '700',
     textAlign: 'center',
     color: colors.text,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
-  inputDone: { backgroundColor: colors.primaryLight, borderColor: colors.primaryLight },
+  inputDone: { backgroundColor: colors.primaryLight, color: colors.primaryDark },
   check: {
     width: COLUMN.check,
-    height: 44,
-    borderRadius: 10,
+    height: 38,
+    borderRadius: 19,
     borderWidth: 1.5,
     borderColor: colors.border,
     alignItems: 'center',
@@ -158,8 +158,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   checkOn: { backgroundColor: colors.primary, borderColor: colors.primary },
-  checkText: { fontSize: 20, fontWeight: '700', color: colors.border },
+  checkText: { fontSize: 17, fontWeight: '800', color: colors.border },
   checkTextOn: { color: '#fff' },
-  remove: { width: COLUMN.remove, height: 44, alignItems: 'center', justifyContent: 'center' },
-  removeText: { fontSize: 24, color: colors.subText },
+  remove: { width: COLUMN.remove, height: 42, alignItems: 'center', justifyContent: 'center' },
+  removeText: { fontSize: 20, color: '#B8BEC7' },
 });

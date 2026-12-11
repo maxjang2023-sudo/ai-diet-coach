@@ -64,7 +64,7 @@ const GROUPS = [
   { key: 'body', title: '내 몸 정보', icon: 'human', fields: ['nickname', 'sex', 'birthYear', 'heightCm', 'startWeightKg', 'goalWeightKg', 'activityLevel'] },
   { key: 'mode', title: '관리 방식', icon: 'needle', fields: ['mode', 'injection'] },
   { key: 'meal', title: '식단', icon: 'food-apple', fields: ['koreanPref', 'dairyPref', 'waterGuide'] },
-  { key: 'workout', title: '운동', icon: 'dumbbell', fields: ['workoutPlace', 'workoutLevel', 'workoutDays', 'routineStyle'] },
+  { key: 'workout', title: '운동', icon: 'dumbbell', fields: ['workoutPlace', 'workoutLevel', 'workoutDays', 'workoutMinutes', 'workoutSplit', 'routineStyle'] },
 ];
 
 const SECTIONS = [
@@ -87,6 +87,8 @@ const SECTIONS = [
   { key: 'workoutPlace', title: '운동 장소', hint: '운동 탭의 추천 루틴에 쓰여요.' },
   { key: 'workoutLevel', title: '운동 레벨' },
   { key: 'workoutDays', title: '주 운동 횟수' },
+  { key: 'workoutMinutes', title: '하루 운동 시간', hint: '정하면 그 시간에 맞게 종목 수를 맞춰요. 마무리 유산소(선택)는 빼고 계산해요.' },
+  { key: 'workoutSplit', title: '분할', hint: '운동 탭에서 오늘 할 부위를 바꿀 수 있어요. 쉬는 날이 있어도 순서는 마지막으로 한 부위 다음부터예요.' },
   { key: 'routineStyle', title: '루틴 스타일', hint: '자동이면 성별이 여성일 때 하체·둔근 위주 여성 루틴을 추천해요.' },
 ];
 
@@ -110,6 +112,9 @@ const FIELD_LABELS = {
   workoutPlace: '운동 장소',
   workoutLevel: '운동 레벨',
   workoutDays: '주 운동 횟수',
+  workoutSplit: '분할',
+  workoutCustomSplit: '나만의 분할',
+  workoutMinutes: '하루 운동 시간',
   routineStyle: '루틴 스타일',
   injectionBaseDate: '마지막 맞은 날',
   injectionIntervalDays: '주사 주기',
@@ -147,7 +152,9 @@ function summaryOf(groupKey, form, waterMl) {
   }
   if (groupKey === 'workout') {
     const style = form.routineStyle && form.routineStyle !== '자동' ? `${form.routineStyle} 루틴` : '';
-    return join([form.workoutPlace ?? '헬스장', form.workoutLevel ?? '초급', `주 ${form.workoutDays ?? 3}회`, style]);
+    const split = form.workoutSplit && form.workoutSplit !== '자동' ? form.workoutSplit : '';
+    const mins = form.workoutMinutes ? `${form.workoutMinutes}분` : '';
+    return join([form.workoutPlace ?? '헬스장', form.workoutLevel ?? '초급', split, `주 ${form.workoutDays ?? 3}회`, mins, style]);
   }
   return '';
 }

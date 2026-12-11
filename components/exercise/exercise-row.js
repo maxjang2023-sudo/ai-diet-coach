@@ -72,6 +72,7 @@ export default function ExerciseRow({ entry, onPress, onToggleCompleted, selecti
 }
 
 const styles = StyleSheet.create({
+  // 디자인 6단계 (32일차): 둥근 체크, 글자 조금 작게
   row: {
     backgroundColor: colors.card,
     paddingHorizontal: 16,
@@ -81,13 +82,13 @@ const styles = StyleSheet.create({
   },
   pressed: { backgroundColor: colors.primaryLight },
   top: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  badge: { backgroundColor: colors.primaryLight, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 },
+  badge: { backgroundColor: colors.primaryLight, borderRadius: 10, paddingHorizontal: 8, paddingVertical: 3 },
   badgeText: { fontSize: 12, fontWeight: '700', color: colors.primary },
-  name: { flex: 1, fontSize: 17, fontWeight: '700', color: colors.text },
+  name: { flex: 1, fontSize: 16, fontWeight: '700', color: colors.text },
   check: {
-    width: 36,
-    height: 36,
-    borderRadius: 9,
+    width: 34,
+    height: 34,
+    borderRadius: 17,
     borderWidth: 1.5,
     borderColor: colors.border,
     alignItems: 'center',
@@ -107,6 +108,6 @@ const styles = StyleSheet.create({
   checkOn: { backgroundColor: colors.primary, borderColor: colors.primary },
   checkText: { fontSize: 18, fontWeight: '700', color: colors.border },
   checkTextOn: { color: '#fff' },
-  detail: { marginTop: 6, fontSize: 15, color: colors.text, fontVariant: ['tabular-nums'] },
+  detail: { marginTop: 6, fontSize: 14, color: colors.subText, fontVariant: ['tabular-nums'] },
   memo: { marginTop: 4, fontSize: 13, color: colors.subText },
 });

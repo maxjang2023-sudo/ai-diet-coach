@@ -84,11 +84,14 @@ export default function SetTable({ sets, timed = false, onChange }) {
         <Text style={styles.addText}>+ 세트 추가</Text>
       </Pressable>
 
-      <View style={styles.volumeBox}>
+      {/* 33일차: 한 줄로 짧게 (볼륨 = 완료한 본 세트의 무게 × 횟수 합계, 워밍업 빼고) */}
+      <View style={styles.volumeBox} accessible accessibilityLabel={`완료 ${completedCount}/${working.length}세트, 볼륨 ${volume === null ? '없음' : `${formatNumber(volume, 1)}킬로그램`}`}>
         <Text style={styles.volumeLabel}>
-          볼륨 (완료 {completedCount}/{working.length}세트{sets.length > working.length ? ', 워밍업 빼고' : ''}, 무게 × 횟수 합계)
+          완료 <Text style={styles.volumeStrong}>{completedCount}/{working.length}</Text>세트
         </Text>
-        <Text style={styles.volumeValue}>{volume === null ? '—' : `${formatNumber(volume, 1)} kg`}</Text>
+        <Text style={styles.volumeLabel}>
+          볼륨 <Text style={styles.volumeStrong}>{volume === null ? '0' : formatNumber(volume, 1)}</Text> kg
+        </Text>
       </View>
     </View>
   );
@@ -97,28 +100,24 @@ export default function SetTable({ sets, timed = false, onChange }) {
 const styles = StyleSheet.create({
   flex: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: COLUMN.gap, marginBottom: 6 },
-  headerText: { fontSize: 13, fontWeight: '600', color: colors.subText, textAlign: 'center' },
+  headerText: { fontSize: 12, fontWeight: '600', color: colors.subText, textAlign: 'center' },
   addButton: {
     marginTop: 4,
-    height: 46,
-    borderRadius: 10,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    borderStyle: 'dashed',
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  addText: { fontSize: 16, fontWeight: '700', color: colors.primary },
+  addText: { fontSize: 15, fontWeight: '700', color: colors.primary },
   pressed: { opacity: 0.7 },
   volumeBox: {
     marginTop: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    padding: 12,
-    borderRadius: 10,
-    backgroundColor: colors.primaryLight,
+    paddingHorizontal: 4,
   },
-  volumeLabel: { fontSize: 13, color: colors.text, flexShrink: 1, marginRight: 8 },
-  volumeValue: { fontSize: 20, fontWeight: '700', color: colors.primary, fontVariant: ['tabular-nums'] },
+  volumeLabel: { fontSize: 13, color: colors.subText },
+  volumeStrong: { fontSize: 16, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },
 });

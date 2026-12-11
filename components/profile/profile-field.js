@@ -12,7 +12,11 @@ import {
   WORKOUT_DAYS_OPTIONS,
   WORKOUT_LEVEL_OPTIONS,
   WORKOUT_PLACE_OPTIONS,
+  CUSTOM_SPLIT_EXAMPLE,
+  WORKOUT_MINUTES_OPTIONS,
+  WORKOUT_SPLIT_OPTIONS,
 } from '../../lib/profile-form';
+import CustomSplitEditor from './custom-split-editor';
 import ChoiceList from './choice-list';
 import Glp1Fields from './glp1-fields';
 
@@ -65,6 +69,41 @@ export default function ProfileField({ fieldKey, form, onChange, autoFocus = fal
         options={DAIRY_PREF_OPTIONS}
         value={form.dairyPref ?? '우유 빼기'}
         onChange={(v) => onChange({ dairyPref: v })}
+      />
+    );
+  }
+
+  // 분할 (33일차): 설명이 붙은 세로 목록
+  if (fieldKey === 'workoutSplit') {
+    return (
+      <View>
+        <ChoiceList
+          options={WORKOUT_SPLIT_OPTIONS}
+          value={form.workoutSplit ?? '자동'}
+          onChange={(v) =>
+            // 나만의 분할을 처음 고르면 예시 3일을 채워 둔다
+            onChange(
+              v === '나만의 분할' && !(form.workoutCustomSplit ?? []).length
+                ? { workoutSplit: v, workoutCustomSplit: CUSTOM_SPLIT_EXAMPLE }
+                : { workoutSplit: v }
+            )
+          }
+        />
+        {form.workoutSplit === '나만의 분할' ? (
+          <CustomSplitEditor days={form.workoutCustomSplit ?? []} onChange={(days) => onChange({ workoutCustomSplit: days })} />
+        ) : null}
+      </View>
+    );
+  }
+
+  // 하루 운동 시간 (33일차)
+  if (fieldKey === 'workoutMinutes') {
+    return (
+      <ChoiceList
+        horizontal
+        options={WORKOUT_MINUTES_OPTIONS}
+        value={form.workoutMinutes ?? 0}
+        onChange={(v) => onChange({ workoutMinutes: v })}
       />
     );
   }

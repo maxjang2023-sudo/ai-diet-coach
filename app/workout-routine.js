@@ -12,12 +12,15 @@ import { loadDailyRecord, loadExerciseLogs, routineColumnsReady, saveExerciseLog
 import {
   buildPlan,
   entriesForPlan,
+  fitRoutine,
+  withExtras,
   guideLines,
   isTimed,
   KIND_LABEL,
   lightRoutine,
   nextRoutine,
   programFor,
+  programLabel,
   repsText,
   settingsOf,
   restText,
@@ -41,6 +44,7 @@ export default function WorkoutRoutineScreen() {
   const [loadError, setLoadError] = useState(false);
   const [light, setLight] = useState(false);
   const [withCardio, setWithCardio] = useState(true);
+  const [added, setAdded] = useState(0); // 33일차: "+ 종목 추가"로 더한 종목 수
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState('');
 
@@ -67,12 +71,18 @@ export default function WorkoutRoutineScreen() {
   );
   const lightOk = Boolean(data && showLightOption(profile?.mode, data.todayRecord));
 
-  const plan = useMemo(() => {
-    if (!data || !program) return null;
+  const minutes = settingsOf(profile).minutes;
+  const { plan, moreExtras } = useMemo(() => {
+    if (!data || !program) return { plan: null, moreExtras: [] };
     // 카드에서 고른 루틴 이름이 지금 묶음에 있으면 그것, 아니면 다음 순서
-    const base = program.routines.find((r) => r.name === params.routine) ?? nextRoutine(program, data.logs, { today: todayKey() }).routine;
-    return buildPlan(light && lightOk ? lightRoutine(base) : base, data.logs);
-  }, [data, program, params.routine, light, lightOk]);
+    const found = program.routines.find((r) => r.name === params.routine) ?? nextRoutine(program, data.logs, { today: todayKey() }).routine;
+    // 33일차: 운동 시간에 맞춰 종목 수 조절 → "+ 종목 추가"로 더한 만큼 넣기
+    const base = withExtras(fitRoutine(found, minutes), added);
+    return {
+      plan: buildPlan(light && lightOk ? lightRoutine(base) : base, data.logs),
+      moreExtras: base.extras ?? [],
+    };
+  }, [data, program, params.routine, light, lightOk, minutes, added]);
 
   const todayLogs = data ? data.logs.filter((e) => e.date === date) : [];
 
@@ -149,7 +159,7 @@ export default function WorkoutRoutineScreen() {
                 {plan.light ? ' · 가볍게' : ''}
               </Text>
               <Text style={styles.summarySub}>
-                {program.place} · {program.level} · 주 {program.days}회
+                {programLabel(program, minutes)}
               </Text>
               <Text style={styles.summaryNumbers}>
                 {mustCardio
@@ -208,6 +218,27 @@ export default function WorkoutRoutineScreen() {
                 sex={profile?.sex}
               />
             ))}
+
+            {/* 33일차: 더 할 수 있는 종목 하나씩 추가 */}
+            {moreExtras.length || added ? (
+              <View style={styles.addRow}>
+                {moreExtras.length ? (
+                  <Pressable
+                    onPress={() => setAdded((n) => n + 1)}
+                    style={({ pressed }) => [styles.addButton, pressed && styles.pressed]}
+                    accessibilityRole="button"
+                    accessibilityLabel={`종목 추가, ${moreExtras[0].name}`}
+                  >
+                    <Text style={styles.addText}>+ 종목 추가 · {moreExtras[0].name}</Text>
+                  </Pressable>
+                ) : null}
+                {added ? (
+                  <Pressable onPress={() => setAdded((n) => n - 1)} hitSlop={8} accessibilityRole="button">
+                    <Text style={styles.undoText}>하나 빼기</Text>
+                  </Pressable>
+                ) : null}
+              </View>
+            ) : null}
 
             {mustCardio && !plan.routine.cardioFirst ? cardioRow : null}
             {plan.routine.cardio && !mustCardio ? (
@@ -314,6 +345,18 @@ const styles = StyleSheet.create({
   summarySub: { marginTop: 2, fontSize: 14, color: colors.subText },
   summaryNumbers: { marginTop: 8, fontSize: 17, color: colors.text, fontVariant: ['tabular-nums'] },
   guide: { paddingHorizontal: 4, marginBottom: 12, gap: 4 },
+  addRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 },
+  addButton: {
+    flex: 1,
+    minHeight: 42,
+    paddingHorizontal: 14,
+    borderRadius: 21,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  addText: { fontSize: 14, fontWeight: '700', color: colors.primary },
+  undoText: { fontSize: 14, fontWeight: '600', color: colors.subText, textDecorationLine: 'underline' },
   guideText: { fontSize: 14, lineHeight: 20, color: colors.subText },
   segment: { flexDirection: 'row', gap: 8, marginBottom: 12 },
   segmentItem: {

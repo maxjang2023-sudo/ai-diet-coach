@@ -403,16 +403,16 @@ export default function ExerciseFormScreen() {
             title="세트"
             hint={
               form.category === STRENGTH
-                ? '맨몸 운동이면 무게는 비워도 돼요 · 줄을 왼쪽으로 밀어도 삭제돼요'
-                : '선택 입력이에요 · 줄을 왼쪽으로 밀어도 삭제돼요'
+                ? '맨몸이면 무게는 비워도 돼요 · 왼쪽으로 밀면 삭제'
+                : '선택 입력 · 왼쪽으로 밀면 삭제'
             }
           >
             {previous ? <PreviousHint previous={previous} onLoad={loadPreviousSets} /> : null}
             {/* 횟수 / 시간(초) 고르기: 플랭크처럼 시간으로 하는 운동은 초 */}
             <View style={styles.unitRow}>
               {[
-                [false, '횟수로 기록'],
-                [true, '시간(초)으로 기록'],
+                [false, '횟수'],
+                [true, '시간(초)'],
               ].map(([value, label]) => (
                 <Pressable
                   key={label}
@@ -461,7 +461,7 @@ export default function ExerciseFormScreen() {
             onChangeText={(t) => update({ memo: t })}
             multiline
             placeholder="자유롭게 적어 주세요"
-            placeholderTextColor={colors.subText}
+            placeholderTextColor="#B8BEC7"
           />
         </FormSection>
 
@@ -511,9 +511,9 @@ export default function ExerciseFormScreen() {
 const styles = StyleSheet.create({
   doneRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 4 },
   doneBox: {
-    width: 40,
-    height: 40,
-    borderRadius: 10,
+    width: 38,
+    height: 38,
+    borderRadius: 19,
     borderWidth: 1.5,
     borderColor: colors.border,
     backgroundColor: '#fff',
@@ -524,36 +524,26 @@ const styles = StyleSheet.create({
   doneMark: { fontSize: 20, fontWeight: '700', color: colors.border },
   doneMarkOn: { color: '#fff' },
   doneText: { fontSize: 17, color: colors.text },
-  unitRow: { flexDirection: 'row', gap: 8, marginBottom: 10 },
-  unitItem: {
-    flex: 1,
-    height: 40,
-    borderRadius: 10,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  unitOn: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
-  unitText: { fontSize: 15, color: colors.text },
-  unitTextOn: { color: colors.primary, fontWeight: '700' },
+  // 33일차: 횟수/시간 고르기 = 회색 바탕 위 흰 칸 (세그먼트)
+  unitRow: { flexDirection: 'row', backgroundColor: colors.background, borderRadius: 12, padding: 3, marginBottom: 12 },
+  unitItem: { flex: 1, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
+  unitOn: { backgroundColor: colors.card, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
+  unitText: { fontSize: 14, fontWeight: '600', color: colors.subText },
+  unitTextOn: { color: colors.text, fontWeight: '800' },
   flex: { flex: 1 },
   center: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 48, backgroundColor: colors.background, flexGrow: 1 },
   headerButton: { fontSize: 17, color: colors.primary },
-  date: { fontSize: 17, fontWeight: '700', color: colors.text, textAlign: 'center', marginBottom: 12 },
+  date: { fontSize: 15, fontWeight: '700', color: colors.subText, textAlign: 'center', marginBottom: 12 },
   memo: {
-    minHeight: 100,
+    minHeight: 72,
     textAlignVertical: 'top',
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    borderRadius: 10,
-    paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 17,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    fontSize: 16,
     color: colors.text,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
   errorText: {
     marginBottom: 12,
@@ -563,16 +553,8 @@ const styles = StyleSheet.create({
     color: '#C62828',
     textAlign: 'center',
   },
-  deleteButton: {
-    marginTop: 12,
-    height: 52,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: '#E57373',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  deleteText: { fontSize: 18, fontWeight: '700', color: '#C62828' },
+  deleteButton: { marginTop: 4, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
+  deleteText: { fontSize: 15, fontWeight: '600', color: '#C62828', textDecorationLine: 'underline' },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 });

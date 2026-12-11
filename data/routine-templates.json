@@ -10,7 +10,11 @@
   "GLP-1 모드: 근력 날이 5일 이상이면 근력 사이에 유산소·코어 데이(cc_A/B/C)를 넣어 근력 최대 주 4일 (기존 규칙 유지).",
   "prescriptions: 세트·횟수·휴식. gym 은 헬스장, home 은 집(덤벨)·집(맨몸). 첫 주운동 앞 워밍업 1세트(제안 무게 50%×10~15회)는 기존 규칙 유지, 유산소·코어 데이는 워밍업 세트 없음.",
   "가볍게 버전(GLP-1 + 메스꺼움·피로 2 이상)은 기존 규칙 유지: 세트 -1, 유산소는 빠르게 걷기 20분.",
-  "gymMachines: 내 헬스장 기구를 정리한 사람(없는 기구를 1개 이상 푼 사람)에게만 더하는 머신 운동 (22일차). 매번 바뀌는 칸은 groups 후보와 번갈아 나온다. 4주 고정 칸(주운동)은 groups 후보와 대체 운동을 하나도 할 수 없을 때만 쓴다."
+  "gymMachines: 내 헬스장 기구를 정리한 사람(없는 기구를 1개 이상 푼 사람)에게만 더하는 머신 운동 (22일차). 매번 바뀌는 칸은 groups 후보와 번갈아 나온다. 4주 고정 칸(주운동)은 groups 후보와 대체 운동을 하나도 할 수 없을 때만 쓴다.",
+  "splits (33일차): 내 정보 '분할'에서 고른 분할 → 부위(label)마다 쓸 틀 key 목록. 부위 안의 틀은 그 부위를 완료한 횟수만큼 번갈아(A → B). femaleKeys: 루틴 스타일이 여성이면 대신 씀. 분할이 '자동'이면 예전처럼 programs(주 횟수별 순서). 모든 분할에 '유산소·코어'(cc_A/B/C)를 고를 수 있는 부위로 더한다(추천 순서에는 안 들어감). 가슴·삼두 / 등·이두 / 어깨 / 가슴 / 등 / 팔 틀은 33일차 초안 — 트레이너 검토 필요.",
+  "slot.optional=true (33일차): 기본 루틴에는 안 넣고 '더 할 수 있는 종목'(운동 시간이 남거나 + 종목 추가)으로 둔다. 그 밖에도 주운동·보조 칸 그룹에서 아직 안 나온 운동을 더 할 수 있는 종목으로 붙인다(모두 합쳐 최대 6개).",
+  "코어 칸 (33일차): 틀마다가 아니라 지금까지 완료한 모든 루틴 수만큼 다음 후보 → 매일 다른 복근 운동.",
+  "blocks (33일차): 나만의 분할 — 사용자가 하루마다 고른 부위(가슴·등·하체·둔근·어깨·팔·복근)의 칸을 모아 틀을 만든다. 순서: 준비 → 종아리 → 주운동 → 보조 → 코어 → 유산소(선택)."
  ],
  "groups": {
   "prep": {
@@ -557,6 +561,57 @@
     "버피",
     "점프 스쿼트",
     "마운틴 클라이머"
+   ]
+  },
+  "chest_lower": {
+   "gym": [
+    "디클라인 벤치프레스",
+    "딥스",
+    "어시스트 딥스",
+    "디클라인 체스트 프레스 머신",
+    "시티드 딥스 머신"
+   ],
+   "home_dumbbell": [
+    "디클라인 푸시업",
+    "푸시업",
+    "덤벨 플로어 프레스"
+   ],
+   "home_body": [
+    "디클라인 푸시업",
+    "푸시업",
+    "무릎 푸시업"
+   ]
+  },
+  "chest_fly": {
+   "gym": [
+    "펙덱 플라이",
+    "케이블 플라이",
+    "덤벨 플라이",
+    "인클라인 플라이 머신",
+    "로워 체스트 플라이 머신"
+   ],
+   "home_dumbbell": [
+    "덤벨 플라이",
+    "와이드 푸시업"
+   ],
+   "home_body": [
+    "와이드 푸시업",
+    "인클라인 푸시업"
+   ]
+  },
+  "lat_iso": {
+   "gym": [
+    "스트레이트 암 풀다운",
+    "덤벨 풀오버",
+    "풀오버 머신"
+   ],
+   "home_dumbbell": [
+    "덤벨 풀오버",
+    "리버스 스노우 엔젤"
+   ],
+   "home_body": [
+    "슈퍼맨",
+    "리버스 스노우 엔젤"
    ]
   }
  },
@@ -1981,6 +2036,361 @@
     }
    ],
    "female": true
+  },
+  "chest_tri": {
+   "name": "가슴·삼두",
+   "slots": [
+    {
+     "label": "준비",
+     "group": "prep",
+     "role": "prep",
+     "fixed": true
+    },
+    {
+     "label": "가슴 주운동",
+     "group": "chest_main",
+     "role": "main",
+     "fixed": true
+    },
+    {
+     "label": "가슴 주운동",
+     "group": "chest_incline",
+     "role": "main",
+     "fixed": true
+    },
+    {
+     "label": "가슴 하부",
+     "group": "chest_lower",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "삼두",
+     "group": "triceps",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "삼두",
+     "group": "triceps",
+     "role": "accessory",
+     "fixed": false,
+     "nth": 2
+    },
+    {
+     "label": "가슴 플라이",
+     "group": "chest_fly",
+     "role": "accessory",
+     "fixed": false,
+     "optional": true
+    },
+    {
+     "label": "코어",
+     "group": "core",
+     "role": "core",
+     "fixed": false
+    },
+    {
+     "label": "유산소 (선택)",
+     "group": "cardio",
+     "role": "cardio_optional",
+     "fixed": false
+    }
+   ]
+  },
+  "back_bi": {
+   "name": "등·이두",
+   "slots": [
+    {
+     "label": "준비",
+     "group": "prep",
+     "role": "prep",
+     "fixed": true
+    },
+    {
+     "label": "등 주운동",
+     "group": "vpull",
+     "role": "main",
+     "fixed": true
+    },
+    {
+     "label": "등 주운동",
+     "group": "hpull",
+     "role": "main",
+     "fixed": true
+    },
+    {
+     "label": "등 보조",
+     "group": "back_aux",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "광배 고립",
+     "group": "lat_iso",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "이두",
+     "group": "biceps",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "이두",
+     "group": "biceps",
+     "role": "accessory",
+     "fixed": false,
+     "nth": 2
+    },
+    {
+     "label": "코어",
+     "group": "core",
+     "role": "core",
+     "fixed": false
+    },
+    {
+     "label": "유산소 (선택)",
+     "group": "cardio",
+     "role": "cardio_optional",
+     "fixed": false
+    }
+   ]
+  },
+  "shoulder_day": {
+   "name": "어깨",
+   "slots": [
+    {
+     "label": "준비",
+     "group": "prep",
+     "role": "prep",
+     "fixed": true
+    },
+    {
+     "label": "어깨 주운동",
+     "group": "shoulder_main",
+     "role": "main",
+     "fixed": true
+    },
+    {
+     "label": "어깨 측면",
+     "group": "lateral",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "어깨 전면",
+     "group": "front",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "어깨 후면",
+     "group": "rear",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "어깨 측면",
+     "group": "lateral",
+     "role": "accessory",
+     "fixed": false,
+     "nth": 2
+    },
+    {
+     "label": "코어",
+     "group": "core",
+     "role": "core",
+     "fixed": false
+    },
+    {
+     "label": "유산소 (선택)",
+     "group": "cardio",
+     "role": "cardio_optional",
+     "fixed": false
+    }
+   ]
+  },
+  "chest_day": {
+   "name": "가슴",
+   "slots": [
+    {
+     "label": "준비",
+     "group": "prep",
+     "role": "prep",
+     "fixed": true
+    },
+    {
+     "label": "가슴 주운동",
+     "group": "chest_main",
+     "role": "main",
+     "fixed": true
+    },
+    {
+     "label": "가슴 주운동",
+     "group": "chest_incline",
+     "role": "main",
+     "fixed": true
+    },
+    {
+     "label": "가슴 하부",
+     "group": "chest_lower",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "가슴 플라이",
+     "group": "chest_fly",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "가슴 보조",
+     "group": "chest_aux",
+     "role": "accessory",
+     "fixed": false,
+     "optional": true
+    },
+    {
+     "label": "가슴 플라이",
+     "group": "chest_fly",
+     "role": "accessory",
+     "fixed": false,
+     "nth": 2,
+     "optional": true
+    },
+    {
+     "label": "코어",
+     "group": "core",
+     "role": "core",
+     "fixed": false
+    },
+    {
+     "label": "유산소 (선택)",
+     "group": "cardio",
+     "role": "cardio_optional",
+     "fixed": false
+    }
+   ]
+  },
+  "back_day": {
+   "name": "등",
+   "slots": [
+    {
+     "label": "준비",
+     "group": "prep",
+     "role": "prep",
+     "fixed": true
+    },
+    {
+     "label": "등 주운동",
+     "group": "vpull",
+     "role": "main",
+     "fixed": true
+    },
+    {
+     "label": "등 주운동",
+     "group": "hpull",
+     "role": "main",
+     "fixed": true
+    },
+    {
+     "label": "등 보조",
+     "group": "back_aux",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "광배 고립",
+     "group": "lat_iso",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "등 보조",
+     "group": "back_aux",
+     "role": "accessory",
+     "fixed": false,
+     "nth": 3,
+     "optional": true
+    },
+    {
+     "label": "등 주운동",
+     "group": "hpull",
+     "role": "accessory",
+     "fixed": false,
+     "nth": 2,
+     "optional": true
+    },
+    {
+     "label": "코어",
+     "group": "core",
+     "role": "core",
+     "fixed": false
+    },
+    {
+     "label": "유산소 (선택)",
+     "group": "cardio",
+     "role": "cardio_optional",
+     "fixed": false
+    }
+   ]
+  },
+  "arm_day": {
+   "name": "팔",
+   "slots": [
+    {
+     "label": "준비",
+     "group": "prep",
+     "role": "prep",
+     "fixed": true
+    },
+    {
+     "label": "이두",
+     "group": "biceps",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "삼두",
+     "group": "triceps",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "이두",
+     "group": "biceps",
+     "role": "accessory",
+     "fixed": false,
+     "nth": 2
+    },
+    {
+     "label": "삼두",
+     "group": "triceps",
+     "role": "accessory",
+     "fixed": false,
+     "nth": 2
+    },
+    {
+     "label": "팔",
+     "group": "arms",
+     "role": "accessory",
+     "fixed": false
+    },
+    {
+     "label": "코어",
+     "group": "core",
+     "role": "core",
+     "fixed": false
+    },
+    {
+     "label": "유산소 (선택)",
+     "group": "cardio",
+     "role": "cardio_optional",
+     "fixed": false
+    }
+   ]
   }
  },
  "programs": {
@@ -2318,5 +2728,345 @@
     8
    ]
   }
+ },
+ "splits": {
+  "무분할": [
+   {
+    "label": "전신",
+    "keys": [
+     "full_A",
+     "full_B",
+     "full_C"
+    ]
+   }
+  ],
+  "2분할": [
+   {
+    "label": "상체",
+    "keys": [
+     "upper_A",
+     "upper_B"
+    ]
+   },
+   {
+    "label": "하체",
+    "keys": [
+     "lower_A",
+     "lower_B"
+    ],
+    "femaleKeys": [
+     "f_A",
+     "lower_B"
+    ]
+   }
+  ],
+  "3분할": [
+   {
+    "label": "밀기",
+    "keys": [
+     "push",
+     "push_B"
+    ]
+   },
+   {
+    "label": "당기기",
+    "keys": [
+     "pull",
+     "pull_B"
+    ]
+   },
+   {
+    "label": "하체",
+    "keys": [
+     "lower_A",
+     "lower_B"
+    ],
+    "femaleKeys": [
+     "f_A",
+     "lower_B"
+    ]
+   }
+  ],
+  "4분할": [
+   {
+    "label": "가슴·삼두",
+    "keys": [
+     "chest_tri"
+    ]
+   },
+   {
+    "label": "등·이두",
+    "keys": [
+     "back_bi"
+    ]
+   },
+   {
+    "label": "하체",
+    "keys": [
+     "lower_A",
+     "lower_B"
+    ],
+    "femaleKeys": [
+     "f_A",
+     "lower_B"
+    ]
+   },
+   {
+    "label": "어깨",
+    "keys": [
+     "shoulder_day"
+    ]
+   }
+  ],
+  "5분할": [
+   {
+    "label": "가슴",
+    "keys": [
+     "chest_day"
+    ]
+   },
+   {
+    "label": "등",
+    "keys": [
+     "back_day"
+    ]
+   },
+   {
+    "label": "하체",
+    "keys": [
+     "lower_A",
+     "lower_B"
+    ],
+    "femaleKeys": [
+     "f_A",
+     "lower_B"
+    ]
+   },
+   {
+    "label": "어깨",
+    "keys": [
+     "shoulder_day"
+    ]
+   },
+   {
+    "label": "팔",
+    "keys": [
+     "arm_day"
+    ]
+   }
+  ]
+ },
+ "blocks": {
+  "가슴": [
+   {
+    "label": "가슴 주운동",
+    "group": "chest_main",
+    "role": "main",
+    "fixed": true
+   },
+   {
+    "label": "가슴 주운동",
+    "group": "chest_incline",
+    "role": "main",
+    "fixed": true
+   },
+   {
+    "label": "가슴 하부",
+    "group": "chest_lower",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "가슴 플라이",
+    "group": "chest_fly",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "가슴 보조",
+    "group": "chest_aux",
+    "role": "accessory",
+    "fixed": false,
+    "optional": true
+   }
+  ],
+  "등": [
+   {
+    "label": "등 주운동",
+    "group": "vpull",
+    "role": "main",
+    "fixed": true
+   },
+   {
+    "label": "등 주운동",
+    "group": "hpull",
+    "role": "main",
+    "fixed": true
+   },
+   {
+    "label": "등 보조",
+    "group": "back_aux",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "광배 고립",
+    "group": "lat_iso",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "등 보조",
+    "group": "back_aux",
+    "role": "accessory",
+    "fixed": false,
+    "nth": 3,
+    "optional": true
+   }
+  ],
+  "하체": [
+   {
+    "label": "종아리",
+    "group": "calf",
+    "role": "warmup",
+    "fixed": false
+   },
+   {
+    "label": "하체 주운동",
+    "group": "squat",
+    "role": "main",
+    "fixed": true
+   },
+   {
+    "label": "하체 주운동",
+    "group": "hinge_main",
+    "role": "main",
+    "fixed": true
+   },
+   {
+    "label": "앞벅지",
+    "group": "quad_aux",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "뒷벅지",
+    "group": "ham",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "런지",
+    "group": "lunge",
+    "role": "accessory",
+    "fixed": false,
+    "optional": true
+   }
+  ],
+  "둔근": [
+   {
+    "label": "둔근 주운동",
+    "group": "glute_main",
+    "role": "main",
+    "fixed": true
+   },
+   {
+    "label": "둔근 보조",
+    "group": "glute_aux",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "이너타이",
+    "group": "inner",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "둔근 펌핑",
+    "group": "pump",
+    "role": "pump",
+    "fixed": false,
+    "optional": true
+   }
+  ],
+  "어깨": [
+   {
+    "label": "어깨 주운동",
+    "group": "shoulder_main",
+    "role": "main",
+    "fixed": true
+   },
+   {
+    "label": "어깨 측면",
+    "group": "lateral",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "어깨 후면",
+    "group": "rear",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "어깨 전면",
+    "group": "front",
+    "role": "accessory",
+    "fixed": false,
+    "optional": true
+   }
+  ],
+  "팔": [
+   {
+    "label": "이두",
+    "group": "biceps",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "삼두",
+    "group": "triceps",
+    "role": "accessory",
+    "fixed": false
+   },
+   {
+    "label": "이두",
+    "group": "biceps",
+    "role": "accessory",
+    "fixed": false,
+    "nth": 2
+   },
+   {
+    "label": "삼두",
+    "group": "triceps",
+    "role": "accessory",
+    "fixed": false,
+    "nth": 2
+   },
+   {
+    "label": "팔",
+    "group": "arms",
+    "role": "accessory",
+    "fixed": false,
+    "optional": true
+   }
+  ],
+  "복근": [
+   {
+    "label": "복근",
+    "group": "core",
+    "role": "core",
+    "fixed": false,
+    "nth": 2
+   },
+   {
+    "label": "복근",
+    "group": "core",
+    "role": "core",
+    "fixed": false,
+    "nth": 3
+   }
+  ]
  }
 }
