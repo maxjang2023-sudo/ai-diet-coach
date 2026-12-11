@@ -16,12 +16,12 @@ import DateNav from '../../components/date-nav';
 import FormSection from '../../components/form-section';
 import ProgressBar from '../../components/progress-bar';
 import ScoreButtons from '../../components/score-buttons';
-import TodayTargetCard from '../../components/today-target-card';
 import SupplementCard from '../../components/supplement-card';
 import { FEATURES } from '../../lib/features';
+import TodaySummary from '../../components/today-summary';
 import { colors } from '../../constants/theme';
 import { formatDayWithWeekday, isDateKey, todayKey } from '../../lib/date';
-import { isInjectionDay } from '../../lib/injection-schedule';
+import { isInjectionDay, nextInjectionDate } from '../../lib/injection-schedule';
 import { mealTotals } from '../../lib/meal-plan';
 import { requestReschedule, rescheduleWaterReminders } from '../../lib/notifications';
 import { formatNumber } from '../../lib/number-input';
@@ -458,20 +458,29 @@ export default function TodayScreen() {
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="on-drag"
       >
-        {/* 오늘 목표: 단백질은 그날 식사 기록이 있으면 식사 합계, 없으면 예전에 직접 입력한 값 */}
-        <TodayTargetCard
-          title={isToday ? '오늘 목표' : `목표 · ${formatDayWithWeekday(dateKey)} 기준`}
-          targets={targets}
-          loading={targetsLoading}
-          protein={proteinG}
-          proteinSource={proteinSource}
-        />
-
         {/* 1. 날짜 (식사 · 운동 탭과 같이 움직임) */}
         <DateNav dateKey={dateKey} onChange={setDateKey} />
         {notice ? (
           <Text style={[styles.notice, notice.error && styles.statusError]}>{notice.text}</Text>
         ) : null}
+
+        {/* 디자인 2단계 (28일차): 남은 칼로리 원 + 탄단지 막대 + 작은 카드 (체중·물·다음 주사 또는 단백질) */}
+        <TodaySummary
+          targets={targets}
+          loading={targetsLoading}
+          eaten={hasMeals ? dayMeals : null}
+          weightKg={toNumber(form.weight)}
+          waterL={toNumber(form.water)}
+          waterGoalMl={waterGoalMl}
+          injection={
+            isGlp1 && profile?.injectionBaseDate
+              ? nextInjectionDate(profile.injectionBaseDate, profile.injectionIntervalDays, today)
+              : null
+          }
+        />
+
+        {/* AI 코치 한마디 (오늘만) — 시안처럼 요약 바로 아래로 옮김 */}
+        {isToday ? <CoachCard dateKey={dateKey} profile={profile} targets={targets} /> : null}
 
         {/* 주사 예정일 안내 (GLP-1 모드 + 오늘이 예정일일 때만) */}
         {showInjectionDay ? (
@@ -674,7 +683,7 @@ export default function TodayScreen() {
         </Text>
 
         {/* AI 코치 한마디 (오늘 날짜에서만) */}
-        {isToday ? <CoachCard dateKey={dateKey} profile={profile} targets={targets} /> : null}
+
       </ScrollView>
     </KeyboardAvoidingView>
   );

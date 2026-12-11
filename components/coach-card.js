@@ -1,12 +1,13 @@
 import { useCallback, useState } from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text, View } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import { colors } from '../constants/theme';
 import { fetchCoachStatus, requestCoachFeedback } from '../lib/ai-coach';
 import { loadCoachSummary } from '../lib/coach-summary';
 
-// 오늘 기록 탭 아래쪽 "AI 코치 한마디" 카드.
+// 오늘 기록 탭 "AI 코치 한마디" 카드 (28일차: 요약 바로 아래, 작게 정리).
 // 버튼을 누르면: 저장된 오늘 기록으로 요약 계산(lib/coach-summary) → Edge Function → 코멘트 표시
 export default function CoachCard({ dateKey, profile, targets }) {
   const [comment, setComment] = useState(null);
@@ -55,13 +56,20 @@ export default function CoachCard({ dateKey, profile, targets }) {
 
   return (
     <View style={styles.card}>
-      <Text style={styles.title}>AI 코치 한마디</Text>
-
-      {comment ? (
-        <Text style={styles.comment}>{comment}</Text>
-      ) : (
-        <Text style={styles.placeholder}>저장한 오늘 기록을 바탕으로 짧은 코멘트를 드려요.</Text>
-      )}
+      {/* 디자인 2단계 (28일차): 시안처럼 연한 포인트 색 카드 + 작은 버튼 한 줄 */}
+      <View style={styles.head}>
+        <View style={styles.icon}>
+          <MaterialCommunityIcons name="message-text-outline" size={20} color="#fff" />
+        </View>
+        <View style={styles.flex}>
+          <Text style={styles.title}>AI 코치 한마디</Text>
+          {comment ? (
+            <Text style={styles.comment}>{comment}</Text>
+          ) : (
+            <Text style={styles.placeholder}>저장한 오늘 기록을 바탕으로 짧은 코멘트를 드려요.</Text>
+          )}
+        </View>
+      </View>
 
       {error ? (
         <Text style={styles.error} accessibilityRole="alert">
@@ -69,69 +77,57 @@ export default function CoachCard({ dateKey, profile, targets }) {
         </Text>
       ) : null}
 
-      <Pressable
-        onPress={handlePress}
-        disabled={disabled}
-        style={({ pressed }) => [styles.button, pressed && styles.pressed, disabled && styles.disabled]}
-        accessibilityRole="button"
-        accessibilityState={{ disabled, busy: loading }}
-      >
-        {loading ? (
-          <View style={styles.loadingRow}>
-            <ActivityIndicator color="#fff" />
-            <Text style={styles.buttonText}>코멘트 만드는 중…</Text>
-          </View>
-        ) : (
-          <Text style={styles.buttonText}>{usedUp ? '오늘 횟수를 모두 사용했어요' : '오늘 피드백 받기'}</Text>
-        )}
-      </Pressable>
-
-      <Text style={styles.remaining}>
-        {remaining === null ? ' ' : `오늘 남은 횟수: ${remaining}${limit ? ` / ${limit}` : ''}회`}
-      </Text>
-
-      <Pressable
-        onPress={() => router.push('/coach-history')}
-        style={({ pressed }) => [styles.historyButton, pressed && styles.pressed]}
-        accessibilityRole="button"
-      >
-        <Text style={styles.historyText}>지난 코멘트 보기</Text>
-      </Pressable>
-      <Text style={styles.disclaimer}>
-        AI가 만든 참고용 코멘트예요. 몸 상태나 약에 관한 판단은 담당 의료진과 상담하세요.
-      </Text>
+      <View style={styles.actions}>
+        <Pressable
+          onPress={handlePress}
+          disabled={disabled}
+          style={({ pressed }) => [styles.button, pressed && styles.pressed, disabled && styles.disabled]}
+          accessibilityRole="button"
+          accessibilityState={{ disabled, busy: loading }}
+        >
+          {loading ? (
+            <View style={styles.loadingRow}>
+              <ActivityIndicator color="#fff" size="small" />
+              <Text style={styles.buttonText}>만드는 중…</Text>
+            </View>
+          ) : (
+            <Text style={styles.buttonText}>{usedUp ? '오늘 횟수 끝' : comment ? '다시 받기' : '피드백 받기'}</Text>
+          )}
+        </Pressable>
+        <Text style={styles.remaining}>{remaining === null ? '' : `남은 ${remaining}${limit ? `/${limit}` : ''}회`}</Text>
+        <Pressable
+          onPress={() => router.push('/coach-history')}
+          hitSlop={8}
+          style={({ pressed }) => [styles.history, pressed && styles.pressed]}
+          accessibilityRole="button"
+          accessibilityLabel="지난 코멘트 보기"
+        >
+          <Text style={styles.historyText}>지난 코멘트</Text>
+          <MaterialCommunityIcons name="chevron-right" size={18} color={colors.primary} />
+        </Pressable>
+      </View>
+      <Text style={styles.disclaimer}>AI 참고용 코멘트예요. 몸 상태·약은 담당 의료진과 상담하세요.</Text>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  card: { marginTop: 20, backgroundColor: colors.card, borderRadius: 14, padding: 16 },
-  title: { fontSize: 18, fontWeight: '700', color: colors.text, marginBottom: 10 },
-  comment: { fontSize: 17, lineHeight: 26, color: colors.text },
-  placeholder: { fontSize: 15, lineHeight: 22, color: colors.subText },
-  error: { marginTop: 10, fontSize: 15, lineHeight: 22, color: '#C62828', fontWeight: '600' },
-  button: {
-    marginTop: 14,
-    height: 54,
-    borderRadius: 12,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  pressed: { opacity: 0.85 },
+  card: { marginBottom: 12, backgroundColor: colors.primaryLight, borderRadius: 20, padding: 16 },
+  head: { flexDirection: 'row', gap: 12, alignItems: 'flex-start' },
+  icon: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+  flex: { flex: 1 },
+  title: { fontSize: 15, fontWeight: '800', color: colors.primaryDark, marginBottom: 3 },
+  comment: { fontSize: 15, lineHeight: 22, color: colors.text },
+  placeholder: { fontSize: 14, lineHeight: 20, color: colors.subText },
+  error: { marginTop: 8, fontSize: 14, lineHeight: 20, color: '#C62828', fontWeight: '600' },
+  actions: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 12, marginLeft: 48 },
+  button: { height: 38, paddingHorizontal: 16, borderRadius: 19, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' },
+  pressed: { opacity: 0.8 },
   disabled: { opacity: 0.5 },
-  loadingRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  buttonText: { fontSize: 18, fontWeight: '700', color: '#fff' },
-  remaining: { marginTop: 8, textAlign: 'center', fontSize: 14, color: colors.subText },
-  historyButton: {
-    marginTop: 10,
-    height: 48,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  historyText: { fontSize: 17, fontWeight: '600', color: colors.primary },
-  disclaimer: { marginTop: 6, fontSize: 12, lineHeight: 17, color: colors.subText },
+  loadingRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  buttonText: { fontSize: 14, fontWeight: '700', color: '#fff' },
+  remaining: { flex: 1, fontSize: 13, color: colors.subText },
+  history: { flexDirection: 'row', alignItems: 'center', minHeight: 38 },
+  historyText: { fontSize: 14, fontWeight: '600', color: colors.primary },
+  disclaimer: { marginTop: 8, marginLeft: 48, fontSize: 11, lineHeight: 15, color: colors.subText },
 });
