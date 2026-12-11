@@ -489,11 +489,15 @@ export default function TodayScreen() {
           </View>
         ) : null}
 
-        {/* 2. 체중 */}
-        <FormSection title="체중 (kg)">
-          <View style={styles.inputRow}>
+        {/* 디자인 3단계 (29일차): 입력 칸을 작게 묶음. 단백질은 위 요약 막대에 있어서 칸을 뺌 */}
+        <Text style={styles.sectionTitle}>오늘 입력</Text>
+
+        {/* 몸 상태: 체중 · 수면 · 식욕 (아래 저장 버튼으로 저장) */}
+        <View style={styles.card}>
+          <View style={styles.row}>
+            <Text style={styles.rowLabel}>체중</Text>
             <TextInput
-              style={[styles.input, styles.flex]}
+              style={styles.smallInput}
               value={form.weight}
               onChangeText={(t) => update({ weight: cleanNumber(t, 1) })}
               onBlur={() => {
@@ -501,89 +505,99 @@ export default function TodayScreen() {
                 if (n !== null) update({ weight: n.toFixed(1) });
               }}
               keyboardType="decimal-pad"
-              placeholder="예: 72.4"
-              placeholderTextColor={colors.subText}
+              placeholder="72.4"
+              placeholderTextColor="#B8BEC7" /* 예시 글자는 연하게 (적은 값으로 보이지 않게) */
+              accessibilityLabel="체중 킬로그램"
             />
             <Text style={styles.unit}>kg</Text>
           </View>
-        </FormSection>
-
-        {/* 3. 식욕 */}
-        <FormSection title="식욕 (1~10)" hint="1 전혀 배고프지 않음 ~ 10 매우 배고픔">
-          <ScoreButtons
-            values={ONE_TO_TEN}
-            columns={5}
-            selected={form.appetite}
-            onSelect={(v) => update({ appetite: v })}
-          />
-        </FormSection>
-
-        {/* 4. 불편한 증상 (GLP-1 모드만). 평소에는 한 줄로 접혀 있고 누르면 펼쳐짐 */}
-        {isGlp1 ? (
-        <View style={styles.symptomCard}>
-          <Pressable
-            onPress={() => setSymptomsOpen((v) => !v)}
-            style={styles.symptomToggle}
-            accessibilityRole="button"
-            accessibilityState={{ expanded: symptomsOpen }}
-          >
-            <View style={styles.flex}>
-              <Text style={styles.symptomTitle}>불편한 증상이 있나요?</Text>
-              {symptomSummary ? <Text style={styles.symptomSummary}>{symptomSummary}</Text> : null}
+          <View style={[styles.row, styles.rowBorder]}>
+            <Text style={styles.rowLabel}>수면</Text>
+            <TextInput
+              style={styles.smallInput}
+              value={form.sleep}
+              onChangeText={(t) => update({ sleep: cleanNumber(t, 1) })}
+              keyboardType="decimal-pad"
+              placeholder="7.5"
+              placeholderTextColor="#B8BEC7"
+              accessibilityLabel="수면 시간"
+            />
+            <Text style={styles.unit}>시간</Text>
+          </View>
+          <View style={[styles.rowBorder, styles.appetiteBox]}>
+            <View style={styles.appetiteHead}>
+              <Text style={styles.rowLabel}>식욕</Text>
+              <Text style={styles.rowHint}>1 배고프지 않음 ~ 10 매우 배고픔</Text>
             </View>
-            <Text style={styles.symptomArrow}>{symptomsOpen ? '접기 ▲' : '열기 ▼'}</Text>
-          </Pressable>
-          {symptomsOpen ? (
-            <>
-          <Text style={styles.symptomHint}>0 없음 · 1 약간 · 2 불편함 · 3 일상에 지장</Text>
-          {SIDE_EFFECTS.map((s) => (
-            <View key={s.key} style={styles.sideRow}>
-              <Text style={styles.sideLabel}>{s.label}</Text>
-              <View style={styles.flex}>
-                <ScoreButtons
-                  values={ZERO_TO_THREE}
-                  selected={form.sideEffects[s.key]}
-                  onSelect={(v) => updateSideEffect(s.key, v)}
-                  highlightValue={3}
-                />
-              </View>
-            </View>
-          ))}
-            </>
-          ) : null}
-          {showSafety ? (
-            <View style={styles.safetyBox} accessibilityRole="alert">
-              <Text style={styles.safetyText}>{SAFETY_MESSAGE}</Text>
-            </View>
-          ) : null}
+            <ScoreButtons
+              values={ONE_TO_TEN}
+              columns={10}
+              small
+              selected={form.appetite}
+              onSelect={(v) => update({ appetite: v })}
+            />
+          </View>
         </View>
+
+        {/* 불편한 증상 (GLP-1 모드만). 평소에는 한 줄로 접혀 있고 누르면 펼쳐짐 */}
+        {isGlp1 ? (
+          <View style={styles.card}>
+            <Pressable
+              onPress={() => setSymptomsOpen((v) => !v)}
+              style={styles.symptomToggle}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: symptomsOpen }}
+            >
+              <View style={styles.flex}>
+                <Text style={styles.cardTitle}>불편한 증상</Text>
+                <Text style={symptomSummary ? styles.symptomSummary : styles.rowHint}>
+                  {symptomSummary || '있으면 눌러서 적어 주세요'}
+                </Text>
+              </View>
+              <Text style={styles.symptomArrow}>{symptomsOpen ? '접기 ▲' : '열기 ▼'}</Text>
+            </Pressable>
+            {symptomsOpen ? (
+              <>
+                <Text style={styles.symptomHint}>0 없음 · 1 약간 · 2 불편함 · 3 일상에 지장</Text>
+                {SIDE_EFFECTS.map((s) => (
+                  <View key={s.key} style={styles.sideRow}>
+                    <Text style={styles.sideLabel}>{s.label}</Text>
+                    <View style={styles.flex}>
+                      <ScoreButtons
+                        values={ZERO_TO_THREE}
+                        selected={form.sideEffects[s.key]}
+                        onSelect={(v) => updateSideEffect(s.key, v)}
+                        highlightValue={3}
+                      />
+                    </View>
+                  </View>
+                ))}
+              </>
+            ) : null}
+            {showSafety ? (
+              <View style={styles.safetyBox} accessibilityRole="alert">
+                <Text style={styles.safetyText}>{SAFETY_MESSAGE}</Text>
+              </View>
+            ) : null}
+          </View>
         ) : null}
 
-        {/* 5. 물 */}
         {/* 물: 버튼을 누르거나 입력하면 바로 자동 저장 (그날 물 칸만. 저장 버튼과 상관없음) */}
-        <FormSection title="물 (L)" hint="누르거나 입력하면 바로 저장돼요">
-          {waterGoalMl !== null ? (
-            <View style={styles.waterGoal}>
-              <Text style={styles.waterGoalText}>
-                {formatLiters(toNumber(form.water))} / 최소 {(waterGoalMl / 1000).toFixed(1)}L
+        <View style={styles.card}>
+          <View style={styles.waterHead}>
+            <Text style={styles.cardTitle}>물</Text>
+            <Text style={styles.waterGoalText}>
+              {formatLiters(toNumber(form.water))}
+              <Text style={styles.waterGoalSub}>
+                {waterGoalMl !== null ? ` / 최소 ${(waterGoalMl / 1000).toFixed(1)}L` : ' L'}
               </Text>
+            </Text>
+          </View>
+          {waterGoalMl !== null ? (
+            <View style={styles.waterBar}>
               <ProgressBar value={toNumber(form.water) ?? 0} max={waterGoalMl / 1000} />
             </View>
           ) : null}
-          <View style={styles.inputRow}>
-            <TextInput
-              style={[styles.input, styles.flex, styles.centerText, !waterReady && styles.inputDisabled]}
-              value={form.water}
-              onChangeText={typeWater}
-              onBlur={flushTypedWater}
-              editable={waterReady}
-              keyboardType="decimal-pad"
-              placeholder="0"
-              placeholderTextColor={colors.subText}
-              accessibilityLabel="물 리터"
-            />
-            <Text style={styles.unit}>L</Text>
-          </View>
           <View style={styles.waterButtons}>
             {WATER_BUTTONS.map((b) => (
               <Pressable
@@ -601,6 +615,17 @@ export default function TodayScreen() {
                 <Text style={styles.waterButtonText}>{b.label}</Text>
               </Pressable>
             ))}
+            <TextInput
+              style={[styles.waterInput, !waterReady && styles.inputDisabled]}
+              value={form.water}
+              onChangeText={typeWater}
+              onBlur={flushTypedWater}
+              editable={waterReady}
+              keyboardType="decimal-pad"
+              placeholder="L"
+              placeholderTextColor="#B8BEC7"
+              accessibilityLabel="물 리터 직접 입력"
+            />
           </View>
           {waterStatus?.date === dateKey && waterStatus.state === 'error' ? (
             <Pressable onPress={retryWater} accessibilityRole="button">
@@ -608,58 +633,36 @@ export default function TodayScreen() {
                 물 기록을 저장하지 못했어요. 눌러서 다시 저장
               </Text>
             </Pressable>
-          ) : waterStatus?.date === dateKey ? (
-            <Text style={styles.waterStatus}>{waterStatus.state === 'saving' ? '저장 중…' : '저장됨 ✓'}</Text>
-          ) : null}
-          {waterGoalMl !== null ? <Text style={styles.waterNote}>{WATER_NOTE}</Text> : null}
-        </FormSection>
-
-        {/* 6. 단백질 (입력칸 없음: 식사 기록에서 자동 합산) */}
-        <FormSection title="단백질">
-          <Text style={styles.proteinValue}>
-            {proteinG === null ? '—' : formatNumber(proteinG, 1)} / 목표{' '}
-            {proteinGoal === null ? '—' : `${formatNumber(proteinGoal, 0)}g`}
-          </Text>
-          <Text style={styles.mealHint}>
-            {hasMeals
-              ? '식사 기록에서 자동으로 더해요'
-              : proteinSource
-                ? '식사 기록이 없어 예전에 직접 입력한 값을 보여줘요'
-                : '식사 탭에 기록하면 자동으로 더해져요'}
-          </Text>
-        </FormSection>
+          ) : (
+            <Text style={styles.waterStatus}>
+              {waterStatus?.date === dateKey
+                ? waterStatus.state === 'saving'
+                  ? '저장 중…'
+                  : '저장됨 ✓'
+                : waterGoalMl !== null
+                  ? '나눠서 마셔요 · 누르면 바로 저장'
+                  : '누르면 바로 저장돼요'}
+            </Text>
+          )}
+        </View>
 
         {/* 영양제 (26일차): 누르면 바로 체크·저장 (아래 저장 버튼과 상관없음) */}
         {FEATURES.supplements ? <SupplementCard dateKey={dateKey} /> : null}
 
-        {/* 7. 수면 */}
-        <FormSection title="수면 (시간)">
-          <View style={styles.inputRow}>
-            <TextInput
-              style={[styles.input, styles.flex]}
-              value={form.sleep}
-              onChangeText={(t) => update({ sleep: cleanNumber(t, 1) })}
-              keyboardType="decimal-pad"
-              placeholder="예: 7.5"
-              placeholderTextColor={colors.subText}
-            />
-            <Text style={styles.unit}>시간</Text>
-          </View>
-        </FormSection>
-
-        {/* 8. 메모 */}
-        <FormSection title="메모">
+        {/* 메모 */}
+        <View style={styles.card}>
+          <Text style={styles.cardTitle}>메모</Text>
           <TextInput
-            style={[styles.input, styles.memo]}
+            style={styles.memo}
             value={form.memo}
             onChangeText={(t) => update({ memo: t })}
             multiline
             placeholder="자유롭게 적어 주세요"
             placeholderTextColor={colors.subText}
           />
-        </FormSection>
+        </View>
 
-        {/* 저장 */}
+        {/* 저장 (체중·수면·식욕·증상·메모) */}
         <Pressable
           onPress={handleSave}
           disabled={isBusy}
@@ -681,7 +684,6 @@ export default function TodayScreen() {
         >
           {statusText ?? ' '}
         </Text>
-
         {/* AI 코치 한마디 (오늘 날짜에서만) */}
 
       </ScrollView>
@@ -696,6 +698,39 @@ const styles = StyleSheet.create({
   notice: { marginTop: -4, marginBottom: 12, fontSize: 15, color: colors.primary, textAlign: 'center' },
 
   inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  sectionTitle: { marginTop: 8, marginBottom: 8, marginLeft: 4, fontSize: 17, fontWeight: '800', color: colors.text },
+  card: { backgroundColor: colors.card, borderRadius: 20, padding: 16, marginBottom: 12 },
+  cardTitle: { fontSize: 16, fontWeight: '800', color: colors.text },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 52 },
+  rowBorder: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  rowLabel: { flex: 1, fontSize: 16, fontWeight: '700', color: colors.text },
+  rowHint: { fontSize: 13, color: colors.subText },
+  smallInput: {
+    width: 110,
+    height: 44,
+    borderRadius: 12,
+    backgroundColor: colors.background,
+    paddingHorizontal: 12,
+    fontSize: 18,
+    fontWeight: '700',
+    textAlign: 'right',
+    color: colors.text,
+  },
+  appetiteBox: { paddingTop: 12, gap: 10 },
+  appetiteHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  waterHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  waterGoalSub: { fontSize: 14, fontWeight: '500', color: colors.subText },
+  waterBar: { marginTop: 10 },
+  waterInput: {
+    width: 64,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.background,
+    fontSize: 16,
+    fontWeight: '700',
+    textAlign: 'center',
+    color: colors.text,
+  },
   input: {
     borderWidth: 1.5,
     borderColor: colors.border,
@@ -707,24 +742,24 @@ const styles = StyleSheet.create({
     backgroundColor: '#fff',
   },
   centerText: { textAlign: 'center' },
-  unit: { fontSize: 18, color: colors.subText, minWidth: 28 },
+  unit: { fontSize: 15, color: colors.subText, minWidth: 30 },
   mealHint: { marginTop: 8, fontSize: 14, color: colors.subText },
   proteinValue: { fontSize: 20, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
 
   inputDisabled: { opacity: 0.5 },
   waterGoal: { marginBottom: 12, gap: 8 },
-  waterGoalText: { fontSize: 20, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
-  waterButtons: { marginTop: 10, flexDirection: 'row', gap: 8 },
+  waterGoalText: { fontSize: 20, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },
+  waterButtons: { marginTop: 12, flexDirection: 'row', gap: 8, alignItems: 'center' },
   waterButton: {
     flex: 1,
-    height: 52,
-    borderRadius: 10,
+    height: 40,
+    borderRadius: 20,
     backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  waterButtonText: { fontSize: 18, fontWeight: '700', color: colors.primary },
-  waterStatus: { marginTop: 8, fontSize: 14, color: colors.subText },
+  waterButtonText: { fontSize: 15, fontWeight: '700', color: colors.primary },
+  waterStatus: { marginTop: 8, fontSize: 13, color: colors.subText },
   waterNote: { marginTop: 8, fontSize: 13, lineHeight: 19, color: colors.subText },
 
   sideRow: { flexDirection: 'row', alignItems: 'center', marginBottom: 6 },
@@ -732,8 +767,8 @@ const styles = StyleSheet.create({
 
   symptomCard: { backgroundColor: colors.card, borderRadius: 14, padding: 16, marginBottom: 12 },
   symptomToggle: { flexDirection: 'row', alignItems: 'center', minHeight: 44, gap: 8 },
-  symptomTitle: { fontSize: 18, fontWeight: '700', color: colors.text },
-  symptomSummary: { marginTop: 4, fontSize: 16, color: colors.primary, fontWeight: '600' },
+  symptomTitle: { fontSize: 16, fontWeight: '800', color: colors.text },
+  symptomSummary: { marginTop: 2, fontSize: 14, color: colors.primary, fontWeight: '600' },
   symptomArrow: { fontSize: 15, color: colors.subText },
   symptomHint: { marginTop: 12, marginBottom: 8, fontSize: 14, color: colors.subText },
 
@@ -750,20 +785,29 @@ const styles = StyleSheet.create({
   injectionBox: { marginBottom: 12, padding: 14, borderRadius: 12, backgroundColor: colors.primaryLight },
   injectionText: { fontSize: 17, fontWeight: '700', color: colors.primary, textAlign: 'center' },
 
-  memo: { minHeight: 120, textAlignVertical: 'top', fontSize: 18 },
+  memo: {
+    marginTop: 8,
+    minHeight: 72,
+    borderRadius: 12,
+    backgroundColor: colors.background,
+    padding: 12,
+    textAlignVertical: 'top',
+    fontSize: 16,
+    color: colors.text,
+  },
 
   saveButton: {
-    marginTop: 8,
-    height: 58,
-    borderRadius: 14,
+    marginTop: 4,
+    height: 52,
+    borderRadius: 26,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   saveButtonPressed: { opacity: 0.85 },
   saveButtonDisabled: { opacity: 0.5 },
-  saveText: { fontSize: 20, fontWeight: '700', color: '#fff' },
-  statusText: { marginTop: 10, textAlign: 'center', fontSize: 16, color: colors.subText },
+  saveText: { fontSize: 18, fontWeight: '700', color: '#fff' },
+  statusText: { marginTop: 8, textAlign: 'center', fontSize: 14, color: colors.subText },
   statusSaved: { color: colors.primary, fontWeight: '700' },
   statusError: { color: '#C62828', fontWeight: '600' },
 });
