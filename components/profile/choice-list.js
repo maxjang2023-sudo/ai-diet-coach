@@ -34,31 +34,29 @@ export default function ChoiceList({ options, value, onChange, horizontal = fals
   );
 }
 
+// 디자인 (33일차): 테두리 없는 연한 회색 칸, 고르면 포인트 색. 가로는 둥근 알약, 세로는 작은 카드
 const styles = StyleSheet.create({
-  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  column: { gap: 10 },
+  row: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  column: { gap: 6 },
   chip: {
     flexGrow: 1,
-    minWidth: 72,
-    height: 50,
+    minWidth: 64,
+    height: 42,
     paddingHorizontal: 14,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
+    borderRadius: 21,
+    backgroundColor: colors.background,
     alignItems: 'center',
     justifyContent: 'center',
   },
   item: {
-    padding: 16,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
+    paddingVertical: 11,
+    paddingHorizontal: 14,
+    borderRadius: 14,
+    backgroundColor: colors.background,
   },
-  selected: { backgroundColor: colors.primary, borderColor: colors.primary },
-  label: { fontSize: 18, fontWeight: '700', color: colors.text },
+  selected: { backgroundColor: colors.primary },
+  label: { fontSize: 15, fontWeight: '700', color: colors.text },
   labelSelected: { color: '#fff' },
-  description: { marginTop: 4, fontSize: 15, color: colors.subText },
-  descriptionSelected: { color: '#E8F5E9' },
+  description: { marginTop: 2, fontSize: 13, color: colors.subText },
+  descriptionSelected: { color: 'rgba(255,255,255,0.85)' },
 });

@@ -170,7 +170,9 @@ function Group({ title, icon, summary, open, onToggle, warn, children }) {
         accessibilityState={{ expanded: open }}
         accessibilityLabel={`${title}${summary ? `, ${summary}` : ''}`}
       >
-        <MaterialCommunityIcons name={icon} size={24} color={colors.primary} />
+        <View style={styles.groupIcon}>
+          <MaterialCommunityIcons name={icon} size={20} color={colors.primary} />
+        </View>
         <View style={styles.groupTitleBox}>
           <Text style={styles.groupTitle}>{title}</Text>
           {!open && (summary || warn) ? (
@@ -179,7 +181,7 @@ function Group({ title, icon, summary, open, onToggle, warn, children }) {
             </Text>
           ) : null}
         </View>
-        <MaterialCommunityIcons name={open ? 'chevron-up' : 'chevron-down'} size={26} color={colors.subText} />
+        <MaterialCommunityIcons name={open ? 'chevron-up' : 'chevron-down'} size={22} color="#B8BEC7" />
       </Pressable>
       {open ? <View style={styles.groupBody}>{children}</View> : null}
     </View>
@@ -616,50 +618,49 @@ const styles = StyleSheet.create({
   content: { padding: 16, paddingBottom: 48, backgroundColor: colors.background, flexGrow: 1 },
   error: { marginBottom: 12, fontSize: 16, lineHeight: 22, fontWeight: '600', color: '#C62828', textAlign: 'center' },
   switchRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 44 },
-  switchLabel: { fontSize: 18, fontWeight: '600', color: colors.text },
+  switchLabel: { fontSize: 15, fontWeight: '600', color: colors.text },
   linkRow: {
-    marginTop: 10,
+    marginTop: 8,
     flexDirection: 'row',
     alignItems: 'center',
-    minHeight: 48,
+    minHeight: 44,
     paddingHorizontal: 14,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: colors.border,
-    backgroundColor: colors.card,
+    borderRadius: 14,
+    backgroundColor: colors.primaryLight,
   },
-  linkRowPressed: { backgroundColor: colors.primaryLight },
-  linkText: { flex: 1, fontSize: 16, fontWeight: '600', color: colors.text },
+  linkRowPressed: { opacity: 0.7 },
+  linkText: { flex: 1, fontSize: 14, fontWeight: '700', color: colors.primary },
   fieldError: { marginTop: 6, fontSize: 14, lineHeight: 20, color: '#C62828' },
-  group: { backgroundColor: colors.card, borderRadius: 14, marginBottom: 12, overflow: 'hidden' },
-  groupHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingHorizontal: 16, paddingVertical: 14 },
-  groupHeaderPressed: { backgroundColor: colors.primaryLight },
+  // 디자인 (33일차): 둥글기 20 · 동그란 아이콘 · 작은 글자
+  group: { backgroundColor: colors.card, borderRadius: 20, marginBottom: 10, overflow: 'hidden' },
+  groupHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 60, paddingHorizontal: 16, paddingVertical: 12 },
+  groupHeaderPressed: { backgroundColor: colors.background },
+  groupIcon: {
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    backgroundColor: colors.primaryLight,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   groupTitleBox: { flex: 1 },
-  groupTitle: { fontSize: 19, fontWeight: '700', color: colors.text },
-  groupSummary: { marginTop: 3, fontSize: 15, lineHeight: 21, color: colors.subText },
+  groupTitle: { fontSize: 16, fontWeight: '800', color: colors.text },
+  groupSummary: { marginTop: 2, fontSize: 13, lineHeight: 18, color: colors.subText },
   groupWarn: { color: '#C62828', fontWeight: '600' },
   groupBody: { paddingHorizontal: 16, paddingBottom: 16 },
-  field: { paddingTop: 16, marginTop: 4, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  field: { paddingTop: 14, marginTop: 2, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   fieldFirst: { marginTop: 0 },
   swatchRow: { flexDirection: 'row', justifyContent: 'space-between', paddingTop: 8 },
   swatchItem: { alignItems: 'center', gap: 6, minWidth: 60 },
-  swatch: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
+  swatch: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   swatchOn: { borderWidth: 3, borderColor: '#fff', shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
-  swatchLabel: { fontSize: 15, color: '#5F6570' },
-  fieldTitle: { fontSize: 17, fontWeight: '700', color: colors.text },
-  fieldHint: { marginTop: 4, fontSize: 14, lineHeight: 20, color: colors.subText },
+  swatchLabel: { fontSize: 13, color: '#5F6570' },
+  fieldTitle: { fontSize: 15, fontWeight: '800', color: colors.text },
+  fieldHint: { marginTop: 3, fontSize: 12, lineHeight: 17, color: colors.subText },
   fieldBody: { marginTop: 10 },
-  logoutBox: { marginTop: 16 },
-  account: { textAlign: 'center', fontSize: 14, color: colors.subText, marginBottom: 10 },
-  logout: {
-    height: 52,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.card,
-  },
+  logoutBox: { marginTop: 12, alignItems: 'center' },
+  account: { textAlign: 'center', fontSize: 12, color: colors.subText, marginBottom: 6 },
+  logout: { minHeight: 44, paddingHorizontal: 20, alignItems: 'center', justifyContent: 'center' },
   logoutPressed: { opacity: 0.6 },
-  logoutText: { fontSize: 18, fontWeight: '600', color: colors.text },
+  logoutText: { fontSize: 14, fontWeight: '600', color: colors.subText, textDecorationLine: 'underline' },
 });
