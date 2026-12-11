@@ -33,7 +33,7 @@ export default function ExerciseNameField({ value, onChange, previous, category,
         }}
         onBlur={() => setTyping(false)}
         placeholder={placeholder}
-        placeholderTextColor={colors.subText}
+        placeholderTextColor="#B8BEC7"
         autoCorrect={false}
         returnKeyType="done"
       />
@@ -57,27 +57,20 @@ export default function ExerciseNameField({ value, onChange, previous, category,
   );
 }
 
+// 디자인 (33일차): 테두리 없는 회색 칸
 const styles = StyleSheet.create({
   input: {
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    borderRadius: 10,
+    height: 48,
+    borderRadius: 12,
     paddingHorizontal: 14,
-    paddingVertical: 12,
-    fontSize: 18,
+    fontSize: 17,
+    fontWeight: '700',
     color: colors.text,
-    backgroundColor: '#fff',
+    backgroundColor: colors.background,
   },
-  list: {
-    marginTop: 6,
-    borderWidth: 1.5,
-    borderColor: colors.border,
-    borderRadius: 10,
-    backgroundColor: '#fff',
-    overflow: 'hidden',
-  },
-  item: { paddingHorizontal: 14, paddingVertical: 13 },
+  list: { marginTop: 6, borderRadius: 14, backgroundColor: colors.background, overflow: 'hidden' },
+  item: { paddingHorizontal: 14, paddingVertical: 12 },
   itemLine: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   pressed: { backgroundColor: colors.primaryLight },
-  itemText: { fontSize: 17, color: colors.text },
+  itemText: { fontSize: 15, color: colors.text },
 });

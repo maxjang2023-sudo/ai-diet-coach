@@ -505,7 +505,7 @@ export default function TodayScreen() {
                 if (n !== null) update({ weight: n.toFixed(1) });
               }}
               keyboardType="decimal-pad"
-              placeholder="72.4"
+              placeholder="—"
               placeholderTextColor="#B8BEC7" /* 예시 글자는 연하게 (적은 값으로 보이지 않게) */
               accessibilityLabel="체중 킬로그램"
             />
@@ -518,7 +518,7 @@ export default function TodayScreen() {
               value={form.sleep}
               onChangeText={(t) => update({ sleep: cleanNumber(t, 1) })}
               keyboardType="decimal-pad"
-              placeholder="7.5"
+              placeholder="—"
               placeholderTextColor="#B8BEC7"
               accessibilityLabel="수면 시간"
             />
