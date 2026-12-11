@@ -139,6 +139,14 @@ export default function ReportScreen() {
         >
           <Text style={styles.photoText}>몸 사진</Text>
         </Pressable>
+        {/* 인바디 (25일차) */}
+        <Pressable
+          onPress={() => router.push('/inbody')}
+          style={({ pressed }) => [styles.photoButton, styles.flex, pressed && styles.weeklyPressed]}
+          accessibilityRole="button"
+        >
+          <Text style={styles.photoText}>인바디</Text>
+        </Pressable>
       </View>
 
       {loadError ? (
@@ -230,7 +238,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   weeklyPressed: { opacity: 0.85 },
-  topButtons: { flexDirection: 'row', gap: 10 },
+  topButtons: { flexDirection: 'row', gap: 8 },
   flex: { flex: 1 },
   photoButton: {
     height: 52,
@@ -242,8 +250,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: 12,
   },
-  photoText: { fontSize: 18, fontWeight: '700', color: colors.primary },
-  weeklyText: { fontSize: 18, fontWeight: '700', color: '#fff' },
+  photoText: { fontSize: 16, fontWeight: '700', color: colors.primary },
+  weeklyText: { fontSize: 16, fontWeight: '700', color: '#fff' },
 
   error: { marginBottom: 12, fontSize: 15, fontWeight: '600', color: '#C62828', textAlign: 'center' },
 
