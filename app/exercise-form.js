@@ -22,6 +22,7 @@ import SetTable, { newSetKey, setsFromForm } from '../components/exercise/set-ta
 import FormSection from '../components/form-section';
 import MuscleMap from '../components/muscle-map';
 import SaveStatus from '../components/save-status';
+import HeaderClose from '../components/header-close';
 import { colors } from '../constants/theme';
 import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { CATEGORIES, STRENGTH } from '../lib/exercise-stats';
@@ -341,11 +342,7 @@ export default function ExerciseFormScreen() {
     <Stack.Screen
       options={{
         title: editId ? '운동 수정' : '운동 추가',
-        headerLeft: () => (
-          <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button">
-            <Text style={styles.headerButton}>닫기</Text>
-          </Pressable>
-        ),
+        headerRight: () => <HeaderClose onPress={() => router.back()} />,
       }}
     />
   );

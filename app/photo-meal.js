@@ -12,6 +12,7 @@ import {
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
+import HeaderClose from '../components/header-close';
 import PhotoItemCard from '../components/photo/photo-item-card';
 import { colors } from '../constants/theme';
 import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
@@ -40,6 +41,46 @@ import { addMeals, searchFoods } from '../lib/storage';
 
 const NO_FOOD_TEXT = "사진에서 음식을 찾지 못했어요. 아래 '음식 추가'로 직접 넣을 수 있어요.";
 const NOTICE = '사진으로 추정한 양이에요. 실제와 다를 수 있으니 확인 후 저장해 주세요.';
+
+/*
+  사진 음식 후보 (33일차): 일반 음식(브랜드 없는 음식 DB)을 먼저, 가공식품은 뒤로.
+  일반 음식이 거의 없으면 조리법을 뗀 재료 이름으로 한 번 더 찾아 같은 조리법 음식만 더한다
+  (예: "돼지고기구이" → "돼지" 로 찾아 이름에 구이·구운 이 들어간 일반 음식)
+*/
+const COOK_WORDS = [
+  ['구이', ['구이', '구운']],
+  ['볶음', ['볶음', '볶은']],
+  ['무침', ['무침', '무친']],
+  ['조림', ['조림']],
+  ['찜', ['찜']],
+  ['튀김', ['튀김', '튀긴']],
+  ['국', ['국']],
+  ['찌개', ['찌개']],
+];
+const isGeneralFood = (f) => !f.brand && f.sourceName !== '가공식품';
+
+async function photoCandidates(name) {
+  const first = await searchFoods(name, { limit: 20 });
+  let general = first.filter(isGeneralFood);
+  if (general.length < 2) {
+    const hit = COOK_WORDS.find(([suffix]) => name.endsWith(suffix) && name.length > suffix.length);
+    if (hit) {
+      const [suffix, marks] = hit;
+      const core = name.slice(0, -suffix.length).replace(/고기$/, '').trim();
+      if (core.length >= 1) {
+        const more = (await searchFoods(core, { limit: 60 })).filter(
+          (f) => isGeneralFood(f) && marks.some((m) => f.name.includes(m))
+        );
+        const seen = new Set(general.map((f) => f.id));
+        general = [...general, ...more.filter((f) => !seen.has(f.id))];
+      }
+    }
+  }
+  const rank = (f) => (f.name === name ? 0 : f.name.startsWith(name) ? 1 : 2);
+  general = [...general].sort((a, b) => rank(a) - rank(b) || a.name.length - b.name.length);
+  const branded = first.filter((f) => !isGeneralFood(f));
+  return [...general, ...branded].slice(0, CANDIDATE_COUNT);
+}
 
 export default function PhotoMealScreen() {
   const params = useLocalSearchParams();
@@ -83,7 +124,7 @@ export default function PhotoMealScreen() {
 
         // 음식마다 foods 후보 검색 (기존 검색 함수), 첫 번째를 기본 선택
         list.forEach((item) => {
-          searchFoods(item.ai.name, { limit: CANDIDATE_COUNT })
+          photoCandidates(item.ai.name)
             .then((found) =>
               updateItem(item.key, { search: 'done', candidates: found, food: found[0] ?? null })
             )
@@ -120,11 +161,8 @@ export default function PhotoMealScreen() {
     <Stack.Screen
       options={{
         title: `사진으로 추가 · ${mealType}`,
-        headerLeft: () => (
-          <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button">
-            <Text style={styles.headerButton}>취소</Text>
-          </Pressable>
-        ),
+        // 33일차: 닫기는 오른쪽 위 ✕ (왼쪽은 개발용 톱니 버튼에 가려짐)
+        headerRight: () => <HeaderClose onPress={() => router.back()} />,
       }}
     />
   );
@@ -251,46 +289,46 @@ const styles = StyleSheet.create({
   closeButton: {
     marginTop: 20,
     paddingHorizontal: 28,
-    height: 50,
-    borderRadius: 12,
+    height: 48,
+    borderRadius: 24,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  closeText: { fontSize: 17, fontWeight: '700', color: '#fff' },
-  top: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12 },
-  preview: { width: 72, height: 72, borderRadius: 10, backgroundColor: colors.border },
-  date: { fontSize: 16, fontWeight: '700', color: colors.text },
-  remaining: { marginTop: 4, fontSize: 14, color: colors.subText },
+  closeText: { fontSize: 16, fontWeight: '700', color: '#fff' },
+  // 디자인 (33일차): 흰 카드 위 사진·날짜, 둥근 버튼
+  top: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 12, backgroundColor: colors.card, borderRadius: 20, padding: 12 },
+  preview: { width: 64, height: 64, borderRadius: 14, backgroundColor: colors.background },
+  date: { fontSize: 15, fontWeight: '800', color: colors.text },
+  remaining: { marginTop: 3, fontSize: 12, color: colors.subText },
   notice: {
-    padding: 12,
-    borderRadius: 10,
+    padding: 14,
+    borderRadius: 16,
     backgroundColor: colors.primaryLight,
     marginBottom: 12,
   },
-  noticeText: { fontSize: 14, lineHeight: 20, color: colors.text },
-  reason: { fontSize: 15, lineHeight: 22, color: colors.text, marginBottom: 12 },
+  noticeText: { fontSize: 13, lineHeight: 19, color: colors.text },
+  reason: { fontSize: 14, lineHeight: 21, color: colors.text, marginBottom: 12, marginHorizontal: 4 },
   addButton: {
-    height: 48,
-    borderRadius: 12,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: colors.card,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  addText: { fontSize: 16, fontWeight: '700', color: colors.primary },
-  totals: { marginTop: 14, fontSize: 15, fontWeight: '600', color: colors.text, textAlign: 'center' },
-  skipNote: { marginTop: 12, fontSize: 14, lineHeight: 20, color: colors.subText, textAlign: 'center' },
+  addText: { fontSize: 14, fontWeight: '700', color: colors.primary },
+  totals: { marginTop: 14, fontSize: 15, fontWeight: '800', color: colors.text, textAlign: 'center' },
+  skipNote: { marginTop: 10, fontSize: 12, lineHeight: 17, color: colors.subText, textAlign: 'center' },
   error: { marginTop: 12, fontSize: 15, lineHeight: 22, fontWeight: '600', color: '#C62828', textAlign: 'center' },
   saveButton: {
     marginTop: 14,
-    height: 58,
-    borderRadius: 14,
+    height: 52,
+    borderRadius: 26,
     backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  saveText: { fontSize: 19, fontWeight: '700', color: '#fff' },
+  saveText: { fontSize: 17, fontWeight: '700', color: '#fff' },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 });

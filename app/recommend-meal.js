@@ -12,6 +12,7 @@ import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
 import PhotoItemCard from '../components/photo/photo-item-card';
+import HeaderClose from '../components/header-close';
 import { colors } from '../constants/theme';
 import { addDays, formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { markMealSaved } from '../lib/last-saved-meal';
@@ -157,16 +158,10 @@ export default function RecommendMealScreen() {
     <Stack.Screen
       options={{
         title: chosen ? `추천 기록 · ${mealType}` : `식단 추천 · ${mealType}`,
-        headerLeft: () =>
-          chosen ? (
-            <Pressable onPress={() => setChosen(null)} hitSlop={10} accessibilityRole="button">
-              <Text style={styles.headerButton}>‹ 추천</Text>
-            </Pressable>
-          ) : (
-            <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button">
-              <Text style={styles.headerButton}>닫기</Text>
-            </Pressable>
-          ),
+        // 33일차: 오른쪽 위 ✕ (고른 식단 화면이면 ‹ 추천 목록으로 도)
+        headerRight: () => (
+          <HeaderClose onPress={() => router.back()} onBack={chosen ? () => setChosen(null) : null} backLabel="추천 목록으로" />
+        ),
       }}
     />
   );

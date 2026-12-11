@@ -14,6 +14,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
 import MonthCalendar from '../components/month-calendar';
+import HeaderClose from '../components/header-close';
 import { colors } from '../constants/theme';
 import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { checkField, deleteInbodyRecord, INBODY_FIELDS, loadInbodyRecord, saveInbodyRecord } from '../lib/inbody';
@@ -118,11 +119,7 @@ export default function InbodyFormScreen() {
       <Stack.Screen
         options={{
           title,
-          headerLeft: () => (
-            <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button">
-              <Text style={styles.headerButton}>취소</Text>
-            </Pressable>
-          ),
+          headerRight: () => <HeaderClose onPress={() => router.back()} />,
         }}
       />
       {loading ? (

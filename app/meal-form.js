@@ -21,6 +21,7 @@ import FoodEntryFields, {
   foodToFields,
 } from '../components/meal/food-entry-fields';
 import MealTypePicker from '../components/meal/meal-type-picker';
+import HeaderClose from '../components/header-close';
 import { colors } from '../constants/theme';
 import { addDays, formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { displayFoodName } from '../lib/food-nutrition';
@@ -180,11 +181,7 @@ export default function MealFormScreen() {
     <Stack.Screen
       options={{
         title: editId ? '음식 수정' : '음식 추가',
-        headerLeft: () => (
-          <Pressable onPress={() => router.back()} hitSlop={10} accessibilityRole="button">
-            <Text style={styles.headerButton}>취소</Text>
-          </Pressable>
-        ),
+        headerRight: () => <HeaderClose onPress={() => router.back()} />,
       }}
     />
   );
