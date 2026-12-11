@@ -13,11 +13,13 @@ import {
   ensurePermission,
   getPermissionStatus,
   rescheduleBodyPhotoReminders,
+  rescheduleSupplementReminders,
   rescheduleInjectionReminders,
   rescheduleNotifications,
   rescheduleWaterReminders,
   sendTestNotification,
 } from '../lib/notifications';
+import { FEATURES } from '../lib/features';
 import { useProfile } from '../lib/profile';
 
 // 내 정보 화면의 "알림 설정" 칸: 알림마다 켜기/끄기 + 시간 바꾸기 + 테스트 알림.
@@ -33,6 +35,8 @@ const ITEMS = [
   // 내 정보의 "물 섭취량 안내"가 켜져 있을 때만 보임. 오늘 최소량을 채운 날은 그날만 안 옴
   { key: 'water', title: '물 한 잔', desc: '하루 1번 "물 한 잔 마실 시간이에요"', dayLabel: '매일', waterOnly: true },
   // 몸 사진 (24일차): 마지막으로 찍은 날 + 주기. 사진이 없으면 안 옴
+  // 영양제 (26일차): 지금 먹는 영양제가 있을 때만. 오늘 다 체크하면 그날은 안 옴
+  { key: 'supplement', feature: 'supplements', title: '영양제', desc: '하루 1번 "영양제 챙길 시간이에요" (다 체크한 날은 안 옴)', dayLabel: '매일' },
   { key: 'bodyPhoto', title: '몸 사진', desc: '마지막으로 찍은 날부터 정한 주기마다', dayLabel: '예정일', interval: true },
 ];
 
@@ -85,6 +89,7 @@ export default function NotificationSettings({ onSaveStatus }) {
       if (key === 'injection') rescheduleInjectionReminders().catch(() => {});
       else if (key === 'water') rescheduleWaterReminders().catch(() => {});
       else if (key === 'bodyPhoto') rescheduleBodyPhotoReminders().catch(() => {});
+      else if (key === 'supplement') rescheduleSupplementReminders().catch(() => {});
       else rescheduleNotifications().catch(() => {});
       onSaveStatus?.('saved');
     } catch {
@@ -128,7 +133,9 @@ export default function NotificationSettings({ onSaveStatus }) {
 
   return (
     <View>
-      {ITEMS.filter((item) => (!item.glp1Only || isGlp1) && (!item.waterOnly || waterGuideOn)).map((item) => {
+      {ITEMS.filter(
+        (item) => (!item.glp1Only || isGlp1) && (!item.waterOnly || waterGuideOn) && (!item.feature || FEATURES[item.feature])
+      ).map((item) => {
         const s = current[item.key];
         return (
           <View key={item.key} style={styles.item}>

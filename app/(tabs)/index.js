@@ -17,6 +17,8 @@ import FormSection from '../../components/form-section';
 import ProgressBar from '../../components/progress-bar';
 import ScoreButtons from '../../components/score-buttons';
 import TodayTargetCard from '../../components/today-target-card';
+import SupplementCard from '../../components/supplement-card';
+import { FEATURES } from '../../lib/features';
 import { colors } from '../../constants/theme';
 import { formatDayWithWeekday, isDateKey, todayKey } from '../../lib/date';
 import { isInjectionDay } from '../../lib/injection-schedule';
@@ -617,6 +619,9 @@ export default function TodayScreen() {
                 : '식사 탭에 기록하면 자동으로 더해져요'}
           </Text>
         </FormSection>
+
+        {/* 영양제 (26일차): 누르면 바로 체크·저장 (아래 저장 버튼과 상관없음) */}
+        {FEATURES.supplements ? <SupplementCard dateKey={dateKey} /> : null}
 
         {/* 7. 수면 */}
         <FormSection title="수면 (시간)">

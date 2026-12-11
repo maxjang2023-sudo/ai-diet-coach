@@ -10,7 +10,7 @@ import { supabase } from '../lib/supabase';
 // 앱 전체의 가장 바깥 틀. 어떤 화면을 열 수 있는지 정한다 (Stack.Protected):
 //   로그인 안 함            → login
 //   로그인 + 프로필 없음     → onboarding (처음 설정)
-//   로그인 + 프로필 있음     → (tabs), exercise-form, meal-form, photo-meal, recommend-meal, my-info, gym-equipment, coach-history, weekly-report, workout-routine, body-photos, body-photo-camera, inbody, inbody-form
+//   로그인 + 프로필 있음     → (tabs), exercise-form, meal-form, photo-meal, recommend-meal, my-info, gym-equipment, coach-history, weekly-report, workout-routine, body-photos, body-photo-camera, inbody, inbody-form, supplements
 // 로그인/로그아웃/프로필 저장을 하면 알아서 맞는 화면으로 넘어간다.
 export default function RootLayout() {
   return (
@@ -177,6 +177,17 @@ function RootNavigator() {
         <Stack.Screen
           name="inbody-form"
           options={{ presentation: 'modal', headerShown: true, headerTransparent: false, headerTintColor: colors.primary }}
+        />
+        {/* 내 영양제 관리 (26일차): 오늘 기록 탭 → 영양제 칸 "관리" */}
+        <Stack.Screen
+          name="supplements"
+          options={{
+            headerShown: true,
+            title: '내 영양제',
+            headerBackTitle: '오늘 기록',
+            headerTintColor: colors.primary,
+            headerTransparent: false, // iOS 26+ 투명 제목줄 끄기
+          }}
         />
         {/* 몸 사진 찍기: 화면 전체 카메라 */}
         <Stack.Screen name="body-photo-camera" options={{ presentation: 'fullScreenModal', headerShown: false }} />
