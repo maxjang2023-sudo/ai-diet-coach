@@ -139,6 +139,7 @@ export default function MealScreen() {
         totals={totals}
         targets={targets}
         loading={!ready || targetsLoading}
+        note={photoRemainingText}
       />
 
       {plan.meals.map((p) => (
@@ -149,7 +150,6 @@ export default function MealScreen() {
           onAdd={() => openAdd(p.label)}
           onPhoto={() => openPhoto(p.label)}
           photoBusy={photoBusy}
-          photoRemainingText={photoRemainingText}
           onPressFood={openEdit}
           onRecommend={() => openRecommend(p.label)}
         />

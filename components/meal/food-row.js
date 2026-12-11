@@ -4,12 +4,8 @@ import { colors } from '../../constants/theme';
 import { displayFoodName } from '../../lib/food-nutrition';
 import { formatNumber } from '../../lib/number-input';
 
-// 끼니 카드 안의 음식 한 줄: 이름 · 양 · kcal · 단백질. 누르면 onPress(meal) → 수정
+// 끼니 카드 안의 음식 한 줄: 이름 · 양 / 오른쪽 kcal (아래 단백질). 누르면 onPress(meal) → 수정
 export default function FoodRow({ meal, onPress }) {
-  const nums = [];
-  if (meal.kcal !== null) nums.push(`${formatNumber(meal.kcal, 0)} kcal`);
-  if (meal.proteinG !== null) nums.push(`단백질 ${formatNumber(meal.proteinG, 1)}g`);
-
   return (
     <Pressable
       onPress={() => onPress(meal)}
@@ -20,15 +16,17 @@ export default function FoodRow({ meal, onPress }) {
       <View style={styles.left}>
         <Text style={styles.name} numberOfLines={1}>
           {displayFoodName(meal.foodName)}
-          {meal.amountText ? <Text style={styles.amount}> · {meal.amountText}</Text> : null}
         </Text>
-        {meal.memo ? (
-          <Text style={styles.memo} numberOfLines={1}>
-            {meal.memo}
+        {meal.amountText || meal.memo ? (
+          <Text style={styles.sub} numberOfLines={1}>
+            {[meal.amountText, meal.memo].filter(Boolean).join(' · ')}
           </Text>
         ) : null}
       </View>
-      <Text style={styles.nums}>{nums.length ? nums.join(' · ') : '—'}</Text>
+      <View style={styles.right}>
+        <Text style={styles.kcal}>{meal.kcal !== null ? `${formatNumber(meal.kcal, 0)} kcal` : '—'}</Text>
+        {meal.proteinG !== null ? <Text style={styles.sub}>단백질 {formatNumber(meal.proteinG, 1)}g</Text> : null}
+      </View>
     </Pressable>
   );
 }
@@ -43,8 +41,8 @@ const styles = StyleSheet.create({
   },
   pressed: { backgroundColor: colors.primaryLight },
   left: { flex: 1, marginRight: 8 },
-  name: { fontSize: 16, fontWeight: '600', color: colors.text },
-  amount: { fontWeight: '400', color: colors.subText },
-  memo: { marginTop: 2, fontSize: 12, color: colors.subText },
-  nums: { fontSize: 14, color: colors.text, fontVariant: ['tabular-nums'] },
+  name: { fontSize: 15, fontWeight: '700', color: colors.text },
+  sub: { marginTop: 2, fontSize: 12, color: colors.subText },
+  right: { alignItems: 'flex-end' },
+  kcal: { fontSize: 14, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
 });

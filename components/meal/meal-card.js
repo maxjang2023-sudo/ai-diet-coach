@@ -1,121 +1,85 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import { colors } from '../../constants/theme';
 import { formatNumber } from '../../lib/number-input';
 import FoodRow from './food-row';
 
-// 끼니 카드 하나 (아침·점심·저녁·간식): 권장 칼로리 · 먹은 칼로리 · 음식 목록 · "+ 음식 추가" · "사진으로 추가"
+// 끼니 카드 하나 (아침·점심·저녁·간식) — 디자인 4단계 (30일차): 둥근 카드, 오른쪽 위 칼로리 한 줄, 아래 작은 버튼 한 줄.
 // plan: planMealTargets() 결과의 끼니 한 줄 { label, baseKcal, eaten, eatenKcal, recommendedKcal }
 // foods: 그 끼니 음식들, onAdd(), onPressFood(meal)
-// onPhoto(): "사진으로 추가" (없으면 버튼 숨김), photoBusy: 사진 고르는 중, photoRemainingText: "오늘 남은 사진 분석 7/10"
-// onRecommend(): "추천 보기" (아직 기록 없는 끼니에만 보임 → app/recommend-meal.js)
-const DASH = '—';
-const kcal = (n) => (n === null || n === undefined ? DASH : `${formatNumber(n, 0)} kcal`);
+// onPhoto(): "사진" (없으면 버튼 숨김), photoBusy: 사진 고르는 중
+// onRecommend(): "추천" (아직 기록 없는 끼니에만 보임 → app/recommend-meal.js)
+// (사진 분석 남은 횟수는 끼니마다 쓰지 않고 위 합계 카드에 한 번만)
+const ICONS = { 아침: 'weather-sunset-up', 점심: 'white-balance-sunny', 저녁: 'weather-night', 간식: 'cookie-outline' };
+const kcal = (n) => (n === null || n === undefined ? '—' : formatNumber(n, 0));
 
-export default function MealCard({
-  plan,
-  foods,
-  onAdd,
-  onPressFood,
-  onPhoto,
-  photoBusy,
-  photoRemainingText,
-  onRecommend,
-}) {
-  // "추천 보기"는 아직 아무것도 기록하지 않은 끼니에만
+export default function MealCard({ plan, foods, onAdd, onPressFood, onPhoto, photoBusy, onRecommend }) {
   const showRecommend = Boolean(onRecommend) && !plan.eaten && foods.length === 0;
   return (
     <View style={styles.card}>
       <View style={styles.header}>
-        <Text style={styles.title}>{plan.label}</Text>
-        <View style={styles.numbers}>
-          {plan.eaten ? (
-            <>
-              <Text style={styles.main}>먹은 {kcal(plan.eatenKcal)}</Text>
-              <Text style={styles.sub}>처음 배분 {kcal(plan.baseKcal)}</Text>
-            </>
-          ) : (
-            <>
-              <Text style={styles.main}>권장 {kcal(plan.recommendedKcal)}</Text>
-              <Text style={styles.sub}>처음 배분 {kcal(plan.baseKcal)}</Text>
-            </>
-          )}
+        <View style={styles.iconWrap}>
+          <MaterialCommunityIcons name={ICONS[plan.label] ?? 'silverware-fork-knife'} size={20} color={colors.primary} />
         </View>
+        <Text style={styles.title}>{plan.label}</Text>
+        <Text style={styles.kcal}>
+          {plan.eaten ? kcal(plan.eatenKcal) : kcal(plan.recommendedKcal)}
+          <Text style={styles.kcalSub}> kcal {plan.eaten ? '먹음' : '권장'}</Text>
+        </Text>
       </View>
 
       {foods.map((m) => (
         <FoodRow key={String(m.id)} meal={m} onPress={onPressFood} />
       ))}
 
-      {showRecommend ? (
-        <View style={styles.buttons}>
-          <Pressable
-            onPress={onAdd}
-            style={({ pressed }) => [styles.add, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={`${plan.label}에 음식 추가`}
-          >
-            <Text style={styles.addText}>+ 음식 추가</Text>
-          </Pressable>
-        </View>
-      ) : null}
       <View style={styles.buttons}>
-        {!showRecommend ? (
-          <Pressable
-            onPress={onAdd}
-            style={({ pressed }) => [styles.add, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={`${plan.label}에 음식 추가`}
-          >
-            <Text style={styles.addText}>+ 음식 추가</Text>
-          </Pressable>
-        ) : null}
+        <Chip icon="plus" label="음식 추가" onPress={onAdd} a11y={`${plan.label}에 음식 추가`} primary />
         {onPhoto ? (
-          <Pressable
-            onPress={onPhoto}
-            disabled={photoBusy}
-            style={({ pressed }) => [styles.add, styles.photo, (pressed || photoBusy) && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={`${plan.label}에 사진으로 추가`}
-          >
-            <Text style={styles.photoText}>📷 사진으로 추가</Text>
-          </Pressable>
+          <Chip icon="camera-outline" label="사진" onPress={onPhoto} disabled={photoBusy} a11y={`${plan.label}에 사진으로 추가`} />
         ) : null}
         {showRecommend ? (
-          <Pressable
-            onPress={onRecommend}
-            style={({ pressed }) => [styles.add, styles.photo, pressed && styles.pressed]}
-            accessibilityRole="button"
-            accessibilityLabel={`${plan.label} 식단 추천 보기`}
-          >
-            <Text style={styles.photoText}>🍱 추천 보기</Text>
-          </Pressable>
+          <Chip icon="lightbulb-on-outline" label="추천" onPress={onRecommend} a11y={`${plan.label} 식단 추천 보기`} />
         ) : null}
       </View>
-      {onPhoto && photoRemainingText ? <Text style={styles.photoRemaining}>{photoRemainingText}</Text> : null}
     </View>
   );
 }
 
+function Chip({ icon, label, onPress, disabled, a11y, primary }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      style={({ pressed }) => [styles.chip, primary && styles.chipPrimary, (pressed || disabled) && styles.pressed]}
+      accessibilityRole="button"
+      accessibilityLabel={a11y}
+    >
+      <MaterialCommunityIcons name={icon} size={18} color={primary ? '#fff' : colors.primary} />
+      <Text style={[styles.chipText, primary && styles.chipTextPrimary]}>{label}</Text>
+    </Pressable>
+  );
+}
+
 const styles = StyleSheet.create({
-  card: { backgroundColor: colors.card, borderRadius: 14, padding: 16, marginBottom: 12 },
-  header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 6 },
-  title: { fontSize: 19, fontWeight: '700', color: colors.text },
-  numbers: { alignItems: 'flex-end' },
-  main: { fontSize: 17, fontWeight: '700', color: colors.text, fontVariant: ['tabular-nums'] },
-  sub: { marginTop: 2, fontSize: 12, color: colors.subText },
-  buttons: { flexDirection: 'row', gap: 8, marginTop: 8 },
-  add: {
-    flex: 1,
-    height: 44,
-    borderRadius: 10,
-    backgroundColor: colors.primaryLight,
+  card: { backgroundColor: colors.card, borderRadius: 20, padding: 16, marginBottom: 12 },
+  header: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 4 },
+  iconWrap: { width: 34, height: 34, borderRadius: 17, backgroundColor: colors.primaryLight, alignItems: 'center', justifyContent: 'center' },
+  title: { flex: 1, fontSize: 17, fontWeight: '800', color: colors.text },
+  kcal: { fontSize: 17, fontWeight: '800', color: colors.text, fontVariant: ['tabular-nums'] },
+  kcalSub: { fontSize: 12, fontWeight: '500', color: colors.subText },
+  buttons: { flexDirection: 'row', gap: 8, marginTop: 10 },
+  chip: {
+    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'center',
+    gap: 4,
+    height: 38,
+    paddingHorizontal: 14,
+    borderRadius: 19,
+    backgroundColor: colors.primaryLight,
   },
-  photo: { backgroundColor: '#fff', borderWidth: 1.5, borderColor: colors.primary },
+  chipPrimary: { backgroundColor: colors.primary },
+  chipText: { fontSize: 14, fontWeight: '700', color: colors.primary },
+  chipTextPrimary: { color: '#fff' },
   pressed: { opacity: 0.7 },
-  addText: { fontSize: 16, fontWeight: '700', color: colors.primary },
-  photoText: { fontSize: 16, fontWeight: '700', color: colors.primary },
-  photoRemaining: { marginTop: 6, fontSize: 12, color: colors.subText, textAlign: 'right' },
 });
