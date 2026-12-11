@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Alert, KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
+import { reloadAppAsync } from 'expo';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
 import NotificationSettings from '../components/notification-settings';
@@ -9,7 +10,7 @@ import InjectionFields from '../components/profile/injection-fields';
 import ProfileField from '../components/profile/profile-field';
 import TargetsSummary from '../components/profile/targets-summary';
 import SaveStatus from '../components/save-status';
-import { colors } from '../constants/theme';
+import { ACCENTS, colors, currentAccent, saveAccent } from '../constants/theme';
 import { useAuth } from '../lib/auth';
 import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { countHave, TOTAL_EQUIPMENT } from '../lib/gym-equipment';
@@ -419,6 +420,23 @@ export default function MyInfoScreen() {
     setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
   }
 
+  // 앱 색 (27일차): 고르면 저장하고 앱을 다시 불러와 모든 화면에 적용 (남은 변경은 먼저 저장)
+  function chooseAccent(a) {
+    if (a.key === currentAccent) return;
+    Alert.alert(`${a.label}(으)로 바꿀까요?`, '앱을 한 번 다시 불러와서 모든 화면 색을 바꿔요.', [
+      { text: '취소', style: 'cancel' },
+      {
+        text: '바꾸기',
+        onPress: async () => {
+          finishInterval();
+          await autoSave.flush().catch(() => {});
+          saveAccent(a.key);
+          reloadAppAsync('앱 색 변경').catch(() => {});
+        },
+      },
+    ]);
+  }
+
   function renderField(key) {
     if (key === 'injection') {
       return (
@@ -528,6 +546,37 @@ export default function MyInfoScreen() {
           );
         })}
 
+        {/* 앱 색 (27일차) */}
+        <Group
+          title="앱 색"
+          icon="palette-outline"
+          summary={ACCENTS.find((a) => a.key === currentAccent)?.label}
+          open={!!openGroups.accent}
+          onToggle={() => toggleGroup('accent')}
+        >
+          <View style={styles.swatchRow}>
+            {ACCENTS.map((a) => {
+              const on = a.key === currentAccent;
+              return (
+                <Pressable
+                  key={a.key}
+                  onPress={() => chooseAccent(a)}
+                  style={styles.swatchItem}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: on }}
+                  accessibilityLabel={`앱 색 ${a.label}`}
+                >
+                  <View style={[styles.swatch, { backgroundColor: a.primary }, on && styles.swatchOn]}>
+                    {on ? <MaterialCommunityIcons name="check" size={26} color="#fff" /> : null}
+                  </View>
+                  <Text style={[styles.swatchLabel, on && { color: a.primary, fontWeight: '700' }]}>{a.label}</Text>
+                </Pressable>
+              );
+            })}
+          </View>
+          <Text style={styles.fieldHint}>이 휴대폰에만 저장돼요.</Text>
+        </Group>
+
         {/* 알림 설정: 바꾸면 이 기기에 바로 저장하고 바로 다시 예약 */}
         <Group
           title="알림"
@@ -585,6 +634,11 @@ const styles = StyleSheet.create({
   groupBody: { paddingHorizontal: 16, paddingBottom: 16 },
   field: { paddingTop: 16, marginTop: 4, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
   fieldFirst: { marginTop: 0 },
+  swatchRow: { flexDirection: 'row', justifyContent: 'space-between', paddingTop: 8 },
+  swatchItem: { alignItems: 'center', gap: 6, minWidth: 60 },
+  swatch: { width: 52, height: 52, borderRadius: 26, alignItems: 'center', justifyContent: 'center' },
+  swatchOn: { borderWidth: 3, borderColor: '#fff', shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 4, shadowOffset: { width: 0, height: 1 } },
+  swatchLabel: { fontSize: 15, color: '#5F6570' },
   fieldTitle: { fontSize: 17, fontWeight: '700', color: colors.text },
   fieldHint: { marginTop: 4, fontSize: 14, lineHeight: 20, color: colors.subText },
   fieldBody: { marginTop: 10 },
