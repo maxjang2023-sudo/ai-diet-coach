@@ -123,13 +123,23 @@ export default function ReportScreen() {
 
   const header = (
     <View>
-      <Pressable
-        onPress={() => router.push('/weekly-report')}
-        style={({ pressed }) => [styles.weeklyButton, pressed && styles.weeklyPressed]}
-        accessibilityRole="button"
-      >
-        <Text style={styles.weeklyText}>주간 리포트</Text>
-      </Pressable>
+      <View style={styles.topButtons}>
+        <Pressable
+          onPress={() => router.push('/weekly-report')}
+          style={({ pressed }) => [styles.weeklyButton, styles.flex, pressed && styles.weeklyPressed]}
+          accessibilityRole="button"
+        >
+          <Text style={styles.weeklyText}>주간 리포트</Text>
+        </Pressable>
+        {/* 몸 사진 (24일차) */}
+        <Pressable
+          onPress={() => router.push('/body-photos')}
+          style={({ pressed }) => [styles.photoButton, styles.flex, pressed && styles.weeklyPressed]}
+          accessibilityRole="button"
+        >
+          <Text style={styles.photoText}>몸 사진</Text>
+        </Pressable>
+      </View>
 
       {loadError ? (
         <Text style={styles.error}>기록을 불러오지 못했어요. 아래로 당겨 다시 시도해 주세요.</Text>
@@ -220,6 +230,19 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   weeklyPressed: { opacity: 0.85 },
+  topButtons: { flexDirection: 'row', gap: 10 },
+  flex: { flex: 1 },
+  photoButton: {
+    height: 52,
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: colors.primary,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
+  },
+  photoText: { fontSize: 18, fontWeight: '700', color: colors.primary },
   weeklyText: { fontSize: 18, fontWeight: '700', color: '#fff' },
 
   error: { marginBottom: 12, fontSize: 15, fontWeight: '600', color: '#C62828', textAlign: 'center' },

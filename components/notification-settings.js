@@ -3,6 +3,7 @@ import { Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
 import { colors } from '../constants/theme';
 import {
+  BODY_PHOTO_INTERVALS,
   DEFAULT_SETTINGS,
   formatTime,
   loadNotificationSettings,
@@ -11,6 +12,7 @@ import {
 import {
   ensurePermission,
   getPermissionStatus,
+  rescheduleBodyPhotoReminders,
   rescheduleInjectionReminders,
   rescheduleNotifications,
   rescheduleWaterReminders,
@@ -30,6 +32,8 @@ const ITEMS = [
   { key: 'injection', title: '주사 예정일', desc: '예정일에 "오늘은 주사 맞는 날이에요"', dayLabel: '예정일', glp1Only: true },
   // 내 정보의 "물 섭취량 안내"가 켜져 있을 때만 보임. 오늘 최소량을 채운 날은 그날만 안 옴
   { key: 'water', title: '물 한 잔', desc: '하루 1번 "물 한 잔 마실 시간이에요"', dayLabel: '매일', waterOnly: true },
+  // 몸 사진 (24일차): 마지막으로 찍은 날 + 주기. 사진이 없으면 안 옴
+  { key: 'bodyPhoto', title: '몸 사진', desc: '마지막으로 찍은 날부터 정한 주기마다', dayLabel: '예정일', interval: true },
 ];
 
 const MINUTE_STEP = 10;
@@ -80,6 +84,7 @@ export default function NotificationSettings({ onSaveStatus }) {
       // 바뀐 켜기/끄기·시간으로 바로 다시 예약
       if (key === 'injection') rescheduleInjectionReminders().catch(() => {});
       else if (key === 'water') rescheduleWaterReminders().catch(() => {});
+      else if (key === 'bodyPhoto') rescheduleBodyPhotoReminders().catch(() => {});
       else rescheduleNotifications().catch(() => {});
       onSaveStatus?.('saved');
     } catch {
@@ -141,6 +146,25 @@ export default function NotificationSettings({ onSaveStatus }) {
                 accessibilityLabel={`${item.title} 알림`}
               />
             </View>
+
+            {s.enabled && item.interval ? (
+              <View style={styles.intervalRow}>
+                {BODY_PHOTO_INTERVALS.map((d) => {
+                  const on = s.intervalDays === d;
+                  return (
+                    <Pressable
+                      key={d}
+                      onPress={() => apply({ ...settings, [item.key]: { ...s, intervalDays: d } }, item.key)}
+                      style={[styles.intervalChip, on && styles.intervalChipOn]}
+                      accessibilityRole="button"
+                      accessibilityState={{ selected: on }}
+                    >
+                      <Text style={[styles.intervalText, on && styles.intervalTextOn]}>{d / 7}주마다</Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            ) : null}
 
             {s.enabled ? (
               <View style={styles.timeRow}>
@@ -225,6 +249,19 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   stepText: { fontSize: 16, fontWeight: '600', color: colors.primary },
+  intervalRow: { marginTop: 10, flexDirection: 'row', gap: 8 },
+  intervalChip: {
+    flex: 1,
+    height: 44,
+    borderRadius: 10,
+    borderWidth: 1.5,
+    borderColor: colors.border,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  intervalChipOn: { borderColor: colors.primary, backgroundColor: colors.primaryLight },
+  intervalText: { fontSize: 16, fontWeight: '600', color: colors.text },
+  intervalTextOn: { color: colors.primary },
   hint: { marginTop: 10, fontSize: 13, color: colors.subText },
   testTitle: { marginTop: 14, fontSize: 15, fontWeight: '600', color: colors.text },
   testRow: { flexDirection: 'row', gap: 8 },
