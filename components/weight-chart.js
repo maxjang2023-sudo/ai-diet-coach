@@ -14,7 +14,7 @@ const SIDE_SPACING = 12;
 const MAX_SECTIONS = 4;
 const X_LABEL_COUNT = 4;
 const LABEL_WIDTH = 44;
-const DOT_COLOR = '#81C784'; // 연한 초록 (선보다 연하게)
+const DOT_COLOR = '#B8BEC7'; // 연한 회색 (선보다 연하게, 33일차)
 
 // 세로축 범위 정하기: 체중이 70kg 근처라도 그래프가 0부터 시작하지 않게
 function computeAxis(values) {

@@ -9,6 +9,7 @@ import {
   View,
 } from 'react-native';
 import { router, useFocusEffect } from 'expo-router';
+import { MaterialCommunityIcons } from '@expo/vector-icons';
 
 import RecordRow from '../../components/record-row';
 import WeightChart from '../../components/weight-chart';
@@ -42,6 +43,7 @@ export default function ReportScreen() {
   const [loadError, setLoadError] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [period, setPeriod] = useState('4w');
+  const [showAll, setShowAll] = useState(false); // 33일차: 기록 목록은 최근 7일만, 누르면 전체
   // 💉·부작용 표시는 GLP-1 모드일 때만
   const { profile } = useProfile();
   const isGlp1 = profile?.mode === 'GLP-1';
@@ -112,6 +114,9 @@ export default function ReportScreen() {
     }
     return rows.reverse();
   }, [records, profile, isGlp1, today]);
+  const RECENT_ROWS = 7;
+  const shownData = showAll ? listData : listData.slice(0, RECENT_ROWS);
+  const hiddenCount = listData.length - shownData.length;
 
   // 줄을 누르면 오늘 기록 탭에서 그 날짜를 연다 (t: 같은 날짜를 다시 눌러도 열리게)
   function openRecord(date) {
@@ -123,30 +128,25 @@ export default function ReportScreen() {
 
   const header = (
     <View>
+      {/* 33일차: 위 버튼 3개 = 아이콘 타일 (주간 리포트 · 몸 사진(24일차) · 인바디(25일차)) */}
       <View style={styles.topButtons}>
-        <Pressable
-          onPress={() => router.push('/weekly-report')}
-          style={({ pressed }) => [styles.weeklyButton, styles.flex, pressed && styles.weeklyPressed]}
-          accessibilityRole="button"
-        >
-          <Text style={styles.weeklyText}>주간 리포트</Text>
-        </Pressable>
-        {/* 몸 사진 (24일차) */}
-        <Pressable
-          onPress={() => router.push('/body-photos')}
-          style={({ pressed }) => [styles.photoButton, styles.flex, pressed && styles.weeklyPressed]}
-          accessibilityRole="button"
-        >
-          <Text style={styles.photoText}>몸 사진</Text>
-        </Pressable>
-        {/* 인바디 (25일차) */}
-        <Pressable
-          onPress={() => router.push('/inbody')}
-          style={({ pressed }) => [styles.photoButton, styles.flex, pressed && styles.weeklyPressed]}
-          accessibilityRole="button"
-        >
-          <Text style={styles.photoText}>인바디</Text>
-        </Pressable>
+        {[
+          ['주간 리포트', 'chart-box-outline', '/weekly-report'],
+          ['몸 사진', 'camera-outline', '/body-photos'],
+          ['인바디', 'scale-bathroom', '/inbody'],
+        ].map(([label, icon, path]) => (
+          <Pressable
+            key={path}
+            onPress={() => router.push(path)}
+            style={({ pressed }) => [styles.tile, pressed && styles.weeklyPressed]}
+            accessibilityRole="button"
+          >
+            <View style={styles.tileIcon}>
+              <MaterialCommunityIcons name={icon} size={22} color={colors.primary} />
+            </View>
+            <Text style={styles.tileText}>{label}</Text>
+          </Pressable>
+        ))}
       </View>
 
       {loadError ? (
@@ -183,7 +183,9 @@ export default function ReportScreen() {
             <WeightChart points={chartPoints} />
           </View>
 
-          <Text style={styles.sectionTitle}>기록 ({records.length}일)</Text>
+          <Text style={styles.sectionTitle}>
+            {showAll ? `기록 (${records.length}일)` : '최근 기록'}
+          </Text>
         </>
       ) : null}
     </View>
@@ -193,11 +195,13 @@ export default function ReportScreen() {
     <FlatList
       style={styles.screen}
       contentContainerStyle={styles.content}
-      data={listData}
+      data={shownData}
       keyExtractor={(r) => r.date}
-      renderItem={({ item }) => (
+      renderItem={({ item, index }) => (
         <RecordRow
           record={item}
+          first={index === 0}
+          last={index === shownData.length - 1}
           // 식사 기록이 있는 날은 식사 합계, 없는 날만 예전에 직접 입력한 값
           proteinG={mealProtein?.has(item.date) ? mealProtein.get(item.date) : item.proteinG ?? null}
           onPress={openRecord}
@@ -209,6 +213,17 @@ export default function ReportScreen() {
       // 내 정보에서 주사 주기·모드를 바꾸고 돌아오면 목록을 바로 다시 그림
       extraData={profile}
       ListHeaderComponent={header}
+      ListFooterComponent={
+        listData.length > RECENT_ROWS ? (
+          <Pressable
+            onPress={() => setShowAll((v) => !v)}
+            style={({ pressed }) => [styles.moreButton, pressed && styles.weeklyPressed]}
+            accessibilityRole="button"
+          >
+            <Text style={styles.moreText}>{showAll ? '최근 7일만 보기 ▴' : `이전 기록 ${hiddenCount}일 더 보기 ▾`}</Text>
+          </Pressable>
+        ) : null
+      }
       ListEmptyComponent={
         isFirstLoading ? (
           <ActivityIndicator style={styles.loading} size="large" color={colors.primary} />
@@ -229,54 +244,48 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: 16, paddingBottom: 32, flexGrow: 1 },
 
-  weeklyButton: {
-    height: 52,
-    borderRadius: 14,
-    backgroundColor: colors.primary,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 12,
-  },
   weeklyPressed: { opacity: 0.85 },
-  topButtons: { flexDirection: 'row', gap: 8 },
+  topButtons: { flexDirection: 'row', gap: 8, marginBottom: 12 },
   flex: { flex: 1 },
-  photoButton: {
-    height: 52,
-    borderRadius: 14,
-    borderWidth: 1.5,
-    borderColor: colors.primary,
-    backgroundColor: colors.card,
+  tile: { flex: 1, backgroundColor: colors.card, borderRadius: 18, paddingVertical: 14, alignItems: 'center', gap: 6 },
+  tileIcon: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.primaryLight,
     alignItems: 'center',
     justifyContent: 'center',
-    marginBottom: 12,
   },
-  photoText: { fontSize: 16, fontWeight: '700', color: colors.primary },
-  weeklyText: { fontSize: 16, fontWeight: '700', color: '#fff' },
+  tileText: { fontSize: 14, fontWeight: '700', color: colors.text },
 
   error: { marginBottom: 12, fontSize: 15, fontWeight: '600', color: '#C62828', textAlign: 'center' },
 
-  card: { backgroundColor: colors.card, borderRadius: 14, padding: 16, marginBottom: 12 },
-  cardTitle: { fontSize: 18, fontWeight: '700', color: colors.text },
+  card: { backgroundColor: colors.card, borderRadius: 20, padding: 18, marginBottom: 12 },
+  cardTitle: { fontSize: 17, fontWeight: '800', color: colors.text },
   chartHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 12,
   },
-  periods: { flexDirection: 'row', gap: 6 },
-  periodButton: {
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 16,
-    borderWidth: 1.5,
-    borderColor: colors.border,
+  // 33일차: 기간 고르기 = 회색 바탕 위 흰 칸 (세그먼트)
+  periods: { flexDirection: 'row', backgroundColor: colors.background, borderRadius: 10, padding: 3 },
+  periodButton: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 8 },
+  periodSelected: { backgroundColor: colors.card, shadowColor: '#000', shadowOpacity: 0.08, shadowRadius: 3, shadowOffset: { width: 0, height: 1 } },
+  periodText: { fontSize: 13, fontWeight: '600', color: colors.subText },
+  periodTextSelected: { color: colors.text, fontWeight: '800' },
+
+  sectionTitle: { fontSize: 15, fontWeight: '800', color: colors.text, marginTop: 8, marginBottom: 8, marginLeft: 4 },
+
+  moreButton: {
+    marginTop: 10,
+    height: 42,
+    borderRadius: 21,
+    backgroundColor: colors.card,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  periodSelected: { backgroundColor: colors.primary, borderColor: colors.primary },
-  periodText: { fontSize: 14, fontWeight: '600', color: colors.text },
-  periodTextSelected: { color: '#fff' },
-
-  sectionTitle: { fontSize: 18, fontWeight: '700', color: colors.text, marginTop: 8, marginBottom: 8 },
-
+  moreText: { fontSize: 14, fontWeight: '700', color: colors.subText },
   loading: { marginTop: 60 },
   empty: { marginTop: 60, fontSize: 17, lineHeight: 26, color: colors.subText, textAlign: 'center' },
 });

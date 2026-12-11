@@ -1492,8 +1492,8 @@
      "fixed": false
     },
     {
-     "label": "어깨 후면",
-     "group": "rear",
+     "label": "광배 고립",
+     "group": "lat_iso",
      "role": "accessory",
      "fixed": false
     },
@@ -1615,8 +1615,8 @@
      "fixed": false
     },
     {
-     "label": "어깨 후면",
-     "group": "rear",
+     "label": "광배 고립",
+     "group": "lat_iso",
      "role": "accessory",
      "fixed": false
     },
