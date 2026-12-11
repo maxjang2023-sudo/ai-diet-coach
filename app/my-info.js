@@ -4,7 +4,6 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useHeaderHeight } from 'expo-router/react-navigation';
 
-import FormSection from '../components/form-section';
 import NotificationSettings from '../components/notification-settings';
 import InjectionFields from '../components/profile/injection-fields';
 import ProfileField from '../components/profile/profile-field';
@@ -14,9 +13,10 @@ import { colors } from '../constants/theme';
 import { useAuth } from '../lib/auth';
 import { formatKoreanDate, isDateKey, todayKey } from '../lib/date';
 import { countHave, TOTAL_EQUIPMENT } from '../lib/gym-equipment';
-import { isValidInterval, lastPassedInjectionDate, withPastPeriod } from '../lib/injection-schedule';
+import { isValidInterval, lastPassedInjectionDate, nextInjectionDate, withPastPeriod } from '../lib/injection-schedule';
 import { targetsForProfile } from '../lib/nutrition-targets';
-import { toNumber } from '../lib/number-input';
+import { formatNumber, toNumber } from '../lib/number-input';
+import { waterGoalForTargets } from '../lib/water-goal';
 import {
   rescheduleInjectionReminders,
   rescheduleNotifications,
@@ -55,6 +55,16 @@ import { useAutoSave, useSaveBeforeLeave } from '../lib/use-auto-save';
 //     (그 화면이 따로 저장. 이 화면의 자동 저장과 상관없음)
 //   알림 설정은 이 기기에 바로 저장하고 알림을 바로 다시 예약 (components/notification-settings)
 // 처음 가입 때 온보딩 화면은 지금처럼 "완료" 버튼 (이 화면과 상관없음)
+// 화면 정리 (23일차): 항목을 묶음 5개(내 몸 정보·관리 방식·식단·운동·알림)로 나누고 접기·펼치기.
+//   처음엔 모두 접힘. 접힌 묶음은 지금 값을 한 줄로 보여 줌. 맨 위 목표 카드도 누르면 자세히.
+//   안내(틀린 값)가 있는 묶음은 접지 않고 펼쳐 둔다.
+
+const GROUPS = [
+  { key: 'body', title: '내 몸 정보', icon: 'human', fields: ['nickname', 'sex', 'birthYear', 'heightCm', 'startWeightKg', 'goalWeightKg', 'activityLevel'] },
+  { key: 'mode', title: '관리 방식', icon: 'needle', fields: ['mode', 'injection'] },
+  { key: 'meal', title: '식단', icon: 'food-apple', fields: ['koreanPref', 'dairyPref', 'waterGuide'] },
+  { key: 'workout', title: '운동', icon: 'dumbbell', fields: ['workoutPlace', 'workoutLevel', 'workoutDays', 'routineStyle'] },
+];
 
 const SECTIONS = [
   { key: 'nickname', title: '닉네임' },
@@ -105,6 +115,79 @@ const FIELD_LABELS = {
   injectionPeriods: '지난 주사 기록',
   waterGuide: '물 섭취량 안내',
 };
+
+const SECTION_BY_KEY = Object.fromEntries(SECTIONS.map((s) => [s.key, s]));
+
+// 날짜 키 → "12/14"
+const shortDate = (key) => (key ? `${Number(key.slice(5, 7))}/${Number(key.slice(8, 10))}` : '');
+const join = (parts) => parts.filter(Boolean).join(' · ');
+
+// 접힌 묶음에 보이는 지금 값 한 줄
+function summaryOf(groupKey, form, waterMl) {
+  if (groupKey === 'body') {
+    const weights =
+      form.startWeightKg || form.goalWeightKg ? `${form.startWeightKg || '-'}kg → ${form.goalWeightKg || '-'}kg` : '';
+    return join([
+      form.nickname,
+      form.heightCm ? `${form.heightCm}cm` : '',
+      weights,
+      form.activityLevel ? `활동 ${form.activityLevel}` : '',
+    ]);
+  }
+  if (groupKey === 'mode') {
+    if (form.mode !== 'GLP-1') return form.mode ?? '';
+    const days = toNumber(form.injectionIntervalDays);
+    const next = nextInjectionDate(form.injectionBaseDate, days, todayKey());
+    return join([form.glp1Drug ?? 'GLP-1', isValidInterval(days) ? `${days}일마다` : '', next ? `다음 💉 ${shortDate(next)}` : '']);
+  }
+  if (groupKey === 'meal') {
+    const water = form.waterGuide === false ? '물 안내 끔' : waterMl ? `물 ${formatNumber(waterMl / 1000, 1)}L` : '';
+    return join([`한식 ${form.koreanPref ?? '보통'}`, form.dairyPref ?? '우유 빼기', water]);
+  }
+  if (groupKey === 'workout') {
+    const style = form.routineStyle && form.routineStyle !== '자동' ? `${form.routineStyle} 루틴` : '';
+    return join([form.workoutPlace ?? '헬스장', form.workoutLevel ?? '초급', `주 ${form.workoutDays ?? 3}회`, style]);
+  }
+  return '';
+}
+
+// 접기·펼치기 묶음 카드
+function Group({ title, icon, summary, open, onToggle, warn, children }) {
+  return (
+    <View style={styles.group}>
+      <Pressable
+        onPress={onToggle}
+        style={({ pressed }) => [styles.groupHeader, pressed && styles.groupHeaderPressed]}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={`${title}${summary ? `, ${summary}` : ''}`}
+      >
+        <MaterialCommunityIcons name={icon} size={24} color={colors.primary} />
+        <View style={styles.groupTitleBox}>
+          <Text style={styles.groupTitle}>{title}</Text>
+          {!open && (summary || warn) ? (
+            <Text style={[styles.groupSummary, warn && styles.groupWarn]} numberOfLines={2}>
+              {warn ? '확인이 필요한 칸이 있어요' : summary}
+            </Text>
+          ) : null}
+        </View>
+        <MaterialCommunityIcons name={open ? 'chevron-up' : 'chevron-down'} size={26} color={colors.subText} />
+      </Pressable>
+      {open ? <View style={styles.groupBody}>{children}</View> : null}
+    </View>
+  );
+}
+
+// 묶음 안의 항목 하나 (제목·설명·입력칸, 위에 가는 줄)
+function Field({ title, hint, first, children }) {
+  return (
+    <View style={[styles.field, first && styles.fieldFirst]}>
+      <Text style={styles.fieldTitle}>{title}</Text>
+      {hint ? <Text style={styles.fieldHint}>{hint}</Text> : null}
+      <View style={styles.fieldBody}>{children}</View>
+    </View>
+  );
+}
 
 // 칸마다 문제 확인 → { 칸 key: 안내 문구 } (약 이름·시작일 문제는 'mode' 칸 아래에)
 function fieldErrorsOf(form) {
@@ -157,6 +240,7 @@ export default function MyInfoScreen() {
   // 위쪽 저장 상태: 프로필(자동 저장)과 알림 설정 중 마지막으로 바꾼 쪽
   const [lastSource, setLastSource] = useState('profile');
   const [notifStatus, setNotifStatus] = useState(null);
+  const [openGroups, setOpenGroups] = useState({}); // 펼친 묶음 (처음엔 모두 접힘)
 
   useEffect(() => {
     loadLatestWeight()
@@ -169,6 +253,7 @@ export default function MyInfoScreen() {
     () => targetsForProfile(profile, latest, new Date().getFullYear()),
     [profile, latest]
   );
+  const waterMl = waterGoalForTargets(targets);
 
   // ───── 자동 저장 ─────
   async function persist(f) {
@@ -328,6 +413,43 @@ export default function MyInfoScreen() {
     }
   }
 
+  // 묶음 접기·펼치기. 관리 방식을 접을 때 주기 칸을 입력하던 중이면 먼저 처리
+  function toggleGroup(key) {
+    if (key === 'mode' && openGroups.mode) finishInterval();
+    setOpenGroups((prev) => ({ ...prev, [key]: !prev[key] }));
+  }
+
+  function renderField(key) {
+    if (key === 'injection') {
+      return (
+        <InjectionFields
+          baseDate={form.injectionBaseDate}
+          intervalDays={form.injectionIntervalDays}
+          periods={form.injectionPeriods}
+          onChange={update}
+          onIntervalDone={finishInterval}
+        />
+      );
+    }
+    if (key === 'waterGuide') {
+      return (
+        <View style={styles.switchRow}>
+          <Text style={styles.switchLabel}>
+            {form.waterGuide !== false ? `켜짐${waterMl ? ` · 하루 ${formatNumber(waterMl / 1000, 1)}L` : ''}` : '꺼짐'}
+          </Text>
+          <Switch
+            value={form.waterGuide !== false}
+            onValueChange={(v) => update({ waterGuide: v })}
+            trackColor={{ false: colors.border, true: colors.primary }}
+            thumbColor="#fff"
+            accessibilityLabel="물 섭취량 안내"
+          />
+        </View>
+      );
+    }
+    return <ProfileField fieldKey={key} form={form} onChange={update} />;
+  }
+
   return (
     <KeyboardAvoidingView style={styles.flex} behavior="padding" keyboardVerticalOffset={headerHeight}>
       <ScrollView
@@ -345,61 +467,77 @@ export default function MyInfoScreen() {
           </Text>
         ) : null}
 
-        {SECTIONS.filter((s) => !s.glp1Only || form.mode === 'GLP-1').map((s) => (
-          <FormSection key={s.key} title={s.title} hint={s.hint}>
-            {s.key === 'injection' ? (
-              <InjectionFields
-                baseDate={form.injectionBaseDate}
-                intervalDays={form.injectionIntervalDays}
-                periods={form.injectionPeriods}
-                onChange={update}
-                onIntervalDone={finishInterval}
-              />
-            ) : s.key === 'waterGuide' ? (
-              <View style={styles.switchRow}>
-                <Text style={styles.switchLabel}>{form.waterGuide !== false ? '켜짐' : '꺼짐'}</Text>
-                <Switch
-                  value={form.waterGuide !== false}
-                  onValueChange={(v) => update({ waterGuide: v })}
-                  trackColor={{ false: colors.border, true: colors.primary }}
-                  thumbColor="#fff"
-                  accessibilityLabel="물 섭취량 안내"
-                />
-              </View>
-            ) : (
-              <ProfileField fieldKey={s.key} form={form} onChange={update} />
-            )}
-            {s.key === 'workoutPlace' && form.workoutPlace === '헬스장' ? (
-              <Pressable
-                onPress={() => router.push('/gym-equipment')}
-                style={({ pressed }) => [styles.linkRow, pressed && styles.linkRowPressed]}
-                accessibilityRole="button"
-                accessibilityLabel={`내 헬스장 기구, 전체 ${TOTAL_EQUIPMENT}개 중 ${countHave(profile?.gymMissingEquipment)}개 있음`}
-              >
-                <Text style={styles.linkText}>
-                  내 헬스장 기구 · 전체 {TOTAL_EQUIPMENT}개 중 {countHave(profile?.gymMissingEquipment)}개 있음
-                </Text>
-                <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subText} />
-              </Pressable>
-            ) : null}
-            {fieldErrors[s.key] ? (
-              <Text style={styles.fieldError} accessibilityRole="alert">
-                {fieldErrors[s.key]}
-              </Text>
-            ) : null}
-          </FormSection>
-        ))}
-
-        <FormSection title="목표 (저장된 정보 기준)">
+        {/* 목표: 한 줄 → 누르면 자세히 */}
+        <Group
+          title="목표"
+          icon="target"
+          summary={
+            targets
+              ? join([
+                  `${formatNumber(targets.targetKcal, 0)} kcal`,
+                  `단백질 ${formatNumber(targets.protein.targetG, 0)} g`,
+                  form.waterGuide !== false && waterMl ? `물 ${formatNumber(waterMl / 1000, 1)}L` : '',
+                ])
+              : '프로필을 모두 입력하면 계산돼요'
+          }
+          open={!!openGroups.targets}
+          onToggle={() => toggleGroup('targets')}
+        >
           <TargetsSummary targets={targets} />
-        </FormSection>
+        </Group>
+
+        {GROUPS.map((g) => {
+          const fields = g.fields
+            .map((k) => SECTION_BY_KEY[k])
+            .filter((s) => s && (!s.glp1Only || form.mode === 'GLP-1'));
+          const warn = fields.some((s) => fieldErrors[s.key]);
+          return (
+            <Group
+              key={g.key}
+              title={g.title}
+              icon={g.icon}
+              summary={summaryOf(g.key, form, waterMl)}
+              open={!!openGroups[g.key] || warn}
+              onToggle={() => toggleGroup(g.key)}
+              warn={warn}
+            >
+              {fields.map((s, i) => (
+                <Field key={s.key} title={s.title} hint={s.hint} first={i === 0}>
+                  {renderField(s.key)}
+                  {s.key === 'workoutPlace' && form.workoutPlace === '헬스장' ? (
+                    <Pressable
+                      onPress={() => router.push('/gym-equipment')}
+                      style={({ pressed }) => [styles.linkRow, pressed && styles.linkRowPressed]}
+                      accessibilityRole="button"
+                      accessibilityLabel={`내 헬스장 기구, 전체 ${TOTAL_EQUIPMENT}개 중 ${countHave(profile?.gymMissingEquipment)}개 있음`}
+                    >
+                      <Text style={styles.linkText}>
+                        내 헬스장 기구 · 전체 {TOTAL_EQUIPMENT}개 중 {countHave(profile?.gymMissingEquipment)}개 있음
+                      </Text>
+                      <MaterialCommunityIcons name="chevron-right" size={22} color={colors.subText} />
+                    </Pressable>
+                  ) : null}
+                  {fieldErrors[s.key] ? (
+                    <Text style={styles.fieldError} accessibilityRole="alert">
+                      {fieldErrors[s.key]}
+                    </Text>
+                  ) : null}
+                </Field>
+              ))}
+            </Group>
+          );
+        })}
 
         {/* 알림 설정: 바꾸면 이 기기에 바로 저장하고 바로 다시 예약 */}
-        <View style={styles.notificationBox}>
-          <FormSection title="알림 설정">
-            <NotificationSettings onSaveStatus={handleNotifStatus} />
-          </FormSection>
-        </View>
+        <Group
+          title="알림"
+          icon="bell-outline"
+          summary="알림 켜기·끄기와 시간"
+          open={!!openGroups.notif}
+          onToggle={() => toggleGroup('notif')}
+        >
+          <NotificationSettings onSaveStatus={handleNotifStatus} />
+        </Group>
 
         <View style={styles.logoutBox}>
           {session?.user?.email ? <Text style={styles.account}>{session.user.email} 로 로그인됨</Text> : null}
@@ -437,8 +575,20 @@ const styles = StyleSheet.create({
   linkRowPressed: { backgroundColor: colors.primaryLight },
   linkText: { flex: 1, fontSize: 16, fontWeight: '600', color: colors.text },
   fieldError: { marginTop: 6, fontSize: 14, lineHeight: 20, color: '#C62828' },
-  notificationBox: { marginTop: 20 },
-  logoutBox: { marginTop: 28 },
+  group: { backgroundColor: colors.card, borderRadius: 14, marginBottom: 12, overflow: 'hidden' },
+  groupHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 64, paddingHorizontal: 16, paddingVertical: 14 },
+  groupHeaderPressed: { backgroundColor: colors.primaryLight },
+  groupTitleBox: { flex: 1 },
+  groupTitle: { fontSize: 19, fontWeight: '700', color: colors.text },
+  groupSummary: { marginTop: 3, fontSize: 15, lineHeight: 21, color: colors.subText },
+  groupWarn: { color: '#C62828', fontWeight: '600' },
+  groupBody: { paddingHorizontal: 16, paddingBottom: 16 },
+  field: { paddingTop: 16, marginTop: 4, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border },
+  fieldFirst: { marginTop: 0 },
+  fieldTitle: { fontSize: 17, fontWeight: '700', color: colors.text },
+  fieldHint: { marginTop: 4, fontSize: 14, lineHeight: 20, color: colors.subText },
+  fieldBody: { marginTop: 10 },
+  logoutBox: { marginTop: 16 },
   account: { textAlign: 'center', fontSize: 14, color: colors.subText, marginBottom: 10 },
   logout: {
     height: 52,
